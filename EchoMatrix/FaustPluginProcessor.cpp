@@ -45,6 +45,12 @@ Compilation options: -a /usr/local/share/faust/juce/juce-plugin.cpp -lang cpp -e
 
 #include "JuceLibraryCode/JuceHeader.h"
 
+#include <array>
+#include <atomic>
+#include <cmath>
+
+#include "EchoMatrixSync.h"
+
 /************************** BEGIN MapUI.h **************************/
 /************************************************************************
  FAUST Architecture File
@@ -16012,6 +16018,13 @@ class FaustPlugInAudioProcessor : public juce::AudioProcessor, private juce::Tim
     
         juce::AudioProcessor::BusesProperties getBusesProperties();
         bool supportsDoublePrecisionProcessing() const override;
+
+        double getHostBpm() const { return hostBpm.load(); }
+        bool hasHostBpm() const { return hostBpmValid.load(); }
+
+        std::array<EchoMatrixSync::State, 6> getDelaySyncStates();
+        void setDelaySyncStates (const std::array<EchoMatrixSync::State, 6>& states);
+        void applyDelaySyncIfNeeded (bool force = false);
     
     #ifdef JUCE_POLY
         std::unique_ptr<FaustSynthesiser> fSynth;
@@ -16033,6 +16046,11 @@ class FaustPlugInAudioProcessor : public juce::AudioProcessor, private juce::Tim
     
         JuceStateUI fStateUI;
         JuceParameterUI fParameterUI;
+
+        std::atomic<double> hostBpm { 120.0 };
+        std::atomic<bool> hostBpmValid { false };
+        mutable juce::CriticalSection syncLock;
+        std::array<EchoMatrixSync::State, 6> delaySync {};
     
     private:
     
@@ -16067,6 +16085,43 @@ class FaustPlugInAudioProcessorEditor : public juce::AudioProcessorEditor
 };
 
 #include "EchoMatrixCustomEditor.h"
+
+std::array<EchoMatrixSync::State, 6> FaustPlugInAudioProcessor::getDelaySyncStates()
+{
+    const juce::ScopedLock lock (syncLock);
+    return delaySync;
+}
+
+void FaustPlugInAudioProcessor::setDelaySyncStates (const std::array<EchoMatrixSync::State, 6>& states)
+{
+    {
+        const juce::ScopedLock lock (syncLock);
+        delaySync = states;
+    }
+
+    applyDelaySyncIfNeeded (true);
+}
+
+void FaustPlugInAudioProcessor::applyDelaySyncIfNeeded (bool force)
+{
+    const double bpm = hostBpm.load();
+    const juce::ScopedLock lock (syncLock);
+
+    for (int unit = 0; unit < 6; ++unit)
+    {
+        const auto state = delaySync[(size_t) unit];
+        if (! state.enabled)
+            continue;
+
+        const double targetMs = EchoMatrixSync::divisionMs (state.division, bpm);
+
+        if (auto* zone = fStateUI.getParamZone (EchoMatrixIds::delayTime (unit).toStdString()))
+        {
+            if (force || std::abs ((double) *zone - targetMs) > 0.01)
+                *zone = (FAUSTFLOAT) targetMs;
+        }
+    }
+}
 
 FaustPlugInAudioProcessor::FaustPlugInAudioProcessor()
 : juce::AudioProcessor (getBusesProperties()), fParameterUI(this)
@@ -16215,6 +16270,7 @@ juce::AudioProcessor::BusesProperties FaustPlugInAudioProcessor::getBusesPropert
 
 void FaustPlugInAudioProcessor::timerCallback()
 {
+    applyDelaySyncIfNeeded();
     GUI::updateAllGuis();
 }
 
@@ -16327,6 +16383,17 @@ template <typename FloatType>
 void FaustPlugInAudioProcessor::process (juce::AudioBuffer<FloatType>& buffer, juce::MidiBuffer& midiMessages)
 {
     juce::ScopedNoDenormals noDenormals;
+
+    if (auto* playHead = getPlayHead())
+    {
+        juce::AudioPlayHead::CurrentPositionInfo info;
+
+        if (playHead->getCurrentPosition (info) && info.bpm > 0.0)
+        {
+            hostBpm.store (info.bpm);
+            hostBpmValid.store (true);
+        }
+    }
     
 #ifdef JUCE_POLY
     fSynth->renderNextBlock(buffer, midiMessages, 0, buffer.getNumSamples());
@@ -16361,16 +16428,59 @@ void FaustPlugInAudioProcessor::getStateInformation (juce::MemoryBlock& destData
     // You should use this method to store your parameters in the memory block.
     // You could do that either as raw data, or use the XML or ValueTree classes
     // as intermediaries to make it easy to save and load complex data.
-    
+
     fStateUI.getStateInformation(destData);
+
+    // Append tempo-sync metadata as pseudo parameter paths. JuceStateUI ignores
+    // unknown paths when restoring, so old and new sessions stay compatible.
+    juce::MemoryOutputStream stream (destData, true);
+    const juce::ScopedLock lock (syncLock);
+
+    for (int unit = 0; unit < 6; ++unit)
+    {
+        const auto encoded = EchoMatrixSync::encodeState (delaySync[(size_t) unit]);
+        stream.writeString ("/EchoMatrix/Sync/State_U" + juce::String (unit));
+
+        if (sizeof(FAUSTFLOAT) == sizeof(float))
+            stream.writeFloat (encoded);
+        else
+            stream.writeDouble ((double) encoded);
+    }
 }
 
 void FaustPlugInAudioProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
     // You should use this method to restore your parameters from this memory block,
     // whose contents will have been created by the getStateInformation() call.
-    
+
+    {
+        std::array<EchoMatrixSync::State, 6> restoredSync {};
+
+        juce::MemoryInputStream stream (data, static_cast<size_t> (sizeInBytes), false);
+        std::string path;
+        const juce::String prefix ("/EchoMatrix/Sync/State_U");
+
+        while ((path = stream.readString().toStdString()) != "")
+        {
+            const double value = (sizeof(FAUSTFLOAT) == sizeof(float))
+                               ? (double) stream.readFloat()
+                               : stream.readDouble();
+
+            const juce::String pathString (path);
+            if (pathString.startsWith (prefix))
+            {
+                const int unit = pathString.substring (prefix.length()).getIntValue();
+                if (unit >= 0 && unit < 6)
+                    restoredSync[(size_t) unit] = EchoMatrixSync::decodeState ((float) value);
+            }
+        }
+
+        const juce::ScopedLock lock (syncLock);
+        delaySync = restoredSync;
+    }
+
     fStateUI.setStateInformation(data, sizeInBytes);
+    applyDelaySyncIfNeeded (true);
  }
 
 //==============================================================================

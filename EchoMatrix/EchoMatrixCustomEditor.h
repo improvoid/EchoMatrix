@@ -11,6 +11,7 @@
 */
 
 #include "JuceLibraryCode/JuceHeader.h"
+#include "EchoMatrixSync.h"
 
 #include <algorithm>
 #include <array>
@@ -43,6 +44,191 @@ namespace EchoMatrixIds
         if (unit == 6) return "L";
         if (unit == 7) return "R";
         return "U" + juce::String (unit);
+    }
+
+    inline juce::String delayTime (int unit)
+    {
+        return delay (unit, "Delay_Time", "DT");
+    }
+
+    inline juce::String modFreq (int unit)
+    {
+        return delay (unit, "ModFreq", "MF");
+    }
+
+    inline juce::String modDepth (int unit)
+    {
+        return delay (unit, "ModDepth", "MD");
+    }
+
+    inline juce::String modWave (int unit)
+    {
+        return delay (unit, "ModWave", "MW");
+    }
+}
+
+//==============================================================================
+/** Shared patch-level helpers: parameter maps, matrix validation, random values. */
+namespace EchoMatrixPatch
+{
+    using ParamMap = std::map<juce::String, float>;
+    using Matrix = std::array<std::array<float, 8>, 8>;
+
+    inline float valueOf (const ParamMap& values, const juce::String& id, float fallback)
+    {
+        const auto it = values.find (id);
+        return it != values.end() ? it->second : fallback;
+    }
+
+    inline bool isMatrixId (const juce::String& id)
+    {
+        return id.startsWith ("/EchoMatrix/MatrixMixer/");
+    }
+
+    inline void setDelay (ParamMap& values, int unit, float delayMs,
+                          float freq, float depth, float wave)
+    {
+        values[EchoMatrixIds::delayTime (unit)] = delayMs;
+        values[EchoMatrixIds::modFreq (unit)] = freq;
+        values[EchoMatrixIds::modDepth (unit)] = depth;
+        values[EchoMatrixIds::modWave (unit)] = wave;
+    }
+
+    inline void setGain (ParamMap& values, int source, int destination, float gain)
+    {
+        values[EchoMatrixIds::matrix (source, destination)] = gain;
+    }
+
+    inline Matrix readMatrix (const ParamMap& values)
+    {
+        Matrix m {};
+
+        for (int s = 0; s < 8; ++s)
+            for (int d = 0; d < 8; ++d)
+                m[(size_t) s][(size_t) d] = valueOf (values, EchoMatrixIds::matrix (s, d), 0.0f);
+
+        return m;
+    }
+
+    inline void writeMatrix (ParamMap& values, const Matrix& m)
+    {
+        for (int s = 0; s < 8; ++s)
+            for (int d = 0; d < 8; ++d)
+                setGain (values, s, d, m[(size_t) s][(size_t) d]);
+    }
+
+    /**
+        Keeps the patch stable and at a sensible level.
+
+        The feedback loop is the 6 x 6 delay-output -> delay-input submatrix.
+        Because all gains are non-negative, the row sum is an upper bound on
+        the loop's spectral radius, so a 0.85 row cap guarantees stability with
+        margin for fractional-delay interpolation.
+    */
+    inline void normaliseMatrix (Matrix& m)
+    {
+        for (int d = 0; d < 6; ++d)
+        {
+            float sum = 0.0f;
+            for (int s = 0; s < 6; ++s)
+                sum += m[(size_t) s][(size_t) d];
+
+            if (sum > 0.85f)
+            {
+                const float scale = 0.85f / sum;
+                for (int s = 0; s < 6; ++s)
+                    m[(size_t) s][(size_t) d] *= scale;
+            }
+        }
+
+        for (int d = 0; d < 8; ++d)
+        {
+            float sum = 0.0f;
+            for (int s = 0; s < 8; ++s)
+                sum += m[(size_t) s][(size_t) d];
+
+            if (sum > 1.0f)
+            {
+                const float scale = 1.0f / sum;
+                for (int s = 0; s < 8; ++s)
+                    m[(size_t) s][(size_t) d] *= scale;
+            }
+        }
+
+        for (int s = 0; s < 8; ++s)
+            for (int d = 0; d < 8; ++d)
+                if (m[(size_t) s][(size_t) d] < 0.0005f)
+                    m[(size_t) s][(size_t) d] = 0.0f;
+    }
+
+    inline bool isAudible (const Matrix& m)
+    {
+        std::array<bool, 8> fromInput {};
+        std::array<bool, 8> toOutput {};
+        fromInput[6] = fromInput[7] = true;
+        toOutput[6] = toOutput[7] = true;
+
+        for (int pass = 0; pass < 8; ++pass)
+        {
+            for (int s = 0; s < 8; ++s)
+            {
+                for (int d = 0; d < 8; ++d)
+                {
+                    if (m[(size_t) s][(size_t) d] <= 0.0005f)
+                        continue;
+
+                    if (fromInput[(size_t) s])
+                        fromInput[(size_t) d] = true;
+
+                    if (toOutput[(size_t) d])
+                        toOutput[(size_t) s] = true;
+                }
+            }
+        }
+
+        for (int d = 0; d < 6; ++d)
+            if (fromInput[(size_t) d] && toOutput[(size_t) d])
+                return true;
+
+        return false;
+    }
+
+    inline void ensureAudible (Matrix& m, int preferredUnit)
+    {
+        if (isAudible (m))
+            return;
+
+        const int unit = juce::jlimit (0, 5, preferredUnit);
+        m[6][(size_t) unit] = juce::jmax (m[6][(size_t) unit], 0.8f);
+        m[(size_t) unit][6] = juce::jmax (m[(size_t) unit][6], 0.65f);
+        normaliseMatrix (m);
+    }
+
+    inline float randomRange (juce::Random& rng, float low, float high)
+    {
+        return low + (high - low) * rng.nextFloat();
+    }
+
+    inline float musicalDivisionMs (juce::Random& rng, double bpm, int choice)
+    {
+        static const double divisions[] = { 0.25, 1.0 / 3.0, 0.5,
+                                            2.0 / 3.0, 1.0, 1.5, 2.0 };
+        const double beatMs = 60000.0 / juce::jmax (40.0, bpm);
+        const int index = juce::jlimit (0, 6, choice >= 0 ? choice : rng.nextInt (7));
+        return (float) juce::jlimit (20.0, 2000.0, beatMs * divisions[index]);
+    }
+
+    inline float randomModFreq (juce::Random& rng, bool shortDelay)
+    {
+        return shortDelay ? randomRange (rng, 0.10f, 1.80f)
+                          : randomRange (rng, 0.05f, 0.55f);
+    }
+
+    inline float randomModDepth (juce::Random& rng, bool shortDelay, float intensity)
+    {
+        const float base = shortDelay ? randomRange (rng, 0.06f, 0.30f)
+                                      : randomRange (rng, 0.005f, 0.10f);
+        return juce::jlimit (0.0f, 0.8f, base * juce::jmax (0.0f, intensity));
     }
 }
 
@@ -134,6 +320,27 @@ private:
 };
 
 //==============================================================================
+/** Matrix cell that reports right-clicks so the editor can show row/column tools. */
+class EchoMatrixMatrixCell : public juce::Slider
+{
+public:
+    std::function<void()> onRightClick;
+
+    void mouseDown (const juce::MouseEvent& e) override
+    {
+        if (e.mods.isPopupMenu())
+        {
+            if (onRightClick != nullptr)
+                onRightClick();
+
+            return;
+        }
+
+        juce::Slider::mouseDown (e);
+    }
+};
+
+//==============================================================================
 /** The 8 x 8 matrix grid fallback for precise editing. */
 class EchoMatrixMatrixGrid : public juce::Component
 {
@@ -148,8 +355,14 @@ public:
         {
             for (int destination = 0; destination < 8; ++destination)
             {
-                auto* s = new juce::Slider();
+                auto* s = new EchoMatrixMatrixCell();
                 sliders.add (s);
+                s->onRightClick = [this, source, destination]
+                {
+                    if (onCellContextMenu != nullptr)
+                        onCellContextMenu (source, destination,
+                                           juce::Desktop::getMousePosition());
+                };
                 s->setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
                 s->setTextBoxStyle (juce::Slider::TextBoxBelow, false, 52, 14);
                 s->setRange (0.0, 1.0, 0.001);
@@ -169,6 +382,8 @@ public:
             }
         }
     }
+
+    std::function<void (int, int, juce::Point<int>)> onCellContextMenu;
 
     void refresh()
     {
@@ -251,7 +466,7 @@ private:
 
     std::function<float (const juce::String&)> getValue;
     std::function<void (const juce::String&, float)> setValue;
-    juce::OwnedArray<juce::Slider> sliders;
+    juce::OwnedArray<EchoMatrixMatrixCell> sliders;
 };
 
 //==============================================================================
@@ -301,6 +516,9 @@ public:
     std::function<void (int, int)> onSelectEdge;
     std::function<void (int, int, float)> onEdgeGainChanged;
     std::function<void()> onSelectNone;
+    std::function<void (int, juce::Point<int>)> onNodeContextMenu;
+    std::function<void (int, int, juce::Point<int>)> onEdgeContextMenu;
+    std::function<void (juce::Point<int>)> onBackgroundContextMenu;
 
     EchoMatrixCloudView()
     {
@@ -521,6 +739,42 @@ public:
     {
         mousePos = e.position;
 
+        if (e.mods.isPopupMenu())
+        {
+            const int popupNode = nodeAt (e.position);
+            if (popupNode >= 0)
+            {
+                selectedNode = popupNode;
+                selectedSource = selectedDestination = -1;
+                if (onSelectNode != nullptr)
+                    onSelectNode (popupNode);
+                repaint();
+
+                if (onNodeContextMenu != nullptr)
+                    onNodeContextMenu (popupNode, e.getScreenPosition());
+                return;
+            }
+
+            int popupSource = -1, popupDestination = -1;
+            if (edgeAt (e.position, popupSource, popupDestination))
+            {
+                selectedNode = -1;
+                selectedSource = popupSource;
+                selectedDestination = popupDestination;
+                if (onSelectEdge != nullptr)
+                    onSelectEdge (popupSource, popupDestination);
+                repaint();
+
+                if (onEdgeContextMenu != nullptr)
+                    onEdgeContextMenu (popupSource, popupDestination, e.getScreenPosition());
+                return;
+            }
+
+            if (onBackgroundContextMenu != nullptr)
+                onBackgroundContextMenu (e.getScreenPosition());
+            return;
+        }
+
         const int node = nodeAt (e.position);
         if (node >= 0)
         {
@@ -719,7 +973,7 @@ private:
             result.valid = true;
             result.selfLoop = true;
             result.centre = { node.x, node.y };
-            result.ringRadius = screenRadius (source, node) + 13.0f;
+            result.ringRadius = screenRadius (source, node) + 19.0f;
             result.depth = node.z;
             result.a = result.b = node;
             return true;
@@ -956,16 +1210,8 @@ private:
 
         // A single, larger arrow at the destination end shows the signal-flow
         // direction. Draw it for every link, including zero-gain dashed links.
-        if (geometry.selfLoop)
-        {
-            const float angle = -0.72f * juce::MathConstants<float>::halfPi;
-            const auto point = geometry.centre + juce::Point<float> (
-                std::cos (angle) * geometry.ringRadius,
-                std::sin (angle) * geometry.ringRadius);
-            const auto tangent = juce::Point<float> (-std::sin (angle), std::cos (angle));
-            drawArrow (g, point, tangent, arrowColour, arrowSize);
-        }
-        else
+        // Self-loops are plain rings: the feedback path needs no arrowhead.
+        if (! geometry.selfLoop)
         {
             const auto inPoint = quadraticPoint (geometry.p0, geometry.p1, geometry.p2, 0.86f);
             const auto inTangent = quadraticTangent (geometry.p0, geometry.p1, geometry.p2, 0.86f);
@@ -1249,6 +1495,7 @@ public:
           tabs (juce::TabbedButtonBar::TabsAtTop)
     {
         setOpaque (true);
+        setWantsKeyboardFocus (true);
         setSize (1180, 760);
         setResizable (true, true);
         setResizeLimits (1000, 680, 1600, 1100);
@@ -1325,11 +1572,27 @@ public:
             setParam (EchoMatrixIds::matrix (source, destination), value);
         };
         cloud->onSelectNone = [this] { selectNone(); };
+        cloud->onNodeContextMenu = [this] (int node, juce::Point<int> screenPos)
+        {
+            showNodeMenu (node, screenPos);
+        };
+        cloud->onEdgeContextMenu = [this] (int source, int destination, juce::Point<int> screenPos)
+        {
+            showEdgeMenu (source, destination, screenPos);
+        };
+        cloud->onBackgroundContextMenu = [this] (juce::Point<int> screenPos)
+        {
+            showBackgroundMenu (screenPos);
+        };
         tabs.addTab ("Cloud", juce::Colour (0xff1b2430), cloud, true);
 
         grid = new EchoMatrixMatrixGrid (
             [this] (const juce::String& id) { return (float) getParam (id); },
             [this] (const juce::String& id, float value) { setParam (id, value); });
+        grid->onCellContextMenu = [this] (int source, int destination, juce::Point<int> screenPos)
+        {
+            showMatrixCellMenu (source, destination, screenPos);
+        };
         tabs.addTab ("Matrix", juce::Colour (0xff1b2430), grid, true);
 
         inspectorTitle.setText ("EchoMatrix", juce::dontSendNotification);
@@ -1388,9 +1651,74 @@ public:
         addAndMakeVisible (edgeKnob);
         addAndMakeVisible (outputKnob);
 
+        styleToggle (syncButton, juce::Colour (0xff4a90e2));
+        syncButton.setTooltip ("Sync this delay to the host tempo");
+        syncButton.onClick = [this] { onSyncToggled(); };
+        addAndMakeVisible (syncButton);
+
+        divisionBox.setTextWhenNothingSelected ("Division");
+        divisionBox.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff111827));
+        divisionBox.setColour (juce::ComboBox::textColourId, juce::Colours::white);
+        divisionBox.setColour (juce::ComboBox::outlineColourId, juce::Colour (0xff3a4a5e));
+        divisionBox.setColour (juce::ComboBox::arrowColourId, juce::Colours::white.withAlpha (0.7f));
+        for (int i = 0; i < EchoMatrixSync::numDivisions; ++i)
+            divisionBox.addItem (EchoMatrixSync::divisionName (i), i + 1);
+        divisionBox.onChange = [this] { onDivisionChanged(); };
+        addAndMakeVisible (divisionBox);
+
+        bpmLabel.setColour (juce::Label::textColourId, juce::Colours::white.withAlpha (0.68f));
+        bpmLabel.setFont (11.5f);
+        bpmLabel.setJustificationType (juce::Justification::centredLeft);
+        addAndMakeVisible (bpmLabel);
+
+        syncInfo.setColour (juce::Label::textColourId, juce::Colours::white.withAlpha (0.55f));
+        syncInfo.setFont (11.0f);
+        syncInfo.setJustificationType (juce::Justification::centredLeft);
+        addAndMakeVisible (syncInfo);
+
         styleButton (resetNodeButton);
         resetNodeButton.onClick = [this] { resetSelection(); };
         addAndMakeVisible (resetNodeButton);
+
+        styleButton (templatesButton);
+        styleButton (randomButton);
+        styleButton (copyButton);
+        styleButton (pasteButton);
+        styleButton (addTapButton);
+        styleButton (undoButton);
+
+        templatesButton.setTooltip ("Load a structural patch template");
+        randomButton.setTooltip ("Generate a stable, audible random patch");
+        copyButton.setTooltip ("Copy the selected delay and its routing");
+        pasteButton.setTooltip ("Paste the copied delay into the selected unit");
+        addTapButton.setTooltip ("Duplicate the selected delay into the next free unit");
+        undoButton.setTooltip ("Undo the last patch change");
+
+        templatesButton.onClick = [this] { showTemplatesMenu(); };
+        randomButton.onClick = [this] { showRandomMenu(); };
+        copyButton.onClick = [this] { copyDelay (selectedNode, true); };
+        pasteButton.onClick = [this] { pasteDelay (selectedNode, true); };
+        addTapButton.onClick = [this] { duplicateDelay (selectedNode, true); };
+        undoButton.onClick = [this] { undo(); };
+
+        addAndMakeVisible (templatesButton);
+        addAndMakeVisible (randomButton);
+        addAndMakeVisible (copyButton);
+        addAndMakeVisible (pasteButton);
+        addAndMakeVisible (addTapButton);
+        addAndMakeVisible (undoButton);
+
+        styleToggle (lockTimesButton, juce::Colour (0xff4a90e2));
+        styleToggle (lockRoutingButton, juce::Colour (0xff6ee7b7));
+        styleToggle (lockModButton, juce::Colour (0xffffb86c));
+
+        lockTimesButton.setTooltip ("Keep the current delay times when generating a new patch");
+        lockRoutingButton.setTooltip ("Keep the current matrix routing when generating a new patch");
+        lockModButton.setTooltip ("Keep the current modulation settings when generating a new patch");
+
+        addAndMakeVisible (lockTimesButton);
+        addAndMakeVisible (lockRoutingButton);
+        addAndMakeVisible (lockModButton);
 
         buildFactoryPresets();
         presetDirectory = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
@@ -1398,9 +1726,17 @@ public:
                               .getChildFile ("Presets");
         presetDirectory.createDirectory();
 
+        templateDirectory = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
+                                .getChildFile ("EchoMatrix")
+                                .getChildFile ("Templates");
+        templateDirectory.createDirectory();
+        buildFactoryTemplates();
+        refreshTemplateList();
+
         refreshPresetList (-1);
         selectNone();
         cloud->refreshModel();
+        updateToolbarState();
         startTimerHz (30);
     }
 
@@ -1418,6 +1754,13 @@ public:
 
         g.setColour (juce::Colour (0xff263241));
         g.fillRect (0, 51, getWidth(), 1);
+
+        const int tabsWidth = juce::jmax (100, getWidth() - 292 - 20);
+        g.setColour (juce::Colour (0xff121a23));
+        g.fillRect (10, 52, tabsWidth, 38);
+
+        g.setColour (juce::Colour (0xff263241));
+        g.fillRect (10, 89, tabsWidth, 1);
 
         const int inspectorX = getWidth() - 292;
         g.setColour (juce::Colour (0xff1b2430));
@@ -1440,7 +1783,20 @@ public:
 
         const int inspectorWidth = 292;
         const int tabsWidth = juce::jmax (100, getWidth() - inspectorWidth - 20);
-        tabs.setBounds (10, 58, tabsWidth, juce::jmax (100, getHeight() - 68));
+
+        auto toolbar = juce::Rectangle<int> (10, 52, tabsWidth, 38);
+        templatesButton.setBounds (toolbar.removeFromLeft (86).reduced (4, 7));
+        randomButton.setBounds (toolbar.removeFromLeft (76).reduced (4, 7));
+        copyButton.setBounds (toolbar.removeFromLeft (58).reduced (4, 7));
+        pasteButton.setBounds (toolbar.removeFromLeft (58).reduced (4, 7));
+        addTapButton.setBounds (toolbar.removeFromLeft (66).reduced (4, 7));
+        undoButton.setBounds (toolbar.removeFromLeft (58).reduced (4, 7));
+
+        lockModButton.setBounds (toolbar.removeFromRight (72).reduced (4, 7));
+        lockRoutingButton.setBounds (toolbar.removeFromRight (80).reduced (4, 7));
+        lockTimesButton.setBounds (toolbar.removeFromRight (80).reduced (4, 7));
+
+        tabs.setBounds (10, 94, tabsWidth, juce::jmax (100, getHeight() - 104));
 
         const int ix = getWidth() - inspectorWidth + 8;
         const int iw = inspectorWidth - 16;
@@ -1458,6 +1814,11 @@ public:
         mfKnob.setBounds (ix + knobWidth + 8, 176, knobWidth, knobHeight);
         mdKnob.setBounds (ix, 290, knobWidth, knobHeight);
         mwKnob.setBounds (ix + knobWidth + 8, 290, knobWidth, knobHeight);
+
+        syncButton.setBounds (ix, 410, 84, 24);
+        divisionBox.setBounds (ix + 92, 410, iw - 92, 24);
+        bpmLabel.setBounds (ix, 438, iw, 18);
+        syncInfo.setBounds (ix, 458, iw, 18);
 
         edgeKnob.setBounds (ix + 20, 188, iw - 40, 128);
         outputKnob.setBounds (ix + 20, getHeight() - 168, iw - 40, 112);
@@ -1477,6 +1838,32 @@ public:
             grid->refresh();
 
         refreshInspectorValues();
+
+        if (selectedNode >= 0 && selectedNode < 6)
+            refreshSyncControls (selectedNode);
+    }
+
+    bool keyPressed (const juce::KeyPress& key) override
+    {
+        if (key == juce::KeyPress ('z', juce::ModifierKeys::commandModifier, 0))
+        {
+            undo();
+            return true;
+        }
+
+        if (key == juce::KeyPress ('c', juce::ModifierKeys::commandModifier, 0))
+        {
+            copyDelay (selectedNode, true);
+            return true;
+        }
+
+        if (key == juce::KeyPress ('v', juce::ModifierKeys::commandModifier, 0))
+        {
+            pasteDelay (selectedNode, true);
+            return true;
+        }
+
+        return false;
     }
 
 private:
@@ -1520,6 +1907,139 @@ private:
         if (grid != nullptr)
             grid->refresh();
         refreshInspectorValues();
+        if (selectedNode >= 0 && selectedNode < 6)
+            refreshSyncControls (selectedNode);
+        updateToolbarState();
+    }
+
+    EchoMatrixPatch::ParamMap currentValues() const
+    {
+        EchoMatrixPatch::ParamMap values;
+
+        for (const auto& item : processor.fStateUI.getMap())
+            values[juce::String (item.first)] = (float) *item.second;
+
+        return values;
+    }
+
+    struct PatchState
+    {
+        EchoMatrixPatch::ParamMap values;
+        std::array<EchoMatrixSync::State, 6> sync {};
+    };
+
+    PatchState currentPatchState() const
+    {
+        PatchState state;
+        state.values = currentValues();
+        state.sync = processor.getDelaySyncStates();
+        return state;
+    }
+
+    void applyPatchState (const PatchState& state, bool resetFirst)
+    {
+        processor.setDelaySyncStates (state.sync);
+        applyPresetValues (state.values, resetFirst);
+        processor.applyDelaySyncIfNeeded (true);
+    }
+
+    void pushUndo()
+    {
+        undoStack.push_back (currentPatchState());
+
+        if (undoStack.size() > 32)
+            undoStack.erase (undoStack.begin());
+
+        updateToolbarState();
+    }
+
+    void undo()
+    {
+        if (undoStack.empty())
+        {
+            statusLabel.setText ("Nothing to undo", juce::dontSendNotification);
+            return;
+        }
+
+        auto state = undoStack.back();
+        undoStack.pop_back();
+        applyPatchState (state, true);
+        selectNone();
+        clearPresetSelection();
+        updateToolbarState();
+        statusLabel.setText ("Undo", juce::dontSendNotification);
+    }
+
+    void updateToolbarState()
+    {
+        const bool delaySelected = selectedNode >= 0 && selectedNode < 6;
+        copyButton.setEnabled (delaySelected);
+        pasteButton.setEnabled (delaySelected && delayClipboard.valid);
+        addTapButton.setEnabled (delaySelected);
+        undoButton.setEnabled (! undoStack.empty());
+    }
+
+    void clearPresetSelection()
+    {
+        updatingPresetList = true;
+        presetBox.setSelectedId (0, juce::dontSendNotification);
+        presetBox.setText ("Select preset...", juce::dontSendNotification);
+        updatingPresetList = false;
+    }
+
+    static std::array<bool, 6> activeUnits (const EchoMatrixPatch::ParamMap& values)
+    {
+        std::array<bool, 6> active {};
+
+        for (int unit = 0; unit < 6; ++unit)
+        {
+            if (EchoMatrixPatch::valueOf (values, EchoMatrixIds::delayTime (unit), 0.0f) > 0.001f)
+                active[(size_t) unit] = true;
+
+            for (int source = 0; source < 8; ++source)
+                if (EchoMatrixPatch::valueOf (values,
+                                              EchoMatrixIds::matrix (source, unit), 0.0f) > 0.0005f)
+                    active[(size_t) unit] = true;
+
+            for (int destination = 0; destination < 8; ++destination)
+                if (EchoMatrixPatch::valueOf (values,
+                                              EchoMatrixIds::matrix (unit, destination), 0.0f) > 0.0005f)
+                    active[(size_t) unit] = true;
+        }
+
+        return active;
+    }
+
+    static void copySection (EchoMatrixPatch::ParamMap& destination,
+                             const EchoMatrixPatch::ParamMap& source,
+                             bool times, bool routing, bool modulation)
+    {
+        for (int unit = 0; unit < 6; ++unit)
+        {
+            if (times)
+                destination[EchoMatrixIds::delayTime (unit)] =
+                    EchoMatrixPatch::valueOf (source, EchoMatrixIds::delayTime (unit), 0.0f);
+
+            if (modulation)
+            {
+                destination[EchoMatrixIds::modFreq (unit)] =
+                    EchoMatrixPatch::valueOf (source, EchoMatrixIds::modFreq (unit), 0.05f);
+                destination[EchoMatrixIds::modDepth (unit)] =
+                    EchoMatrixPatch::valueOf (source, EchoMatrixIds::modDepth (unit), 0.0f);
+                destination[EchoMatrixIds::modWave (unit)] =
+                    EchoMatrixPatch::valueOf (source, EchoMatrixIds::modWave (unit), 0.5f);
+            }
+        }
+
+        if (routing)
+        {
+            for (int sourceUnit = 0; sourceUnit < 8; ++sourceUnit)
+                for (int destinationUnit = 0; destinationUnit < 8; ++destinationUnit)
+                    destination[EchoMatrixIds::matrix (sourceUnit, destinationUnit)] =
+                        EchoMatrixPatch::valueOf (source,
+                                                  EchoMatrixIds::matrix (sourceUnit, destinationUnit),
+                                                  0.0f);
+        }
     }
 
     void selectNone()
@@ -1535,12 +2055,17 @@ private:
         mwKnob.setVisible (false);
         edgeKnob.setVisible (false);
         resetNodeButton.setVisible (false);
+        syncButton.setVisible (false);
+        divisionBox.setVisible (false);
+        bpmLabel.setVisible (false);
+        syncInfo.setVisible (false);
 
         inspectorTitle.setText ("EchoMatrix", juce::dontSendNotification);
         inspectorInfo.setText ("Select a delay or connection to edit it.\n"
                               "Drag the background to rotate, scroll to zoom.",
                               juce::dontSendNotification);
         refreshInspectorValues();
+        updateToolbarState();
     }
 
     void selectNode (int node)
@@ -1556,7 +2081,11 @@ private:
         mdKnob.setVisible (delay);
         mwKnob.setVisible (delay);
         edgeKnob.setVisible (false);
-        resetNodeButton.setVisible (node >= 0);
+        resetNodeButton.setVisible (delay);
+        syncButton.setVisible (delay);
+        divisionBox.setVisible (delay);
+        bpmLabel.setVisible (delay);
+        syncInfo.setVisible (delay);
 
         if (delay)
         {
@@ -1564,12 +2093,14 @@ private:
             mfKnob.setParamId (EchoMatrixIds::delay (node, "ModFreq", "MF"));
             mdKnob.setParamId (EchoMatrixIds::delay (node, "ModDepth", "MD"));
             mwKnob.setParamId (EchoMatrixIds::delay (node, "ModWave", "MW"));
+            refreshSyncControls (node);
         }
 
         inspectorTitle.setText (delay ? "Delay U" + juce::String (node)
                                       : (node == 6 ? "L - Left Port" : "R - Right Port"),
                                  juce::dontSendNotification);
         refreshInspectorValues();
+        updateToolbarState();
     }
 
     void selectEdge (int source, int destination)
@@ -1586,12 +2117,17 @@ private:
         mwKnob.setVisible (false);
         edgeKnob.setVisible (true);
         resetNodeButton.setVisible (true);
+        syncButton.setVisible (false);
+        divisionBox.setVisible (false);
+        bpmLabel.setVisible (false);
+        syncInfo.setVisible (false);
 
         edgeKnob.setParamId (EchoMatrixIds::matrix (source, destination));
         edgeKnob.setTitleText (EchoMatrixIds::displayUnit (source)
                                + " to " + EchoMatrixIds::displayUnit (destination));
         inspectorTitle.setText ("Connection", juce::dontSendNotification);
         refreshInspectorValues();
+        updateToolbarState();
     }
 
     void refreshInspectorValues()
@@ -1641,10 +2177,122 @@ private:
         }
     }
 
+    void refreshSyncControls (int unit)
+    {
+        if (unit < 0 || unit >= 6)
+            return;
+
+        const auto state = processor.getDelaySyncStates()[(size_t) unit];
+        updatingSyncControls = true;
+
+        if (syncButton.getToggleState() != state.enabled)
+            syncButton.setToggleState (state.enabled, juce::dontSendNotification);
+
+        const int divisionId = state.division + 1;
+        if (! divisionBox.isPopupActive())
+        {
+            if (divisionBox.getSelectedId() != divisionId)
+                divisionBox.setSelectedId (divisionId, juce::dontSendNotification);
+
+            divisionBox.setEnabled (state.enabled);
+        }
+
+        dtKnob.setEnabled (! state.enabled);
+
+        updatingSyncControls = false;
+
+        const double bpm = processor.getHostBpm();
+        const bool hostValid = processor.hasHostBpm();
+        bpmLabel.setText ("Host BPM: " + juce::String (bpm, 1)
+                              + (hostValid ? juce::String() : " (default)"),
+                          juce::dontSendNotification);
+
+        if (state.enabled)
+        {
+            const double ms = EchoMatrixSync::divisionMs (state.division, bpm);
+            auto text = juce::String (EchoMatrixSync::divisionName (state.division))
+                      + " = " + juce::String (ms, 1) + " ms";
+
+            if (EchoMatrixSync::isClamped (state.division, bpm))
+                text += " (clamped)";
+
+            syncInfo.setText (text, juce::dontSendNotification);
+        }
+        else
+        {
+            syncInfo.setText ("Free time: "
+                                  + juce::String (getParam (EchoMatrixIds::delayTime (unit)), 1)
+                                  + " ms",
+                              juce::dontSendNotification);
+        }
+    }
+
+    void onSyncToggled()
+    {
+        if (updatingSyncControls || selectedNode < 0 || selectedNode >= 6)
+            return;
+
+        pushUndo();
+        auto states = processor.getDelaySyncStates();
+        auto& state = states[(size_t) selectedNode];
+        state.enabled = syncButton.getToggleState();
+
+        if (state.enabled
+            && (state.division < 0 || state.division >= EchoMatrixSync::numDivisions))
+            state.division = EchoMatrixSync::defaultDivision;
+
+        processor.setDelaySyncStates (states);
+        clearPresetSelection();
+        refreshAll();
+        refreshSyncControls (selectedNode);
+
+        statusLabel.setText (state.enabled
+                                 ? "Delay " + EchoMatrixIds::displayUnit (selectedNode)
+                                       + " synced to " + EchoMatrixSync::divisionName (state.division)
+                                 : "Delay " + EchoMatrixIds::displayUnit (selectedNode)
+                                       + " free time",
+                             juce::dontSendNotification);
+    }
+
+    void onDivisionChanged()
+    {
+        if (updatingSyncControls || selectedNode < 0 || selectedNode >= 6)
+            return;
+
+        const int division = divisionBox.getSelectedId() - 1;
+        if (division < 0 || division >= EchoMatrixSync::numDivisions)
+            return;
+
+        auto states = processor.getDelaySyncStates();
+        auto& state = states[(size_t) selectedNode];
+
+        if (! state.enabled || state.division == division)
+            return;
+
+        pushUndo();
+        state.division = division;
+        processor.setDelaySyncStates (states);
+        clearPresetSelection();
+        refreshAll();
+        refreshSyncControls (selectedNode);
+        statusLabel.setText ("Delay " + EchoMatrixIds::displayUnit (selectedNode)
+                                 + " sync: " + EchoMatrixSync::divisionName (division),
+                             juce::dontSendNotification);
+    }
+
     void resetSelection()
     {
+        if (! ((selectedNode >= 0 && selectedNode < 6) || selectedSource >= 0))
+            return;
+
+        pushUndo();
+
         if (selectedNode >= 0 && selectedNode < 6)
         {
+            auto sync = processor.getDelaySyncStates();
+            sync[(size_t) selectedNode] = {};
+            processor.setDelaySyncStates (sync);
+
             setParam (EchoMatrixIds::delay (selectedNode, "Delay_Time", "DT"), 0.0);
             setParam (EchoMatrixIds::delay (selectedNode, "ModFreq", "MF"), 0.05);
             setParam (EchoMatrixIds::delay (selectedNode, "ModDepth", "MD"), 0.0);
@@ -1667,6 +2315,8 @@ private:
 
     void loadInit()
     {
+        pushUndo();
+        processor.setDelaySyncStates ({});
         resetAll();
         selectNone();
         if (cloud != nullptr)
@@ -1674,6 +2324,361 @@ private:
         presetBox.setSelectedId (1, juce::dontSendNotification);
         presetNameEditor.setText ({}, juce::dontSendNotification);
         statusLabel.setText ("Initialized", juce::dontSendNotification);
+    }
+
+    struct DelayClipboard
+    {
+        bool valid = false;
+        int sourceUnit = -1;
+        float delayMs = 0.0f;
+        float modFreq = 0.05f;
+        float modDepth = 0.0f;
+        float modWave = 0.5f;
+        EchoMatrixSync::State sync;
+        std::array<float, 8> incoming {};
+        std::array<float, 8> outgoing {};
+    };
+
+    DelayClipboard delayClipboard;
+
+    void copyDelay (int node, bool includeRouting)
+    {
+        if (node < 0 || node >= 6)
+            return;
+
+        delayClipboard.valid = true;
+        delayClipboard.sourceUnit = node;
+        delayClipboard.delayMs = (float) getParam (EchoMatrixIds::delayTime (node));
+        delayClipboard.modFreq = (float) getParam (EchoMatrixIds::modFreq (node));
+        delayClipboard.modDepth = (float) getParam (EchoMatrixIds::modDepth (node));
+        delayClipboard.modWave = (float) getParam (EchoMatrixIds::modWave (node));
+        delayClipboard.sync = processor.getDelaySyncStates()[(size_t) node];
+
+        for (int source = 0; source < 8; ++source)
+            delayClipboard.incoming[(size_t) source] =
+                (float) getParam (EchoMatrixIds::matrix (source, node));
+
+        for (int destination = 0; destination < 8; ++destination)
+            delayClipboard.outgoing[(size_t) destination] =
+                (float) getParam (EchoMatrixIds::matrix (node, destination));
+
+        statusLabel.setText ("Copied delay " + EchoMatrixIds::displayUnit (node)
+                                 + (includeRouting ? " + routing" : " settings"),
+                             juce::dontSendNotification);
+        updateToolbarState();
+    }
+
+    void pasteDelay (int target, bool includeRouting)
+    {
+        if (target < 0 || target >= 6 || ! delayClipboard.valid)
+            return;
+
+        pushUndo();
+
+        auto sync = processor.getDelaySyncStates();
+        sync[(size_t) target] = delayClipboard.sync;
+        processor.setDelaySyncStates (sync);
+
+        EchoMatrixPatch::ParamMap values;
+        EchoMatrixPatch::setDelay (values, target,
+                                   delayClipboard.delayMs,
+                                   delayClipboard.modFreq,
+                                   delayClipboard.modDepth,
+                                   delayClipboard.modWave);
+
+        if (includeRouting)
+        {
+            for (int source = 0; source < 8; ++source)
+                values[EchoMatrixIds::matrix (source, target)] = 0.0f;
+
+            for (int destination = 0; destination < 8; ++destination)
+                values[EchoMatrixIds::matrix (target, destination)] = 0.0f;
+
+            for (int source = 0; source < 8; ++source)
+            {
+                const int mappedSource = source == delayClipboard.sourceUnit ? target : source;
+                values[EchoMatrixIds::matrix (mappedSource, target)] =
+                    delayClipboard.incoming[(size_t) source];
+            }
+
+            for (int destination = 0; destination < 8; ++destination)
+            {
+                const int mappedDestination = destination == delayClipboard.sourceUnit ? target
+                                                                                        : destination;
+                values[EchoMatrixIds::matrix (target, mappedDestination)] =
+                    delayClipboard.outgoing[(size_t) destination];
+            }
+
+            auto merged = currentValues();
+            for (const auto& item : values)
+                merged[item.first] = item.second;
+
+            auto m = EchoMatrixPatch::readMatrix (merged);
+            EchoMatrixPatch::normaliseMatrix (m);
+            EchoMatrixPatch::writeMatrix (merged, m);
+            applyPresetValues (merged, false);
+        }
+        else
+        {
+            applyPresetValues (values, false);
+        }
+
+        processor.applyDelaySyncIfNeeded (true);
+        clearPresetSelection();
+        selectNode (target);
+        statusLabel.setText ("Pasted delay into " + EchoMatrixIds::displayUnit (target),
+                             juce::dontSendNotification);
+    }
+
+    int findFreeDelay (int excludeUnit = -1) const
+    {
+        for (int unit = 0; unit < 6; ++unit)
+        {
+            if (unit == excludeUnit)
+                continue;
+
+            bool used = getParam (EchoMatrixIds::delayTime (unit)) > 0.001;
+
+            for (int source = 0; source < 8 && ! used; ++source)
+                used = getParam (EchoMatrixIds::matrix (source, unit)) > 0.0005;
+
+            for (int destination = 0; destination < 8 && ! used; ++destination)
+                used = getParam (EchoMatrixIds::matrix (unit, destination)) > 0.0005;
+
+            if (! used)
+                return unit;
+        }
+
+        return -1;
+    }
+
+    void duplicateDelay (int source, bool offsetTime)
+    {
+        if (source < 0 || source >= 6)
+            return;
+
+        const int target = findFreeDelay (source);
+        if (target < 0)
+        {
+            statusLabel.setText ("No free delay for a new tap", juce::dontSendNotification);
+            return;
+        }
+
+        copyDelay (source, true);
+
+        pushUndo();
+
+        auto sync = processor.getDelaySyncStates();
+        sync[(size_t) target] = delayClipboard.sync;
+
+        if (offsetTime && sync[(size_t) target].enabled)
+            sync[(size_t) target].division = juce::jlimit (
+                0, EchoMatrixSync::numDivisions - 1,
+                sync[(size_t) target].division + 1);
+
+        processor.setDelaySyncStates (sync);
+
+        EchoMatrixPatch::ParamMap values;
+        float newTime = delayClipboard.delayMs;
+
+        if (offsetTime)
+            newTime = sync[(size_t) target].enabled
+                        ? (float) EchoMatrixSync::divisionMs (sync[(size_t) target].division,
+                                                              processor.getHostBpm())
+                        : (newTime > 0.0f ? juce::jlimit (20.0f, 2000.0f, newTime * 1.5f)
+                                          : 250.0f);
+
+        EchoMatrixPatch::setDelay (values, target,
+                                   newTime,
+                                   delayClipboard.modFreq,
+                                   delayClipboard.modDepth,
+                                   delayClipboard.modWave);
+
+        for (int unit = 0; unit < 8; ++unit)
+        {
+            const int mappedSource = unit == delayClipboard.sourceUnit ? target : unit;
+            if (delayClipboard.incoming[(size_t) unit] > 0.0005f)
+                values[EchoMatrixIds::matrix (mappedSource, target)] =
+                    delayClipboard.incoming[(size_t) unit] * 0.8f;
+
+            const int mappedDestination = unit == delayClipboard.sourceUnit ? target : unit;
+            if (delayClipboard.outgoing[(size_t) unit] > 0.0005f)
+                values[EchoMatrixIds::matrix (target, mappedDestination)] =
+                    delayClipboard.outgoing[(size_t) unit] * 0.8f;
+        }
+
+        bool hasInput = false;
+        bool hasOutput = false;
+        for (int unit = 0; unit < 8; ++unit)
+        {
+            if (unit != target
+                && values.count (EchoMatrixIds::matrix (unit, target)) > 0
+                && values[EchoMatrixIds::matrix (unit, target)] > 0.0005f)
+                hasInput = true;
+
+            if (unit != target
+                && values.count (EchoMatrixIds::matrix (target, unit)) > 0
+                && values[EchoMatrixIds::matrix (target, unit)] > 0.0005f)
+                hasOutput = true;
+        }
+
+        if (! hasInput)
+            values[EchoMatrixIds::matrix (6, target)] = 0.8f;
+
+        if (! hasOutput)
+        {
+            values[EchoMatrixIds::matrix (target, 6)] = 0.6f;
+            values[EchoMatrixIds::matrix (target, 7)] = 0.6f;
+        }
+
+        auto merged = currentValues();
+        for (const auto& item : values)
+            merged[item.first] = item.second;
+
+        auto m = EchoMatrixPatch::readMatrix (merged);
+        EchoMatrixPatch::normaliseMatrix (m);
+        EchoMatrixPatch::writeMatrix (merged, m);
+        applyPresetValues (merged, false);
+        processor.applyDelaySyncIfNeeded (true);
+
+        clearPresetSelection();
+        selectNode (target);
+        statusLabel.setText ("Added tap " + EchoMatrixIds::displayUnit (target),
+                             juce::dontSendNotification);
+    }
+
+    std::array<float, 8> matrixRowClipboard {};
+    int matrixRowClipboardSource = -1;
+    bool hasMatrixRowClipboard = false;
+
+    std::array<float, 8> matrixColumnClipboard {};
+    int matrixColumnClipboardDestination = -1;
+    bool hasMatrixColumnClipboard = false;
+
+    void copyMatrixRow (int source)
+    {
+        if (source < 0 || source >= 8)
+            return;
+
+        for (int destination = 0; destination < 8; ++destination)
+            matrixRowClipboard[(size_t) destination] =
+                (float) getParam (EchoMatrixIds::matrix (source, destination));
+
+        matrixRowClipboardSource = source;
+        hasMatrixRowClipboard = true;
+        statusLabel.setText ("Copied matrix row " + EchoMatrixIds::displayUnit (source),
+                             juce::dontSendNotification);
+    }
+
+    void copyMatrixColumn (int destination)
+    {
+        if (destination < 0 || destination >= 8)
+            return;
+
+        for (int source = 0; source < 8; ++source)
+            matrixColumnClipboard[(size_t) source] =
+                (float) getParam (EchoMatrixIds::matrix (source, destination));
+
+        matrixColumnClipboardDestination = destination;
+        hasMatrixColumnClipboard = true;
+        statusLabel.setText ("Copied matrix column " + EchoMatrixIds::displayUnit (destination),
+                             juce::dontSendNotification);
+    }
+
+    void pasteMatrixRow (int source)
+    {
+        if (source < 0 || source >= 8 || ! hasMatrixRowClipboard)
+            return;
+
+        pushUndo();
+        EchoMatrixPatch::ParamMap values;
+
+        for (int destination = 0; destination < 8; ++destination)
+            values[EchoMatrixIds::matrix (source, destination)] =
+                matrixRowClipboard[(size_t) destination];
+
+        applyPresetValues (values, false);
+        clearPresetSelection();
+        statusLabel.setText ("Pasted matrix row " + EchoMatrixIds::displayUnit (source),
+                             juce::dontSendNotification);
+    }
+
+    void pasteMatrixColumn (int destination)
+    {
+        if (destination < 0 || destination >= 8 || ! hasMatrixColumnClipboard)
+            return;
+
+        pushUndo();
+        EchoMatrixPatch::ParamMap values;
+
+        for (int source = 0; source < 8; ++source)
+            values[EchoMatrixIds::matrix (source, destination)] =
+                matrixColumnClipboard[(size_t) source];
+
+        applyPresetValues (values, false);
+        clearPresetSelection();
+        statusLabel.setText ("Pasted matrix column " + EchoMatrixIds::displayUnit (destination),
+                             juce::dontSendNotification);
+    }
+
+    void clearMatrixRow (int source)
+    {
+        if (source < 0 || source >= 8)
+            return;
+
+        pushUndo();
+        EchoMatrixPatch::ParamMap values;
+
+        for (int destination = 0; destination < 8; ++destination)
+            values[EchoMatrixIds::matrix (source, destination)] = 0.0f;
+
+        applyPresetValues (values, false);
+        clearPresetSelection();
+        statusLabel.setText ("Cleared matrix row " + EchoMatrixIds::displayUnit (source),
+                             juce::dontSendNotification);
+    }
+
+    void clearMatrixColumn (int destination)
+    {
+        if (destination < 0 || destination >= 8)
+            return;
+
+        pushUndo();
+        EchoMatrixPatch::ParamMap values;
+
+        for (int source = 0; source < 8; ++source)
+            values[EchoMatrixIds::matrix (source, destination)] = 0.0f;
+
+        applyPresetValues (values, false);
+        clearPresetSelection();
+        statusLabel.setText ("Cleared matrix column " + EchoMatrixIds::displayUnit (destination),
+                             juce::dontSendNotification);
+    }
+
+    void clearMatrix()
+    {
+        pushUndo();
+        EchoMatrixPatch::ParamMap values;
+
+        for (int source = 0; source < 8; ++source)
+            for (int destination = 0; destination < 8; ++destination)
+                values[EchoMatrixIds::matrix (source, destination)] = 0.0f;
+
+        applyPresetValues (values, false);
+        clearPresetSelection();
+        statusLabel.setText ("Cleared matrix routing", juce::dontSendNotification);
+    }
+
+    void normaliseMatrix()
+    {
+        pushUndo();
+        auto values = currentValues();
+        auto m = EchoMatrixPatch::readMatrix (values);
+        EchoMatrixPatch::normaliseMatrix (m);
+        EchoMatrixPatch::writeMatrix (values, m);
+        applyPresetValues (values, false);
+        clearPresetSelection();
+        statusLabel.setText ("Normalised matrix", juce::dontSendNotification);
     }
 
     struct FactoryPreset
@@ -1730,6 +2735,1172 @@ private:
             { mx (2, 6), 0.75f }, { mx (3, 7), 0.75f },
             { mx (6, 6), 0.75f }, { mx (7, 7), 0.75f }
         });
+    }
+
+    struct PatchTemplate
+    {
+        juce::String name;
+        juce::String description;
+        EchoMatrixPatch::ParamMap values;
+        std::array<EchoMatrixSync::State, 6> sync {};
+    };
+
+    struct TemplateEntry
+    {
+        juce::String name;
+        juce::String description;
+        int factoryIndex = -1;
+        juce::File file;
+    };
+
+    std::vector<PatchTemplate> factoryTemplates;
+    std::vector<TemplateEntry> templateEntries;
+    juce::File templateDirectory;
+
+    void buildFactoryTemplates()
+    {
+        factoryTemplates.clear();
+
+        auto add = [this] (const juce::String& name,
+                           const juce::String& description,
+                           const EchoMatrixPatch::ParamMap& values,
+                           const std::array<EchoMatrixSync::State, 6>& sync = {})
+        {
+            PatchTemplate preset;
+            preset.name = name;
+            preset.description = description;
+            preset.values = values;
+            preset.sync = sync;
+            factoryTemplates.push_back (preset);
+        };
+
+        for (const auto& preset : factoryPresets)
+            add (preset.name, "Factory preset patch", preset.values);
+
+        auto finish = [] (EchoMatrixPatch::ParamMap& values)
+        {
+            auto m = EchoMatrixPatch::readMatrix (values);
+            EchoMatrixPatch::normaliseMatrix (m);
+            EchoMatrixPatch::ensureAudible (m, 0);
+            EchoMatrixPatch::writeMatrix (values, m);
+        };
+
+        {
+            EchoMatrixPatch::ParamMap v;
+            v[EchoMatrixIds::outputGain()] = 0.9f;
+            EchoMatrixPatch::setDelay (v, 0, 375.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 1, 500.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 2, 250.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 3, 750.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setGain (v, 6, 0, 0.8f);
+            EchoMatrixPatch::setGain (v, 7, 1, 0.8f);
+            EchoMatrixPatch::setGain (v, 6, 2, 0.5f);
+            EchoMatrixPatch::setGain (v, 7, 3, 0.5f);
+            EchoMatrixPatch::setGain (v, 0, 6, 0.6f);
+            EchoMatrixPatch::setGain (v, 1, 7, 0.6f);
+            EchoMatrixPatch::setGain (v, 2, 6, 0.5f);
+            EchoMatrixPatch::setGain (v, 3, 7, 0.5f);
+            EchoMatrixPatch::setGain (v, 0, 0, 0.35f);
+            EchoMatrixPatch::setGain (v, 1, 1, 0.35f);
+            EchoMatrixPatch::setGain (v, 2, 2, 0.30f);
+            EchoMatrixPatch::setGain (v, 3, 3, 0.30f);
+            EchoMatrixPatch::setGain (v, 6, 6, 0.7f);
+            EchoMatrixPatch::setGain (v, 7, 7, 0.7f);
+            finish (v);
+            add ("4-Tap Rhythmic",
+                 "Four tempo-related taps with gentle feedback", v);
+        }
+
+        {
+            EchoMatrixPatch::ParamMap v;
+            v[EchoMatrixIds::outputGain()] = 0.9f;
+            EchoMatrixPatch::setDelay (v, 0, 120.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 1, 240.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 2, 480.0f, 0.05f, 0.03f, 0.5f);
+            EchoMatrixPatch::setGain (v, 6, 0, 0.9f);
+            EchoMatrixPatch::setGain (v, 0, 1, 0.6f);
+            EchoMatrixPatch::setGain (v, 1, 2, 0.55f);
+            EchoMatrixPatch::setGain (v, 2, 6, 0.7f);
+            EchoMatrixPatch::setGain (v, 2, 7, 0.5f);
+            EchoMatrixPatch::setGain (v, 2, 0, 0.2f);
+            EchoMatrixPatch::setGain (v, 6, 6, 0.6f);
+            EchoMatrixPatch::setGain (v, 7, 7, 0.6f);
+            finish (v);
+            add ("Series 3 Delays",
+                 "Increasing taps in series with a short regeneration loop", v);
+        }
+
+        {
+            EchoMatrixPatch::ParamMap v;
+            v[EchoMatrixIds::outputGain()] = 0.9f;
+            EchoMatrixPatch::setDelay (v, 0, 187.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 1, 250.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 2, 375.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 3, 500.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setGain (v, 6, 0, 0.7f);
+            EchoMatrixPatch::setGain (v, 7, 1, 0.7f);
+            EchoMatrixPatch::setGain (v, 6, 2, 0.6f);
+            EchoMatrixPatch::setGain (v, 7, 3, 0.6f);
+            EchoMatrixPatch::setGain (v, 0, 6, 0.6f);
+            EchoMatrixPatch::setGain (v, 1, 7, 0.6f);
+            EchoMatrixPatch::setGain (v, 2, 6, 0.5f);
+            EchoMatrixPatch::setGain (v, 3, 7, 0.5f);
+            EchoMatrixPatch::setGain (v, 0, 0, 0.4f);
+            EchoMatrixPatch::setGain (v, 1, 1, 0.4f);
+            EchoMatrixPatch::setGain (v, 2, 2, 0.4f);
+            EchoMatrixPatch::setGain (v, 3, 3, 0.4f);
+            EchoMatrixPatch::setGain (v, 6, 6, 0.7f);
+            EchoMatrixPatch::setGain (v, 7, 7, 0.7f);
+            finish (v);
+            add ("Parallel 4 Taps",
+                 "Four parallel taps spread across a rhythmic grid", v);
+        }
+
+        {
+            EchoMatrixPatch::ParamMap v;
+            v[EchoMatrixIds::outputGain()] = 0.9f;
+            EchoMatrixPatch::setDelay (v, 0, 250.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 1, 375.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setGain (v, 6, 0, 0.9f);
+            EchoMatrixPatch::setGain (v, 7, 1, 0.9f);
+            EchoMatrixPatch::setGain (v, 0, 1, 0.45f);
+            EchoMatrixPatch::setGain (v, 1, 0, 0.45f);
+            EchoMatrixPatch::setGain (v, 0, 0, 0.2f);
+            EchoMatrixPatch::setGain (v, 1, 1, 0.2f);
+            EchoMatrixPatch::setGain (v, 0, 6, 0.65f);
+            EchoMatrixPatch::setGain (v, 1, 7, 0.65f);
+            EchoMatrixPatch::setGain (v, 6, 6, 0.7f);
+            EchoMatrixPatch::setGain (v, 7, 7, 0.7f);
+            finish (v);
+            add ("Cross Feedback",
+                 "Two delay lines with stereo cross-feedback", v);
+        }
+
+        {
+            EchoMatrixPatch::ParamMap v;
+            v[EchoMatrixIds::outputGain()] = 0.9f;
+            EchoMatrixPatch::setDelay (v, 0, 180.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 1, 320.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 2, 540.0f, 0.05f, 0.02f, 0.5f);
+            EchoMatrixPatch::setGain (v, 6, 0, 0.8f);
+            EchoMatrixPatch::setGain (v, 7, 1, 0.8f);
+            EchoMatrixPatch::setGain (v, 0, 2, 0.5f);
+            EchoMatrixPatch::setGain (v, 1, 2, 0.4f);
+            EchoMatrixPatch::setGain (v, 2, 0, 0.25f);
+            EchoMatrixPatch::setGain (v, 2, 6, 0.6f);
+            EchoMatrixPatch::setGain (v, 0, 7, 0.3f);
+            EchoMatrixPatch::setGain (v, 1, 6, 0.3f);
+            EchoMatrixPatch::setGain (v, 0, 0, 0.2f);
+            EchoMatrixPatch::setGain (v, 1, 1, 0.2f);
+            EchoMatrixPatch::setGain (v, 6, 6, 0.65f);
+            EchoMatrixPatch::setGain (v, 7, 7, 0.65f);
+            finish (v);
+            add ("Sparse Network",
+                 "Three delays with a small feedback network", v);
+        }
+
+        {
+            EchoMatrixPatch::ParamMap v;
+            v[EchoMatrixIds::outputGain()] = 0.9f;
+            EchoMatrixPatch::setDelay (v, 0, 375.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 1, 500.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 2, 250.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setDelay (v, 3, 750.0f, 0.05f, 0.0f, 0.5f);
+            EchoMatrixPatch::setGain (v, 6, 0, 0.8f);
+            EchoMatrixPatch::setGain (v, 7, 1, 0.8f);
+            EchoMatrixPatch::setGain (v, 6, 2, 0.5f);
+            EchoMatrixPatch::setGain (v, 7, 3, 0.5f);
+            EchoMatrixPatch::setGain (v, 0, 6, 0.6f);
+            EchoMatrixPatch::setGain (v, 1, 7, 0.6f);
+            EchoMatrixPatch::setGain (v, 2, 6, 0.5f);
+            EchoMatrixPatch::setGain (v, 3, 7, 0.5f);
+            EchoMatrixPatch::setGain (v, 0, 0, 0.35f);
+            EchoMatrixPatch::setGain (v, 1, 1, 0.35f);
+            EchoMatrixPatch::setGain (v, 2, 2, 0.30f);
+            EchoMatrixPatch::setGain (v, 3, 3, 0.30f);
+            EchoMatrixPatch::setGain (v, 6, 6, 0.7f);
+            EchoMatrixPatch::setGain (v, 7, 7, 0.7f);
+            finish (v);
+
+            std::array<EchoMatrixSync::State, 6> sync {};
+            sync[0] = { true, 7 };   // 1/8 dotted
+            sync[1] = { true, 8 };   // 1/4
+            sync[2] = { true, 5 };   // 1/8
+            sync[3] = { true, 10 };  // 1/4 dotted
+            add ("Tempo-Synced 4-Tap",
+                 "Four host-tempo-synced taps", v, sync);
+        }
+    }
+
+    juce::String readTemplateName (const juce::File& file) const
+    {
+        juce::XmlDocument document (file);
+        if (auto xml = document.getDocumentElementIfTagMatches ("EchoMatrixTemplate"))
+        {
+            const auto name = xml->getStringAttribute ("name");
+            if (name.isNotEmpty())
+                return name;
+        }
+
+        return file.getFileNameWithoutExtension();
+    }
+
+    juce::String readTemplateDescription (const juce::File& file) const
+    {
+        juce::XmlDocument document (file);
+        if (auto xml = document.getDocumentElementIfTagMatches ("EchoMatrixTemplate"))
+        {
+            const auto description = xml->getStringAttribute ("description");
+            if (description.isNotEmpty())
+                return description;
+        }
+
+        return "User template";
+    }
+
+    void refreshTemplateList()
+    {
+        templateEntries.clear();
+
+        for (int i = 0; i < (int) factoryTemplates.size(); ++i)
+            templateEntries.push_back ({ factoryTemplates[(size_t) i].name,
+                                         factoryTemplates[(size_t) i].description,
+                                         i, {} });
+
+        juce::Array<juce::File> files;
+        templateDirectory.findChildFiles (files, juce::File::findFiles, false,
+                                          "*.echomatrix-template.xml");
+        files.sort();
+
+        for (const auto& file : files)
+            templateEntries.push_back ({ readTemplateName (file),
+                                         readTemplateDescription (file),
+                                         -1, file });
+    }
+
+    bool loadTemplateValues (int index, EchoMatrixPatch::ParamMap& values,
+                             std::array<EchoMatrixSync::State, 6>& sync) const
+    {
+        if (index < 0 || index >= (int) templateEntries.size())
+            return false;
+
+        const auto& entry = templateEntries[(size_t) index];
+
+        if (entry.factoryIndex >= 0
+            && entry.factoryIndex < (int) factoryTemplates.size())
+        {
+            values = factoryTemplates[(size_t) entry.factoryIndex].values;
+            sync = factoryTemplates[(size_t) entry.factoryIndex].sync;
+            return true;
+        }
+
+        juce::XmlDocument document (entry.file);
+        auto xml = document.getDocumentElementIfTagMatches ("EchoMatrixTemplate");
+        if (xml == nullptr)
+            return false;
+
+        for (auto* child = xml->getFirstChildElement(); child != nullptr;
+             child = child->getNextElement())
+        {
+            if (child->hasTagName ("PARAM"))
+            {
+                const auto id = child->getStringAttribute ("id");
+                if (id.isNotEmpty())
+                    values[id] = (float) child->getStringAttribute ("value").getDoubleValue();
+            }
+            else if (child->hasTagName ("SYNC"))
+            {
+                const int unit = child->getIntAttribute ("unit", -1);
+                if (unit >= 0 && unit < 6)
+                {
+                    auto& state = sync[(size_t) unit];
+                    state.enabled = child->getBoolAttribute ("enabled", false);
+                    state.division = juce::jlimit (0, EchoMatrixSync::numDivisions - 1,
+                                                   child->getIntAttribute ("division",
+                                                                           EchoMatrixSync::defaultDivision));
+                }
+            }
+        }
+
+        return true;
+    }
+
+    void saveCurrentAsTemplate()
+    {
+        auto name = presetNameEditor.getText().trim();
+        if (name.isEmpty())
+            name = "User Template";
+
+        const auto safeName = sanitisePresetName (name);
+        const auto file = templateDirectory.getChildFile (safeName + ".echomatrix-template.xml");
+
+        if (! templateDirectory.exists() && ! templateDirectory.createDirectory().wasOk())
+        {
+            statusLabel.setText ("Could not create template folder", juce::dontSendNotification);
+            return;
+        }
+
+        juce::XmlElement root ("EchoMatrixTemplate");
+        root.setAttribute ("name", name);
+        root.setAttribute ("description", "User template");
+        root.setAttribute ("version", 1);
+
+        for (const auto& item : processor.fStateUI.getMap())
+        {
+            auto* param = root.createNewChildElement ("PARAM");
+            param->setAttribute ("id", juce::String (item.first));
+            param->setAttribute ("value", (double) *item.second);
+        }
+
+        const auto syncStates = processor.getDelaySyncStates();
+        for (int unit = 0; unit < 6; ++unit)
+        {
+            auto* sync = root.createNewChildElement ("SYNC");
+            sync->setAttribute ("unit", unit);
+            sync->setAttribute ("enabled", syncStates[(size_t) unit].enabled ? 1 : 0);
+            sync->setAttribute ("division", syncStates[(size_t) unit].division);
+        }
+
+        if (! root.writeTo (file))
+        {
+            statusLabel.setText ("Could not write template file", juce::dontSendNotification);
+            return;
+        }
+
+        refreshTemplateList();
+        statusLabel.setText ("Saved template: " + name, juce::dontSendNotification);
+    }
+
+    void applyTemplate (int index, int mode)
+    {
+        if (index < 0 || index >= (int) templateEntries.size())
+            return;
+
+        EchoMatrixPatch::ParamMap templateValues;
+        std::array<EchoMatrixSync::State, 6> templateSync {};
+
+        if (! loadTemplateValues (index, templateValues, templateSync))
+        {
+            statusLabel.setText ("Could not load template", juce::dontSendNotification);
+            return;
+        }
+
+        pushUndo();
+        const auto before = currentPatchState();
+        const auto name = templateEntries[(size_t) index].name;
+
+        if (mode == 3)
+        {
+            auto merged = before.values;
+
+            for (const auto& item : templateValues)
+                if (EchoMatrixPatch::isMatrixId (item.first)
+                    && item.second > 0.0005f)
+                    merged[item.first] = item.second;
+
+            auto m = EchoMatrixPatch::readMatrix (merged);
+            EchoMatrixPatch::normaliseMatrix (m);
+            EchoMatrixPatch::writeMatrix (merged, m);
+
+            const auto active = activeUnits (merged);
+            for (int unit = 0; unit < 6; ++unit)
+                if (active[(size_t) unit]
+                    && EchoMatrixPatch::valueOf (merged,
+                                                 EchoMatrixIds::delayTime (unit), 0.0f) < 20.0f)
+                    merged[EchoMatrixIds::delayTime (unit)] = 250.0f;
+
+            processor.setDelaySyncStates (before.sync);
+            applyPresetValues (merged, false);
+        }
+        else if (mode == 1)
+        {
+            // Keep Times means explicit times, so sync is turned off.
+            processor.setDelaySyncStates ({});
+            applyPresetValues (templateValues, true);
+
+            EchoMatrixPatch::ParamMap times;
+            for (int unit = 0; unit < 6; ++unit)
+                times[EchoMatrixIds::delayTime (unit)] =
+                    EchoMatrixPatch::valueOf (before.values,
+                                              EchoMatrixIds::delayTime (unit), 0.0f);
+            applyPresetValues (times, false);
+        }
+        else
+        {
+            processor.setDelaySyncStates (templateSync);
+            applyPresetValues (templateValues, true);
+
+            if (mode == 2)
+            {
+                EchoMatrixPatch::ParamMap modulation;
+                for (int unit = 0; unit < 6; ++unit)
+                {
+                    modulation[EchoMatrixIds::modFreq (unit)] =
+                        EchoMatrixPatch::valueOf (before.values,
+                                                  EchoMatrixIds::modFreq (unit), 0.05f);
+                    modulation[EchoMatrixIds::modDepth (unit)] =
+                        EchoMatrixPatch::valueOf (before.values,
+                                                  EchoMatrixIds::modDepth (unit), 0.0f);
+                    modulation[EchoMatrixIds::modWave (unit)] =
+                        EchoMatrixPatch::valueOf (before.values,
+                                                  EchoMatrixIds::modWave (unit), 0.5f);
+                }
+                applyPresetValues (modulation, false);
+            }
+        }
+
+        processor.applyDelaySyncIfNeeded (true);
+
+        selectNone();
+        if (cloud != nullptr)
+            cloud->resetView();
+
+        clearPresetSelection();
+        presetNameEditor.setText (name, juce::dontSendNotification);
+        statusLabel.setText ("Applied template: " + name, juce::dontSendNotification);
+    }
+
+    void showTemplatesMenu()
+    {
+        refreshTemplateList();
+
+        juce::PopupMenu replaceMenu;
+        juce::PopupMenu keepTimesMenu;
+        juce::PopupMenu keepModMenu;
+        juce::PopupMenu mergeMenu;
+
+        for (int i = 0; i < (int) templateEntries.size(); ++i)
+        {
+            const auto name = templateEntries[(size_t) i].name;
+            replaceMenu.addItem (1000 + i, name);
+            keepTimesMenu.addItem (2000 + i, name);
+            keepModMenu.addItem (3000 + i, name);
+            mergeMenu.addItem (4000 + i, name);
+        }
+
+        juce::PopupMenu menu;
+        menu.addSubMenu ("Replace Patch", replaceMenu);
+        menu.addSubMenu ("Keep Times", keepTimesMenu);
+        menu.addSubMenu ("Keep Modulation", keepModMenu);
+        menu.addSubMenu ("Merge Routing", mergeMenu);
+        menu.addSeparator();
+        menu.addItem (9001, "Save Current as Template...");
+        menu.addItem (9002, "Open Templates Folder");
+
+        juce::Component::SafePointer<EchoMatrixCustomEditor> safe (this);
+        menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&templatesButton),
+                            [safe] (int result)
+                            {
+                                if (safe.getComponent() == nullptr || result == 0)
+                                    return;
+
+                                if (result == 9001)
+                                {
+                                    safe->saveCurrentAsTemplate();
+                                    return;
+                                }
+
+                                if (result == 9002)
+                                {
+                                    safe->templateDirectory.revealToUser();
+                                    return;
+                                }
+
+                                if (result >= 1000)
+                                    safe->applyTemplate (result % 1000, result / 1000 - 1);
+                            });
+    }
+
+    enum RandomTopology
+    {
+        topologyParallel = 0,
+        topologyPingPong,
+        topologySeries,
+        topologyChorusDelay,
+        topologyCrossNetwork
+    };
+
+    juce::int64 lastRandomSeed = 0;
+    int lastRandomMode = 0;
+    juce::String lastRandomSummary;
+    PatchState lastRandomBase;
+    bool hasLastRandomBase = false;
+
+    static juce::String topologyName (int topology)
+    {
+        switch (topology)
+        {
+            case topologyParallel:    return "Parallel";
+            case topologyPingPong:    return "Ping-Pong";
+            case topologySeries:      return "Series";
+            case topologyChorusDelay: return "Chorus-Delay";
+            case topologyCrossNetwork:return "Cross-Network";
+        }
+
+        return "Random";
+    }
+
+    int chooseTopology (juce::Random& rng) const
+    {
+        const int weights[] = { 30, 25, 15, 15, 15 };
+        const int choice = rng.nextInt (100);
+        int total = 0;
+
+        for (int i = 0; i < 5; ++i)
+        {
+            total += weights[i];
+            if (choice < total)
+                return i;
+        }
+
+        return topologyParallel;
+    }
+
+    void buildTopology (EchoMatrixPatch::Matrix& m, juce::Random& rng,
+                        int topology, int& taps, std::array<float, 6>& times,
+                        double bpm) const
+    {
+        for (auto& row : m)
+            row.fill (0.0f);
+
+        times.fill (0.0f);
+
+        const float dry = EchoMatrixPatch::randomRange (rng, 0.55f, 0.80f);
+        m[6][6] = dry;
+        m[7][7] = dry;
+
+        if (topology == topologyChorusDelay)
+            taps = 4;
+
+        if (topology == topologyParallel)
+        {
+            for (int i = 0; i < taps; ++i)
+            {
+                const int input = (i % 2 == 0) ? 6 : 7;
+                const int output = (i % 2 == 0) ? 6 : 7;
+                m[input][i] = EchoMatrixPatch::randomRange (rng, 0.55f, 0.90f);
+                m[i][output] = EchoMatrixPatch::randomRange (rng, 0.45f, 0.75f);
+                m[i][i] = EchoMatrixPatch::randomRange (rng, 0.20f, 0.45f);
+                times[i] = EchoMatrixPatch::musicalDivisionMs (rng, bpm, -1);
+            }
+
+            if (taps >= 2 && rng.nextFloat() < 0.6f)
+            {
+                m[0][1] = EchoMatrixPatch::randomRange (rng, 0.15f, 0.30f);
+                m[1][0] = EchoMatrixPatch::randomRange (rng, 0.15f, 0.30f);
+            }
+        }
+        else if (topology == topologyPingPong)
+        {
+            m[6][0] = 0.9f;
+            m[7][1] = 0.9f;
+
+            for (int i = 0; i + 1 < taps; ++i)
+                m[i][i + 1] = EchoMatrixPatch::randomRange (rng, 0.30f, 0.55f);
+
+            m[taps - 1][0] = EchoMatrixPatch::randomRange (rng, 0.12f, 0.30f);
+
+            for (int i = 0; i < taps; ++i)
+                m[i][(i % 2 == 0) ? 6 : 7] =
+                    EchoMatrixPatch::randomRange (rng, 0.50f, 0.75f);
+
+            const float base = EchoMatrixPatch::musicalDivisionMs (rng, bpm, 4);
+            for (int i = 0; i < taps; ++i)
+                times[i] = base;
+        }
+        else if (topology == topologySeries)
+        {
+            m[6][0] = 0.9f;
+
+            for (int i = 0; i + 1 < taps; ++i)
+                m[i][i + 1] = EchoMatrixPatch::randomRange (rng, 0.40f, 0.65f);
+
+            m[taps - 1][6] = EchoMatrixPatch::randomRange (rng, 0.55f, 0.80f);
+            m[taps - 1][7] = EchoMatrixPatch::randomRange (rng, 0.30f, 0.50f);
+            m[taps - 1][0] = EchoMatrixPatch::randomRange (rng, 0.12f, 0.28f);
+
+            const float base = EchoMatrixPatch::musicalDivisionMs (rng, bpm, 2);
+            for (int i = 0; i < taps; ++i)
+                times[i] = juce::jlimit (20.0f, 2000.0f, base * (float) (i + 1));
+        }
+        else if (topology == topologyChorusDelay)
+        {
+            m[6][0] = 0.9f;
+            m[7][1] = 0.9f;
+            m[0][2] = EchoMatrixPatch::randomRange (rng, 0.60f, 0.80f);
+            m[1][3] = EchoMatrixPatch::randomRange (rng, 0.60f, 0.80f);
+            m[2][2] = EchoMatrixPatch::randomRange (rng, 0.25f, 0.45f);
+            m[3][3] = EchoMatrixPatch::randomRange (rng, 0.25f, 0.45f);
+            m[2][6] = EchoMatrixPatch::randomRange (rng, 0.60f, 0.80f);
+            m[3][7] = EchoMatrixPatch::randomRange (rng, 0.60f, 0.80f);
+            m[0][6] = 0.15f;
+            m[1][7] = 0.15f;
+
+            times[0] = EchoMatrixPatch::randomRange (rng, 5.0f, 25.0f);
+            times[1] = EchoMatrixPatch::randomRange (rng, 5.0f, 25.0f);
+            times[2] = EchoMatrixPatch::randomRange (rng, 200.0f, 480.0f);
+            times[3] = EchoMatrixPatch::randomRange (rng, 200.0f, 480.0f);
+        }
+        else
+        {
+            m[6][0] = 0.8f;
+            m[7][1] = 0.8f;
+
+            for (int i = 0; i + 1 < taps; ++i)
+                m[i][i + 1] = EchoMatrixPatch::randomRange (rng, 0.25f, 0.50f);
+
+            if (taps >= 3)
+            {
+                m[0][taps - 1] = EchoMatrixPatch::randomRange (rng, 0.12f, 0.28f);
+                m[taps - 1][1] = EchoMatrixPatch::randomRange (rng, 0.12f, 0.28f);
+            }
+
+            for (int i = 0; i < taps; ++i)
+            {
+                m[i][(i % 2 == 0) ? 6 : 7] =
+                    EchoMatrixPatch::randomRange (rng, 0.45f, 0.70f);
+
+                if (rng.nextFloat() < 0.5f)
+                    m[i][i] = EchoMatrixPatch::randomRange (rng, 0.12f, 0.30f);
+
+                times[i] = EchoMatrixPatch::musicalDivisionMs (rng, bpm, -1);
+            }
+        }
+
+        EchoMatrixPatch::normaliseMatrix (m);
+        EchoMatrixPatch::ensureAudible (m, 0);
+    }
+
+    void applyRandomModulation (EchoMatrixPatch::ParamMap& values,
+                                juce::Random& rng, int topology, int taps,
+                                const std::array<float, 6>& times) const
+    {
+        for (int unit = 0; unit < 6; ++unit)
+        {
+            if (unit >= taps)
+            {
+                values[EchoMatrixIds::modFreq (unit)] = 0.05f;
+                values[EchoMatrixIds::modDepth (unit)] = 0.0f;
+                values[EchoMatrixIds::modWave (unit)] = 0.5f;
+                continue;
+            }
+
+            const bool shortDelay = times[(size_t) unit] < 50.0f;
+            const bool force = topology == topologyChorusDelay && unit < 2;
+            const bool use = force
+                             || rng.nextFloat() < (shortDelay ? 0.75f : 0.35f);
+
+            values[EchoMatrixIds::modFreq (unit)] =
+                EchoMatrixPatch::randomModFreq (rng, shortDelay);
+            values[EchoMatrixIds::modDepth (unit)] =
+                use ? EchoMatrixPatch::randomModDepth (rng, shortDelay, 1.0f) : 0.0f;
+            values[EchoMatrixIds::modWave (unit)] =
+                EchoMatrixPatch::randomRange (rng, 0.25f, 0.75f);
+        }
+    }
+
+    EchoMatrixPatch::ParamMap makeRandomPatch (juce::Random& rng, int& topology,
+                                               int& taps, juce::String& summary,
+                                               double bpm) const
+    {
+        topology = chooseTopology (rng);
+        taps = 2 + rng.nextInt (4);
+
+        EchoMatrixPatch::Matrix m {};
+        std::array<float, 6> times {};
+        buildTopology (m, rng, topology, taps, times, bpm);
+
+        auto values = currentValues();
+
+        for (int unit = 0; unit < 6; ++unit)
+            EchoMatrixPatch::setDelay (values, unit, 0.0f, 0.05f, 0.0f, 0.5f);
+
+        for (int source = 0; source < 8; ++source)
+            for (int destination = 0; destination < 8; ++destination)
+                EchoMatrixPatch::setGain (values, source, destination, 0.0f);
+
+        values[EchoMatrixIds::outputGain()] = 0.9f;
+        EchoMatrixPatch::writeMatrix (values, m);
+
+        for (int unit = 0; unit < taps; ++unit)
+            values[EchoMatrixIds::delayTime (unit)] = times[(size_t) unit];
+
+        applyRandomModulation (values, rng, topology, taps, times);
+
+        summary = topologyName (topology) + " " + juce::String (taps) + "-Tap";
+        return values;
+    }
+
+    void mutatePatch (EchoMatrixPatch::ParamMap& values, juce::Random& rng,
+                      bool lockTimes, bool lockRouting, bool lockMod,
+                      const std::array<EchoMatrixSync::State, 6>& sync) const
+    {
+        if (! lockTimes)
+        {
+            for (int unit = 0; unit < 6; ++unit)
+            {
+                if (sync[(size_t) unit].enabled)
+                    continue;
+
+                const float current = EchoMatrixPatch::valueOf (
+                    values, EchoMatrixIds::delayTime (unit), 0.0f);
+
+                if (current > 0.0f)
+                    values[EchoMatrixIds::delayTime (unit)] =
+                        juce::jlimit (20.0f, 2000.0f,
+                                      current * EchoMatrixPatch::randomRange (rng, 0.85f, 1.15f));
+            }
+        }
+
+        if (! lockRouting)
+        {
+            bool hasUsableDelay = false;
+            for (int unit = 0; unit < 6; ++unit)
+                hasUsableDelay = hasUsableDelay
+                                  || EchoMatrixPatch::valueOf (values,
+                                                               EchoMatrixIds::delayTime (unit),
+                                                               0.0f) > 0.001f;
+
+            const auto currentMatrix = EchoMatrixPatch::readMatrix (values);
+            if (! hasUsableDelay || ! EchoMatrixPatch::isAudible (currentMatrix))
+            {
+                values[EchoMatrixIds::delayTime (0)] = 250.0f;
+                values[EchoMatrixIds::matrix (6, 0)] = 0.8f;
+                values[EchoMatrixIds::matrix (0, 6)] = 0.65f;
+                values[EchoMatrixIds::matrix (6, 6)] = 0.5f;
+                values[EchoMatrixIds::matrix (7, 7)] = 0.5f;
+            }
+        }
+
+        if (! lockMod)
+        {
+            for (int unit = 0; unit < 6; ++unit)
+            {
+                const float delayMs = EchoMatrixPatch::valueOf (
+                    values, EchoMatrixIds::delayTime (unit), 0.0f);
+
+                if (delayMs <= 0.001f)
+                    continue;
+
+                const bool shortDelay = delayMs < 50.0f;
+                values[EchoMatrixIds::modDepth (unit)] =
+                    rng.nextFloat() < 0.65f
+                        ? EchoMatrixPatch::randomModDepth (rng, shortDelay, 1.0f)
+                        : 0.0f;
+                values[EchoMatrixIds::modFreq (unit)] =
+                    EchoMatrixPatch::randomModFreq (rng, shortDelay);
+                values[EchoMatrixIds::modWave (unit)] =
+                    EchoMatrixPatch::randomRange (rng, 0.25f, 0.75f);
+            }
+        }
+
+        if (! lockRouting)
+        {
+            for (int source = 0; source < 8; ++source)
+            {
+                for (int destination = 0; destination < 8; ++destination)
+                {
+                    const auto id = EchoMatrixIds::matrix (source, destination);
+                    const float gain = EchoMatrixPatch::valueOf (values, id, 0.0f);
+
+                    if (gain > 0.0005f)
+                        values[id] = juce::jlimit (0.0f, 1.0f,
+                                                   gain * EchoMatrixPatch::randomRange (rng, 0.80f, 1.20f));
+                }
+            }
+
+            const int flips = 1 + rng.nextInt (2);
+            for (int i = 0; i < flips; ++i)
+            {
+                const int source = rng.nextInt (8);
+                const int destination = rng.nextInt (8);
+
+                if (source == destination && source >= 6)
+                    continue;
+
+                values[EchoMatrixIds::matrix (source, destination)] =
+                    rng.nextFloat() < 0.5f
+                        ? 0.0f
+                        : EchoMatrixPatch::randomRange (rng, 0.20f, 0.55f);
+            }
+
+            auto m = EchoMatrixPatch::readMatrix (values);
+            EchoMatrixPatch::normaliseMatrix (m);
+            EchoMatrixPatch::ensureAudible (m, 0);
+            EchoMatrixPatch::writeMatrix (values, m);
+
+            if (! lockTimes
+                && EchoMatrixPatch::valueOf (values,
+                                             EchoMatrixIds::delayTime (0), 0.0f) < 20.0f)
+                values[EchoMatrixIds::delayTime (0)] = 250.0f;
+        }
+    }
+
+    void randomize (int mode, bool saveAfter)
+    {
+        const bool repeat = mode == 6;
+
+        if (repeat)
+        {
+            if (lastRandomSeed == 0)
+                return;
+
+            mode = lastRandomMode;
+        }
+
+        if (mode == 7)
+        {
+            mode = 1;
+            saveAfter = true;
+        }
+
+        if ((mode == 3 && lockRoutingButton.getToggleState())
+            || (mode == 4 && lockTimesButton.getToggleState())
+            || (mode == 5 && lockModButton.getToggleState()))
+        {
+            statusLabel.setText ("That section is locked", juce::dontSendNotification);
+            return;
+        }
+
+        const juce::int64 seed = repeat ? lastRandomSeed
+                                        : juce::Time::currentTimeMillis();
+        juce::Random rng (seed);
+
+        auto baseState = currentPatchState();
+
+        if (repeat && hasLastRandomBase)
+            baseState = lastRandomBase;
+
+        auto values = baseState.values;
+        auto sync = baseState.sync;
+
+        const double bpm = processor.hasHostBpm() ? processor.getHostBpm() : 120.0;
+        juce::String summary;
+        int topology = topologyParallel;
+        int taps = 0;
+
+        if (mode == 1)
+        {
+            values = makeRandomPatch (rng, topology, taps, summary, bpm);
+            sync = {};
+
+            if (lockRoutingButton.getToggleState())
+                copySection (values, baseState.values, false, true, false);
+
+            if (lockModButton.getToggleState())
+                copySection (values, baseState.values, false, false, true);
+
+            if (lockTimesButton.getToggleState())
+            {
+                copySection (values, baseState.values, true, false, false);
+                sync = baseState.sync;
+            }
+
+            // Locked sections can leave a newly routed delay at 0 ms. Give any
+            // active delay a usable time so the generated patch still speaks.
+            const auto finalActive = activeUnits (values);
+            for (int unit = 0; unit < 6; ++unit)
+                if (finalActive[(size_t) unit]
+                    && EchoMatrixPatch::valueOf (values,
+                                                 EchoMatrixIds::delayTime (unit), 0.0f) < 20.0f)
+                    values[EchoMatrixIds::delayTime (unit)] = 250.0f;
+        }
+        else if (mode == 2)
+        {
+            mutatePatch (values, rng,
+                         lockTimesButton.getToggleState(),
+                         lockRoutingButton.getToggleState(),
+                         lockModButton.getToggleState(),
+                         sync);
+            summary = "Variation";
+        }
+        else if (mode == 3)
+        {
+            topology = chooseTopology (rng);
+            taps = 2 + rng.nextInt (4);
+            if (topology == topologyChorusDelay)
+                taps = 4;
+
+            EchoMatrixPatch::Matrix m {};
+            std::array<float, 6> times {};
+            buildTopology (m, rng, topology, taps, times, bpm);
+            EchoMatrixPatch::writeMatrix (values, m);
+
+            for (int unit = 0; unit < taps; ++unit)
+                if (EchoMatrixPatch::valueOf (values,
+                                              EchoMatrixIds::delayTime (unit), 0.0f) < 20.0f)
+                    values[EchoMatrixIds::delayTime (unit)] = times[(size_t) unit];
+
+            summary = "Routing " + topologyName (topology) + " "
+                    + juce::String (taps) + "-Tap";
+        }
+        else if (mode == 4)
+        {
+            sync = {};
+            auto active = activeUnits (values);
+            bool anyActive = false;
+            for (int unit = 0; unit < 6; ++unit)
+                anyActive = anyActive || active[(size_t) unit];
+
+            if (! anyActive)
+            {
+                active[0] = true;
+                values[EchoMatrixIds::matrix (6, 0)] = 0.8f;
+                values[EchoMatrixIds::matrix (0, 6)] = 0.65f;
+                values[EchoMatrixIds::matrix (6, 6)] = 0.5f;
+                values[EchoMatrixIds::matrix (7, 7)] = 0.5f;
+
+                auto m = EchoMatrixPatch::readMatrix (values);
+                EchoMatrixPatch::normaliseMatrix (m);
+                EchoMatrixPatch::writeMatrix (values, m);
+            }
+
+            for (int unit = 0; unit < 6; ++unit)
+                if (active[(size_t) unit])
+                    values[EchoMatrixIds::delayTime (unit)] =
+                        EchoMatrixPatch::musicalDivisionMs (rng, bpm, -1);
+
+            summary = "Times";
+        }
+        else if (mode == 5)
+        {
+            std::array<float, 6> times {};
+            for (int unit = 0; unit < 6; ++unit)
+                times[(size_t) unit] = EchoMatrixPatch::valueOf (
+                    values, EchoMatrixIds::delayTime (unit), 0.0f);
+
+            applyRandomModulation (values, rng, topologyParallel, 6, times);
+            summary = "Modulation";
+        }
+
+        if (! repeat)
+        {
+            lastRandomBase.values = baseState.values;
+            lastRandomBase.sync = baseState.sync;
+            hasLastRandomBase = true;
+        }
+
+        pushUndo();
+        processor.setDelaySyncStates (sync);
+        applyPresetValues (values, false);
+        processor.applyDelaySyncIfNeeded (true);
+        selectNone();
+        if (cloud != nullptr)
+            cloud->resetView();
+
+        lastRandomSeed = seed;
+        lastRandomMode = mode;
+        lastRandomSummary = summary;
+
+        clearPresetSelection();
+
+        auto generatedName = "Random " + summary;
+        if (generatedName.length() > 48)
+            generatedName = generatedName.substring (0, 48);
+
+        presetNameEditor.setText (generatedName, juce::dontSendNotification);
+        statusLabel.setText (summary + " (seed "
+                                 + juce::String (seed % 100000) + ")",
+                             juce::dontSendNotification);
+
+        if (saveAfter)
+        {
+            presetNameEditor.setText (generatedName + " "
+                                          + juce::String (seed % 100000),
+                                      juce::dontSendNotification);
+            savePreset();
+        }
+    }
+
+    void showRandomMenu()
+    {
+        juce::PopupMenu menu;
+        menu.addItem (1, "New Random Patch");
+        menu.addItem (2, "Variation of Current");
+        menu.addSeparator();
+        menu.addItem (3, "Randomize Routing");
+        menu.addItem (4, "Randomize Times");
+        menu.addItem (5, "Randomize Modulation");
+        menu.addSeparator();
+        menu.addItem (6, "Repeat Last Random", lastRandomSeed != 0);
+        menu.addItem (7, "New Random Preset (save)");
+
+        juce::Component::SafePointer<EchoMatrixCustomEditor> safe (this);
+        menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&randomButton),
+                            [safe] (int result)
+                            {
+                                if (safe.getComponent() == nullptr || result == 0)
+                                    return;
+
+                                safe->randomize (result, result == 7);
+                            });
+    }
+
+    void showNodeMenu (int node, juce::Point<int> screenPos)
+    {
+        const bool delay = node >= 0 && node < 6;
+
+        juce::PopupMenu menu;
+        menu.addItem (1, "Copy Settings", delay);
+        menu.addItem (2, "Copy Settings + Routing", delay);
+        menu.addItem (3, "Paste Settings", delay && delayClipboard.valid);
+        menu.addItem (4, "Paste Settings + Routing", delay && delayClipboard.valid);
+        menu.addSeparator();
+        menu.addItem (5, "Duplicate Delay", delay);
+        menu.addItem (6, "Add Tap (time x1.5)", delay);
+        menu.addSeparator();
+        menu.addItem (7, "Reset Delay", delay);
+
+        juce::Component::SafePointer<EchoMatrixCustomEditor> safe (this);
+        menu.showMenuAsync (
+            juce::PopupMenu::Options().withTargetScreenArea (
+                juce::Rectangle<int> (screenPos.x, screenPos.y, 1, 1)),
+            [safe, node] (int result)
+            {
+                if (safe.getComponent() == nullptr || result == 0)
+                    return;
+
+                switch (result)
+                {
+                    case 1: safe->copyDelay (node, false); break;
+                    case 2: safe->copyDelay (node, true); break;
+                    case 3: safe->pasteDelay (node, false); break;
+                    case 4: safe->pasteDelay (node, true); break;
+                    case 5: safe->duplicateDelay (node, false); break;
+                    case 6: safe->duplicateDelay (node, true); break;
+                    case 7:
+                        safe->selectNode (node);
+                        safe->resetSelection();
+                        break;
+                }
+            });
+    }
+
+    void showEdgeMenu (int source, int destination, juce::Point<int> screenPos)
+    {
+        juce::PopupMenu menu;
+        menu.addItem (1, "Clear Connection");
+        menu.addItem (2, "Set Gain to 0.5");
+        menu.addItem (3, "Set Gain to 1.0");
+        menu.addSeparator();
+        menu.addItem (4, "Select Source Node");
+        menu.addItem (5, "Select Destination Node");
+
+        juce::Component::SafePointer<EchoMatrixCustomEditor> safe (this);
+        menu.showMenuAsync (
+            juce::PopupMenu::Options().withTargetScreenArea (
+                juce::Rectangle<int> (screenPos.x, screenPos.y, 1, 1)),
+            [safe, source, destination] (int result)
+            {
+                if (safe.getComponent() == nullptr || result == 0)
+                    return;
+
+                if (result == 4)
+                {
+                    safe->selectNode (source);
+                    return;
+                }
+
+                if (result == 5)
+                {
+                    safe->selectNode (destination);
+                    return;
+                }
+
+                float gain = 0.0f;
+                if (result == 2) gain = 0.5f;
+                if (result == 3) gain = 1.0f;
+
+                safe->pushUndo();
+                EchoMatrixPatch::ParamMap values;
+                values[EchoMatrixIds::matrix (source, destination)] = gain;
+                safe->applyPresetValues (values, false);
+                safe->clearPresetSelection();
+                safe->selectEdge (source, destination);
+            });
+    }
+
+    void showBackgroundMenu (juce::Point<int> screenPos)
+    {
+        juce::PopupMenu menu;
+        menu.addItem (1, "Paste Delay into First Free Unit", delayClipboard.valid);
+        menu.addItem (2, "Undo", ! undoStack.empty());
+        menu.addSeparator();
+        menu.addItem (3, "Reset View");
+        menu.addItem (4, "Clear All Routing");
+
+        juce::Component::SafePointer<EchoMatrixCustomEditor> safe (this);
+        menu.showMenuAsync (
+            juce::PopupMenu::Options().withTargetScreenArea (
+                juce::Rectangle<int> (screenPos.x, screenPos.y, 1, 1)),
+            [safe] (int result)
+            {
+                if (safe.getComponent() == nullptr || result == 0)
+                    return;
+
+                if (result == 1)
+                {
+                    const int freeUnit = safe->findFreeDelay();
+                    if (freeUnit >= 0)
+                        safe->pasteDelay (freeUnit, true);
+                    else
+                        safe->statusLabel.setText ("All six delays are in use",
+                                                   juce::dontSendNotification);
+                }
+                else if (result == 2)
+                {
+                    safe->undo();
+                }
+                else if (result == 3)
+                {
+                    if (safe->cloud != nullptr)
+                        safe->cloud->resetView();
+                }
+                else if (result == 4)
+                {
+                    safe->clearMatrix();
+                }
+            });
+    }
+
+    void showMatrixCellMenu (int source, int destination, juce::Point<int> screenPos)
+    {
+        const auto sourceName = EchoMatrixIds::displayUnit (source);
+        const auto destinationName = EchoMatrixIds::displayUnit (destination);
+
+        juce::PopupMenu menu;
+        menu.addItem (1, "Copy Row " + sourceName);
+        menu.addItem (2, "Copy Column " + destinationName);
+        menu.addItem (3, "Paste Row " + sourceName, hasMatrixRowClipboard);
+        menu.addItem (4, "Paste Column " + destinationName, hasMatrixColumnClipboard);
+        menu.addSeparator();
+        menu.addItem (5, "Clear Row " + sourceName);
+        menu.addItem (6, "Clear Column " + destinationName);
+        menu.addSeparator();
+        menu.addItem (7, "Clear Entire Matrix");
+        menu.addItem (8, "Normalise Matrix");
+
+        juce::Component::SafePointer<EchoMatrixCustomEditor> safe (this);
+        menu.showMenuAsync (
+            juce::PopupMenu::Options().withTargetScreenArea (
+                juce::Rectangle<int> (screenPos.x, screenPos.y, 1, 1)),
+            [safe, source, destination] (int result)
+            {
+                if (safe.getComponent() == nullptr || result == 0)
+                    return;
+
+                switch (result)
+                {
+                    case 1: safe->copyMatrixRow (source); break;
+                    case 2: safe->copyMatrixColumn (destination); break;
+                    case 3: safe->pasteMatrixRow (source); break;
+                    case 4: safe->pasteMatrixColumn (destination); break;
+                    case 5: safe->clearMatrixRow (source); break;
+                    case 6: safe->clearMatrixColumn (destination); break;
+                    case 7: safe->clearMatrix(); break;
+                    case 8: safe->normaliseMatrix(); break;
+                }
+            });
     }
 
     struct PresetEntry
@@ -1799,6 +3970,7 @@ private:
             return;
 
         const auto& entry = presetEntries[(size_t) index];
+        pushUndo();
         presetNameEditor.setText (entry.name, juce::dontSendNotification);
         selectNone();
         if (cloud != nullptr)
@@ -1806,6 +3978,7 @@ private:
 
         if (entry.kind == PresetEntry::Kind::init)
         {
+            processor.setDelaySyncStates ({});
             resetAll();
             statusLabel.setText ("Initialized", juce::dontSendNotification);
             return;
@@ -1815,6 +3988,7 @@ private:
         {
             if (entry.factoryIndex >= 0 && entry.factoryIndex < (int) factoryPresets.size())
             {
+                processor.setDelaySyncStates ({});
                 applyPresetValues (factoryPresets[(size_t) entry.factoryIndex].values, true);
                 statusLabel.setText ("Loaded factory preset: " + entry.name,
                                      juce::dontSendNotification);
@@ -1832,6 +4006,8 @@ private:
         }
 
         std::map<juce::String, float> values;
+        std::array<EchoMatrixSync::State, 6> syncStates {};
+
         for (auto* child = xml->getFirstChildElement(); child != nullptr; child = child->getNextElement())
         {
             if (child->hasTagName ("PARAM"))
@@ -1840,9 +4016,23 @@ private:
                 if (id.isNotEmpty())
                     values[id] = (float) child->getStringAttribute ("value").getDoubleValue();
             }
+            else if (child->hasTagName ("SYNC"))
+            {
+                const int unit = child->getIntAttribute ("unit", -1);
+                if (unit >= 0 && unit < 6)
+                {
+                    auto& state = syncStates[(size_t) unit];
+                    state.enabled = child->getBoolAttribute ("enabled", false);
+                    state.division = juce::jlimit (0, EchoMatrixSync::numDivisions - 1,
+                                                   child->getIntAttribute ("division",
+                                                                           EchoMatrixSync::defaultDivision));
+                }
+            }
         }
 
+        processor.setDelaySyncStates (syncStates);
         applyPresetValues (values, true);
+        processor.applyDelaySyncIfNeeded (true);
         statusLabel.setText ("Loaded preset: " + entry.name, juce::dontSendNotification);
     }
 
@@ -1898,12 +4088,23 @@ private:
         juce::XmlElement root ("EchoMatrixPreset");
         root.setAttribute ("name", displayName);
         root.setAttribute ("version", 1);
+        if (lastRandomSeed != 0)
+            root.setAttribute ("seed", juce::String (lastRandomSeed));
 
         for (const auto& item : processor.fStateUI.getMap())
         {
             auto* param = root.createNewChildElement ("PARAM");
             param->setAttribute ("id", juce::String (item.first));
             param->setAttribute ("value", (double) *item.second);
+        }
+
+        const auto syncStates = processor.getDelaySyncStates();
+        for (int unit = 0; unit < 6; ++unit)
+        {
+            auto* sync = root.createNewChildElement ("SYNC");
+            sync->setAttribute ("unit", unit);
+            sync->setAttribute ("enabled", syncStates[(size_t) unit].enabled ? 1 : 0);
+            sync->setAttribute ("division", syncStates[(size_t) unit].division);
         }
 
         if (! root.writeTo (file))
@@ -1965,6 +4166,16 @@ private:
     juce::TextButton resetViewButton { "Reset View" };
     juce::Label statusLabel;
 
+    juce::TextButton templatesButton { "Templates" };
+    juce::TextButton randomButton { "Random" };
+    juce::TextButton copyButton { "Copy" };
+    juce::TextButton pasteButton { "Paste" };
+    juce::TextButton addTapButton { "Add Tap" };
+    juce::TextButton undoButton { "Undo" };
+    juce::ToggleButton lockTimesButton { "Times" };
+    juce::ToggleButton lockRoutingButton { "Route" };
+    juce::ToggleButton lockModButton { "Mod" };
+
     juce::TabbedComponent tabs;
     EchoMatrixCloudView* cloud = nullptr;
     EchoMatrixMatrixGrid* grid = nullptr;
@@ -1982,10 +4193,18 @@ private:
     EchoMatrixParamKnob outputKnob;
     juce::TextButton resetNodeButton { "Reset" };
 
+    juce::ToggleButton syncButton { "Sync" };
+    juce::ComboBox divisionBox;
+    juce::Label bpmLabel;
+    juce::Label syncInfo;
+    bool updatingSyncControls = false;
+
     int selectedNode = -1;
     int selectedSource = -1;
     int selectedDestination = -1;
     bool updatingPresetList = false;
+
+    std::vector<PatchState> undoStack;
 
     juce::File presetDirectory;
     std::vector<FactoryPreset> factoryPresets;

@@ -21,11 +21,38 @@ Engineering notes for the DSP and the generated JUCE/VST3 wrapper are in
 ## Current build
 
 The custom editor is implemented in
-[`EchoMatrix/EchoMatrixCustomEditor.h`](EchoMatrix/EchoMatrixCustomEditor.h):
-a rotatable 3D delay cloud, docked parameter inspector, 8 × 8 matrix grid, and
-XML preset manager with factory presets.
+[`EchoMatrix/EchoMatrixCustomEditor.h`](EchoMatrix/EchoMatrixCustomEditor.h)
+and provides:
 
-Release VST3 built and installed for testing at:
+- a rotatable 3D delay cloud and an 8 × 8 matrix grid,
+- a docked inspector for delay, modulation, connection, and output-gain editing,
+- an XML preset manager with factory and user presets,
+- structural templates with replace, keep-times, keep-modulation, and
+  merge-routing modes,
+- delay copy/paste, duplicate, and add-tap tools,
+- a constrained random patch generator with undo and section locks,
+- per-delay host-tempo sync with note divisions from 1/32 to 1 bar.
+
+Tempo sync keeps following the host tempo while the editor is closed: the
+processor caches the playhead BPM and applies synced delay times on its 25 Hz
+timer. If the host exposes no tempo, the UI falls back to 120 BPM. Synced
+delays override host automation of the raw delay-time parameter; turn sync off
+to automate the time in milliseconds.
+
+Release VST3 build:
+
+```text
+EchoMatrix\Builds\VisualStudio2019\x64\Release\VST3\echomatrix.vst3
+```
+
+Standalone build:
+
+```text
+EchoMatrix\Builds\VisualStudio2019\x64\Release\Standalone Plugin\echomatrix.exe
+```
+
+The built VST3 is not copied into the system folder automatically. To replace
+an installed build, copy it to:
 
 ```text
 C:\Program Files\Common Files\VST3\ImprovOid\echomatrix.vst3

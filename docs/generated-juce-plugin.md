@@ -424,13 +424,24 @@ juce::AudioProcessorEditor* FaustPlugInAudioProcessor::createEditor()
 
 `EchoMatrixCustomEditor` uses the public `processor.fStateUI` map and
 `processor.fParameterUI` to read/write zones and notify host parameters. It
-does not change the DSP, parameter IDs, or `JuceStateUI` state format. The
-custom preset manager writes all 89 path/value pairs to XML and resets to the
-Faust defaults before applying a preset.
+does not change the DSP, parameter IDs, or the existing `JuceStateUI`
+path/value state format. The custom preset manager writes all 89 path/value
+pairs to XML and resets to the Faust defaults before applying a preset.
+
+Tempo sync adds a small manual wrapper layer:
+
+- `EchoMatrixSync.h` defines the sync state and note-division math.
+- `FaustPlugInAudioProcessor` caches host BPM from
+  `getPlayHead()->getCurrentPosition()` in `process()`.
+- Its existing 25 Hz `timerCallback()` writes synced delay times into the
+  existing `DT_Ux` zones and then calls `GUI::updateAllGuis()`.
+- `getStateInformation()` appends six `/EchoMatrix/Sync/State_U0..U5`
+  pseudo-paths. `JuceStateUI` ignores unknown paths, so the extension is
+  backward compatible with old sessions.
 
 When regenerating `FaustPluginProcessor.cpp`, re-add the include and the
-`createEditor()` return statement, or move the hook into a custom Faust
-architecture file.
+`createEditor()` return statement, plus the tempo-sync members/state hooks
+described above, or move these hooks into a custom Faust architecture file.
 
 ## 9. Gotchas and risks
 

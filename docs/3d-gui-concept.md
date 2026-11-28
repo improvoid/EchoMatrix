@@ -105,8 +105,8 @@ positions.
 | Mod wave `MW` | Halo shape / icon | Saw, sine, reverse saw. A small waveform icon in the inspector is clearer than trying to draw the exact waveform in 3D. |
 | Matrix gain `Ui→Uj` | Connection thickness | Map 0..1 to a minimum/maximum stroke width. Use thickness plus opacity for readability. |
 | Zero gain | Thin dashed connection | Dashed = the parameter is exactly zero. At low opacity in the overview; full opacity when the node/edge is selected. |
-| Signal direction | One larger arrowhead at the destination end | Every link, including zero-gain dashed links, shows its destination arrow. Opposite directions are separate curves, each with one destination arrow. |
-| Self-feedback | Ring/arc around the node | Thickness encodes `Ui→Ui`. Click the ring to edit. |
+| Signal direction | One larger arrowhead at the destination end | Every non-self link, including zero-gain dashed links, shows its destination arrow. Opposite directions are separate curves, each with one destination arrow. |
+| Self-feedback | Ring/arc around the node | Thickness encodes `Ui→Ui`. Click the ring to edit. No arrowhead: the ring reads as the feedback path on its own. |
 | Input/output reachability | Node fill/outline colour | See section 4. |
 | Selected node/edge | Glow + outline | Always draw the selection on top, even if it is behind other geometry. |
 | Selected delay inputs | Mint-green link highlight | Optional **Inputs** toggle highlights links whose destination is the selected delay. |
