@@ -16066,6 +16066,8 @@ class FaustPlugInAudioProcessorEditor : public juce::AudioProcessorEditor
     
 };
 
+#include "EchoMatrixCustomEditor.h"
+
 FaustPlugInAudioProcessor::FaustPlugInAudioProcessor()
 : juce::AudioProcessor (getBusesProperties()), fParameterUI(this)
 {
@@ -16350,7 +16352,7 @@ bool FaustPlugInAudioProcessor::hasEditor() const
 
 juce::AudioProcessorEditor* FaustPlugInAudioProcessor::createEditor()
 {
-    return new FaustPlugInAudioProcessorEditor (*this);
+    return new EchoMatrixCustomEditor (*this);
 }
 
 //==============================================================================
