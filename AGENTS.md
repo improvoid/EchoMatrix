@@ -9,9 +9,9 @@
 
 ## 0. Startup checklist
 
-1. Run `git status --short` and skim `git diff` before editing. The working tree
-   may contain user changes (at the time of writing, the `2.00` version bump,
-   portable build scripts, and docs updates are uncommitted).
+1. Run `git status --short` and skim `git diff` before editing. The tree was clean
+   at the last review; never assume that a clean checkout means a task is done,
+   and never discard user changes.
 2. Read this file, then `docs/README.md`. Open the one or two topic documents
    that match the task (DSP, generated wrapper, GUI, build).
 3. Decide which layer the change belongs to:
@@ -84,6 +84,12 @@ binary.
 | `Start-EchoMatrix-Test.cmd` | Double-clickable test launcher. |
 | `docs/` | Deep engineering notes, parameter CSV, design rationale. |
 | `Images/` | Screenshots and signal-flow diagrams. |
+
+Related repository and publishing target:
+
+| Location | Role |
+| --- | --- |
+| `https://github.com/improvoid/improvoid.GitHub.io` | Public project website. The EchoMatrix page is generated from `index.md`. Live at <https://improvoid.github.io/>. |
 
 Deep references, in reading order:
 
@@ -220,6 +226,8 @@ Editor behavior:
   underlying parameter paths remain `U6`/`U7`.
 - The preset bar has a category filter. The preset list is filtered and grouped
   with section headings; 125 factory presets plus user presets are available.
+- Categories: Delay, Chorus, Rhythmic, SpecialFX, and All Six. Every All Six
+  preset must use all six delays in an audible path.
 - The factory catalog is parsed from embedded XML; user presets are saved under
   a category subfolder and scanned recursively.
 
@@ -389,6 +397,8 @@ Files: `presets/**`, `scripts/generate-presets.py`,
 7. Verify: save → load → host session save/reload → old preset still loads.
 8. Keep every catalog preset strict true-stereo; the validator rejects dual-mono
    patches.
+9. For All Six presets, keep all six delays active, reachable from an input,
+   able to reach an output, and carrying incoming and outgoing routing.
 
 ### 6.3 Tempo-sync change
 
@@ -513,13 +523,41 @@ Manual smoke test after UI/DSP changes:
 1. Plugin opens with the custom editor and both tabs.
 2. Default patch is silent.
 3. Load “Simple Stereo Delay”; audio is audible and nodes/edges update.
-4. Matrix grid edits and cloud edits stay in sync.
-5. Enable sync on U0; `DT U0` follows host BPM and the knob is disabled.
-6. Save a preset, change the patch, reload the preset; values and sync restore.
-7. Save/reload the host session; all values restore.
-8. Feedback does not run away at normal settings.
-9. Resize the editor to its minimum and maximum; controls remain usable.
-10. Run pluginval at strictness 10.
+4. Select **All Six**, load “Six Tap Stereo”, and confirm all six delays are
+   active and both output channels are present.
+5. Matrix grid edits and cloud edits stay in sync.
+6. Enable sync on U0; `DT U0` follows host BPM and the knob is disabled.
+7. Save a preset, change the patch, reload the preset; values and sync restore.
+8. Save/reload the host session; all values restore.
+9. Feedback does not run away at normal settings.
+10. Resize the editor to its minimum and maximum; controls remain usable.
+11. Run pluginval at strictness 10.
+
+### Publishing the website
+
+The public page is a separate repository:
+
+```powershell
+gh repo clone improvoid/improvoid.GitHub.io <temp-dir>
+```
+
+Edit `index.md`, commit, and push. GitHub Pages deploys automatically; allow a
+minute and verify the live page at <https://improvoid.github.io/>. The current
+page starts with the EchoMatrix 2.0 overview and keeps the original 2021
+material below an “Original EchoMatrix information (2021)” heading.
+
+GitHub CLI has both accounts on this machine. `improvoid` is active; if needed:
+
+```powershell
+gh auth switch --user improvoid
+```
+
+To push the website with the active `gh` account:
+
+```powershell
+git -C <temp-dir> -c credential.helper= `
+  -c credential.helper='!gh auth git-credential' push origin main
+```
 
 There is no CI. The preset validator is script-based and covers schema/ranges/
 stereo/stability, but it is not a substitute for auditioning. "Build succeeds"
@@ -559,17 +597,23 @@ High-value follow-ups:
 
 ## 9. Repository state at last review (2026-12-03)
 
-- Branch: `main`.
+- Branch: `main`; working tree clean.
+- Latest EchoMatrix commit: `59911c3 Rename All Eight category to All Six`.
 - Version in `EchoMatrix.dsp` and the generated file: `2.00`.
-- Working tree contains uncommitted changes: version bump, portable build
-  scripts (`scripts/build.ps1`, `common.ps1`, `setup-juce.ps1`), regenerated
-  JUCE 8 project files, docs updates, a 10% larger default cloud view, and the
-  new 125-preset factory catalog (`presets/`,
-  `EchoMatrix/EchoMatrixFactoryPresets.h`, `scripts/generate-presets.py`).
-- The Release VST3 was rebuilt after the preset/category changes, copied to
+- Factory catalog: **125 presets**, 25 each in Delay, Chorus, Rhythmic,
+  SpecialFX, and All Six (`presets/`, `EchoMatrix/EchoMatrixFactoryPresets.h`,
+  `scripts/generate-presets.py`).
+- The Release VST3 was rebuilt after the All Six rename, copied to
   `%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3`, and validated with
   pluginval 1.0.4 at strictness 10: SUCCESS. The installed DLL hash matches the
   Release build.
+- The public website was updated to EchoMatrix 2.0 with 125 presets and the
+  All Six category. Website repo: `improvoid/improvoid.GitHub.io`, latest commit
+  `1ebd87a Rename All Eight category to All Six`; live at
+  <https://improvoid.github.io/>.
+- GitHub CLI is authenticated as `improvoid` (active) with `skraninger` available
+  as a secondary account. This repository's local Git config uses
+  `gh auth git-credential`.
 - `JUCE` is present locally as a valid SDK link/copy (`JUCE/modules`).
 - Build artifacts under `EchoMatrix/Builds/` are generated; treat them as
   output, not source.
@@ -614,5 +658,6 @@ promise.
 | “Change delay/modulation/matrix math” | `EchoMatrix.dsp` + `mydsp` in generated file, `docs/echomatrix-dsp.md` |
 | “Add another delay unit / change matrix size” | Major migration: `.dsp`, generated file, all paths, `parameters.csv`, presets, UI |
 | “Parameter automation is wrong” | `JuceParameterUI` / linear-converter notes in `docs/generated-juce-plugin.md` |
-| “Build or VST3 packaging fails” | `docs/build-and-vst3.md`, `scripts/` |
-| “Tail is cut off / pluginval fails” | `getTailLengthSeconds()`, state, buses, `docs/implementation-notes.md` |
+| "Build or VST3 packaging fails" | `docs/build-and-vst3.md`, `scripts/` |
+| "Update the public website" | `improvoid/improvoid.GitHub.io` `index.md`, section 7 |
+| "Tail is cut off / pluginval fails" | `getTailLengthSeconds()`, state, buses, `docs/implementation-notes.md` |
