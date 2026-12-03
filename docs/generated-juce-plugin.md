@@ -262,9 +262,10 @@ What this gives you:
 - **No versioning, no count, no validation.** The stream is just path/value
   pairs. If the set of paths changes, old states silently ignore unknown paths
   and leave new paths at their current/default values.
-- **The custom editor adds an in-plugin preset manager.** It saves/loads XML
-  preset files in `%APPDATA%\EchoMatrix\Presets` and includes hard-coded
-  factory presets in its preset combo.
+- **The custom editor adds an in-plugin preset manager.** It embeds 100 factory
+  presets in `EchoMatrixFactoryPresets.h`, saves/loads XML preset files under
+  `%APPDATA%\EchoMatrix\Presets\<Category>`, and filters the preset list by
+  category.
 - **No host factory programs.** `getNumPrograms()` still returns 1;
   `getProgramName()` returns an empty string; `setCurrentProgram()` is a no-op.
   The in-plugin presets are independent of the host program list.
@@ -426,7 +427,8 @@ juce::AudioProcessorEditor* FaustPlugInAudioProcessor::createEditor()
 `processor.fParameterUI` to read/write zones and notify host parameters. It
 does not change the DSP, parameter IDs, or the existing `JuceStateUI`
 path/value state format. The custom preset manager writes all 89 path/value
-pairs to XML and resets to the Faust defaults before applying a preset.
+pairs to XML and resets to the Faust defaults before applying a preset. Factory
+catalog XML is embedded and parsed through the same path as user files.
 
 Tempo sync adds a small manual wrapper layer:
 

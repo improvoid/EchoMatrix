@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<EchoMatrixPreset name="Half Note Echo Wide" version="2" category="Delay">
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="1000" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="1030" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U0" value="0" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U1" value="0" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U0" value="0.05" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U1" value="0.05" />
+  <PARAM id="/EchoMatrix/Delays/ModWave/MW_U0" value="0.5" />
+  <PARAM id="/EchoMatrix/Delays/ModWave/MW_U1" value="0.5" />
+  <PARAM id="/EchoMatrix/Delays/Output_Gain" value="0.9" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U0" value="0.4" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U6" value="0.55" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U1" value="0.35" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U7" value="0.55" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U0" value="0.6" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U6" value="0.45" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U1" value="0.65" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.45" />
+</EchoMatrixPreset>

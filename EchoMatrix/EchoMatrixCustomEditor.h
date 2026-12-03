@@ -12,6 +12,7 @@
 
 #include "JuceLibraryCode/JuceHeader.h"
 #include "EchoMatrixSync.h"
+#include "EchoMatrixFactoryPresets.h"
 
 #include <algorithm>
 #include <array>
@@ -64,6 +65,72 @@ namespace EchoMatrixIds
     inline juce::String modWave (int unit)
     {
         return delay (unit, "ModWave", "MW");
+    }
+}
+
+//==============================================================================
+/** Preset categories shared by the factory catalog, user files, and the UI. */
+namespace EchoMatrixPresets
+{
+    enum class Category { delay = 0, chorus, rhythmic, specialFx, uncategorised };
+
+    inline const char* name (Category category)
+    {
+        switch (category)
+        {
+            case Category::delay:         return "Delay";
+            case Category::chorus:        return "Chorus";
+            case Category::rhythmic:      return "Rhythmic";
+            case Category::specialFx:     return "SpecialFX";
+            case Category::uncategorised: return "Uncategorised";
+        }
+
+        return "Uncategorised";
+    }
+
+    inline juce::String displayName (Category category)
+    {
+        return juce::String (name (category));
+    }
+
+    inline int sortOrder (Category category)
+    {
+        switch (category)
+        {
+            case Category::delay:         return 0;
+            case Category::chorus:        return 1;
+            case Category::rhythmic:      return 2;
+            case Category::specialFx:     return 3;
+            case Category::uncategorised: return 4;
+        }
+
+        return 4;
+    }
+
+    inline Category fromString (juce::String text)
+    {
+        text = text.trim();
+
+        if (text.equalsIgnoreCase ("Delay"))          return Category::delay;
+        if (text.equalsIgnoreCase ("Chorus"))         return Category::chorus;
+        if (text.equalsIgnoreCase ("Rhythmic"))       return Category::rhythmic;
+        if (text.equalsIgnoreCase ("SpecialFX"))      return Category::specialFx;
+        if (text.equalsIgnoreCase ("Special FX"))     return Category::specialFx;
+        if (text.equalsIgnoreCase ("Special Effects")) return Category::specialFx;
+        if (text.equalsIgnoreCase ("Uncategorised"))  return Category::uncategorised;
+        if (text.equalsIgnoreCase ("Uncategorized"))  return Category::uncategorised;
+
+        return Category::uncategorised;
+    }
+
+    inline bool isFactoryCategory (Category category)
+    {
+        return category != Category::uncategorised;
+    }
+
+    inline juce::String folderName (Category category)
+    {
+        return displayName (category);
     }
 }
 
@@ -229,6 +296,86 @@ namespace EchoMatrixPatch
         const float base = shortDelay ? randomRange (rng, 0.06f, 0.30f)
                                       : randomRange (rng, 0.005f, 0.10f);
         return juce::jlimit (0.0f, 0.8f, base * juce::jmax (0.0f, intensity));
+    }
+}
+
+//==============================================================================
+/** One parsed <EchoMatrixPreset> document, shared by factory and user presets. */
+namespace EchoMatrixPresets
+{
+    struct ParsedPreset
+    {
+        juce::String name;
+        Category category = Category::uncategorised;
+        int version = 1;
+        juce::String seed;
+        EchoMatrixPatch::ParamMap values;
+        std::array<EchoMatrixSync::State, 6> sync {};
+    };
+
+    inline bool parseElement (const juce::XmlElement& xml, ParsedPreset& parsed)
+    {
+        if (! xml.hasTagName ("EchoMatrixPreset"))
+            return false;
+
+        parsed = {};
+        parsed.name = xml.getStringAttribute ("name");
+        parsed.version = xml.getIntAttribute ("version", 1);
+        parsed.seed = xml.getStringAttribute ("seed");
+        parsed.category = fromString (xml.getStringAttribute ("category"));
+
+        for (auto* child = xml.getFirstChildElement(); child != nullptr;
+             child = child->getNextElement())
+        {
+            if (child->hasTagName ("PARAM"))
+            {
+                const auto id = child->getStringAttribute ("id");
+                if (id.isNotEmpty())
+                    parsed.values[id] = (float) child->getStringAttribute ("value").getDoubleValue();
+            }
+            else if (child->hasTagName ("SYNC"))
+            {
+                const int unit = child->getIntAttribute ("unit", -1);
+                if (unit >= 0 && unit < 6)
+                {
+                    auto& state = parsed.sync[(size_t) unit];
+                    state.enabled = child->getBoolAttribute ("enabled", false);
+                    state.division = juce::jlimit (0, EchoMatrixSync::numDivisions - 1,
+                                                   child->getIntAttribute ("division",
+                                                                           EchoMatrixSync::defaultDivision));
+                }
+            }
+        }
+
+        return true;
+    }
+
+    inline Category categoryFromFolder (const juce::File& file)
+    {
+        return fromString (file.getParentDirectory().getFileName());
+    }
+
+    inline bool readFileHeader (const juce::File& file, juce::String& name, Category& category)
+    {
+        juce::XmlDocument document (file);
+        if (auto xml = document.getDocumentElementIfTagMatches ("EchoMatrixPreset"))
+        {
+            name = xml->getStringAttribute ("name");
+
+            if (name.isEmpty())
+                name = file.getFileNameWithoutExtension();
+
+            if (xml->hasAttribute ("category"))
+                category = fromString (xml->getStringAttribute ("category"));
+            else
+                category = categoryFromFolder (file);
+
+            return true;
+        }
+
+        name = file.getFileNameWithoutExtension();
+        category = categoryFromFolder (file);
+        return false;
     }
 }
 
@@ -474,6 +621,10 @@ private:
 class EchoMatrixCloudView : public juce::Component
 {
 public:
+    // The previous default distance was 720; dividing by 1.1 makes the
+    // initial/reset cloud view render 10% larger.
+    static constexpr float defaultViewDistance = 720.0f / 1.1f;
+
     enum class NodeState { active, inputOnly, outputOnly, isolated };
 
     struct Vec3
@@ -649,7 +800,7 @@ public:
         yaw = 0.65f;
         pitch = -0.28f;
         camTargetGoal = {};
-        distanceGoal = 720.0f;
+        distanceGoal = defaultViewDistance;
         repaint();
     }
 
@@ -1454,10 +1605,10 @@ private:
 
     float yaw = 0.65f;
     float pitch = -0.28f;
-    float distance = 720.0f;
+    float distance = defaultViewDistance;
     Vec3 camTarget;
     Vec3 camTargetGoal;
-    float distanceGoal = 720.0f;
+    float distanceGoal = defaultViewDistance;
 
     int selectedNode = -1;
     int selectedSource = -1;
@@ -1505,6 +1656,26 @@ public:
         presetLabel.setColour (juce::Label::textColourId, juce::Colours::white.withAlpha (0.8f));
         presetLabel.setFont (juce::Font (13.0f, juce::Font::bold));
         addAndMakeVisible (presetLabel);
+
+        categoryLabel.setText ("Category", juce::dontSendNotification);
+        categoryLabel.setJustificationType (juce::Justification::centredLeft);
+        categoryLabel.setColour (juce::Label::textColourId, juce::Colours::white.withAlpha (0.8f));
+        categoryLabel.setFont (juce::Font (13.0f, juce::Font::bold));
+        addAndMakeVisible (categoryLabel);
+
+        categoryBox.setTextWhenNothingSelected ("All");
+        categoryBox.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff1b2430));
+        categoryBox.setColour (juce::ComboBox::textColourId, juce::Colours::white);
+        categoryBox.setColour (juce::ComboBox::outlineColourId, juce::Colour (0xff3a4a5e));
+        categoryBox.addItem ("All", 1);
+        categoryBox.addItem ("Delay", 2);
+        categoryBox.addItem ("Chorus", 3);
+        categoryBox.addItem ("Rhythmic", 4);
+        categoryBox.addItem ("SpecialFX", 5);
+        categoryBox.addItem ("Uncategorised", 6);
+        categoryBox.setSelectedId (1, juce::dontSendNotification);
+        categoryBox.onChange = [this] { refreshPresetList (-1); };
+        addAndMakeVisible (categoryBox);
 
         presetBox.setTextWhenNothingSelected ("Select preset...");
         presetBox.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff1b2430));
@@ -1771,14 +1942,16 @@ public:
     {
         auto top = getLocalBounds().removeFromTop (52);
 
-        presetLabel.setBounds (top.removeFromLeft (58).reduced (5, 12));
-        presetBox.setBounds (top.removeFromLeft (228).reduced (4, 9));
-        presetNameEditor.setBounds (top.removeFromLeft (182).reduced (4, 9));
-        saveButton.setBounds (top.removeFromLeft (66).reduced (4, 9));
-        deleteButton.setBounds (top.removeFromLeft (72).reduced (4, 9));
-        initButton.setBounds (top.removeFromLeft (56).reduced (4, 9));
-        showZeroButton.setBounds (top.removeFromLeft (92).reduced (4, 9));
-        resetViewButton.setBounds (top.removeFromLeft (96).reduced (4, 9));
+        presetLabel.setBounds (top.removeFromLeft (52).reduced (5, 12));
+        categoryLabel.setBounds (top.removeFromLeft (68).reduced (4, 12));
+        categoryBox.setBounds (top.removeFromLeft (104).reduced (4, 9));
+        presetBox.setBounds (top.removeFromLeft (180).reduced (4, 9));
+        presetNameEditor.setBounds (top.removeFromLeft (145).reduced (4, 9));
+        saveButton.setBounds (top.removeFromLeft (60).reduced (4, 9));
+        deleteButton.setBounds (top.removeFromLeft (66).reduced (4, 9));
+        initButton.setBounds (top.removeFromLeft (50).reduced (4, 9));
+        showZeroButton.setBounds (top.removeFromLeft (82).reduced (4, 9));
+        resetViewButton.setBounds (top.removeFromLeft (88).reduced (4, 9));
         statusLabel.setBounds (top.reduced (6, 9));
 
         const int inspectorWidth = 292;
@@ -2684,57 +2857,49 @@ private:
     struct FactoryPreset
     {
         juce::String name;
+        EchoMatrixPresets::Category category = EchoMatrixPresets::Category::uncategorised;
         std::map<juce::String, float> values;
+        std::array<EchoMatrixSync::State, 6> sync {};
     };
 
     void buildFactoryPresets()
     {
         factoryPresets.clear();
 
-        auto add = [this] (const juce::String& name,
-                           std::initializer_list<std::pair<juce::String, float>> values)
+        for (int index = 0; index < EchoMatrixFactoryPresets::count; ++index)
         {
+            auto xml = juce::XmlDocument::parse (juce::String (EchoMatrixFactoryPresets::xml[index]));
+            if (xml == nullptr)
+            {
+                jassertfalse;
+                continue;
+            }
+
+            EchoMatrixPresets::ParsedPreset parsed;
+            if (! EchoMatrixPresets::parseElement (*xml, parsed) || parsed.name.isEmpty())
+            {
+                jassertfalse;
+                continue;
+            }
+
             FactoryPreset preset;
-            preset.name = name;
-            for (const auto& value : values)
-                preset.values[value.first] = value.second;
-            factoryPresets.push_back (preset);
-        };
+            preset.name = parsed.name;
+            preset.category = parsed.category;
+            preset.values = std::move (parsed.values);
+            preset.sync = parsed.sync;
+            factoryPresets.push_back (std::move (preset));
+        }
 
-        const auto dt = [] (int i) { return EchoMatrixIds::delay (i, "Delay_Time", "DT"); };
-        const auto mf = [] (int i) { return EchoMatrixIds::delay (i, "ModFreq", "MF"); };
-        const auto md = [] (int i) { return EchoMatrixIds::delay (i, "ModDepth", "MD"); };
-        const auto mx = [] (int s, int d) { return EchoMatrixIds::matrix (s, d); };
+        std::sort (factoryPresets.begin(), factoryPresets.end(),
+                   [] (const FactoryPreset& a, const FactoryPreset& b)
+                   {
+                       const int orderA = EchoMatrixPresets::sortOrder (a.category);
+                       const int orderB = EchoMatrixPresets::sortOrder (b.category);
+                       if (orderA != orderB)
+                           return orderA < orderB;
 
-        add ("Simple Stereo Delay", {
-            { dt (0), 250.0f }, { dt (1), 250.0f },
-            { mx (6, 0), 1.0f }, { mx (7, 1), 1.0f },
-            { mx (0, 0), 0.5f }, { mx (1, 1), 0.5f },
-            { mx (0, 6), 0.75f }, { mx (1, 7), 0.75f },
-            { mx (6, 6), 0.75f }, { mx (7, 7), 0.75f }
-        });
-
-        add ("Ping Pong Delay", {
-            { dt (0), 250.0f }, { dt (1), 250.0f },
-            { mx (6, 0), 1.0f }, { mx (7, 1), 1.0f },
-            { mx (0, 1), 0.5f }, { mx (1, 0), 0.5f },
-            { mx (0, 6), 0.75f }, { mx (1, 7), 0.75f },
-            { mx (6, 6), 0.75f }, { mx (7, 7), 0.75f }
-        });
-
-        add ("Chorus Into Delay", {
-            { dt (0), 25.0f }, { dt (1), 25.0f },
-            { dt (2), 250.0f }, { dt (3), 250.0f },
-            { mf (0), 0.4f }, { mf (1), 0.5f },
-            { md (0), 0.2f }, { md (1), 0.2f },
-            { mx (6, 0), 1.0f }, { mx (7, 1), 1.0f },
-            { mx (0, 0), 0.5f }, { mx (1, 1), 0.5f },
-            { mx (0, 2), 1.0f }, { mx (1, 3), 1.0f },
-            { mx (2, 2), 0.5f }, { mx (3, 3), 0.5f },
-            { mx (0, 6), 0.75f }, { mx (1, 7), 0.75f },
-            { mx (2, 6), 0.75f }, { mx (3, 7), 0.75f },
-            { mx (6, 6), 0.75f }, { mx (7, 7), 0.75f }
-        });
+                       return a.name.compareIgnoreCase (b.name) < 0;
+                   });
     }
 
     struct PatchTemplate
@@ -2774,8 +2939,17 @@ private:
             factoryTemplates.push_back (preset);
         };
 
-        for (const auto& preset : factoryPresets)
-            add (preset.name, "Factory preset patch", preset.values);
+        for (const auto* presetName : { "Simple Stereo Delay", "Ping Pong Delay", "Chorus Into Delay" })
+        {
+            const auto it = std::find_if (factoryPresets.begin(), factoryPresets.end(),
+                                          [presetName] (const FactoryPreset& preset)
+                                          {
+                                              return preset.name == presetName;
+                                          });
+
+            if (it != factoryPresets.end())
+                add (it->name, "Factory preset patch", it->values, it->sync);
+        }
 
         auto finish = [] (EchoMatrixPatch::ParamMap& values)
         {
@@ -3911,52 +4085,140 @@ private:
         Kind kind = Kind::init;
         int factoryIndex = -1;
         juce::File file;
+        EchoMatrixPresets::Category category = EchoMatrixPresets::Category::uncategorised;
     };
 
-    juce::String readPresetName (const juce::File& file) const
+    int selectedCategoryFilter() const
     {
-        juce::XmlDocument document (file);
-        if (auto xml = document.getDocumentElementIfTagMatches ("EchoMatrixPreset"))
-        {
-            const auto name = xml->getStringAttribute ("name");
-            if (name.isNotEmpty())
-                return name;
-        }
+        const int id = categoryBox.getSelectedId();
+        if (id <= 1)
+            return -1;
 
-        return file.getFileNameWithoutExtension();
+        if (id == 6)
+            return (int) EchoMatrixPresets::Category::uncategorised;
+
+        return juce::jlimit (0, 3, id - 2);
+    }
+
+    static bool isSamePreset (const PresetEntry& a, const PresetEntry& b)
+    {
+        if (a.kind != b.kind)
+            return false;
+
+        if (a.kind == PresetEntry::Kind::init)
+            return true;
+
+        if (a.kind == PresetEntry::Kind::factory)
+            return a.factoryIndex == b.factoryIndex;
+
+        return a.file == b.file;
     }
 
     void refreshPresetList (int selectIndex = -1)
     {
-        const int previousIndex = presetBox.getSelectedId() > 0
-                                ? presetBox.getSelectedId() - 1
-                                : -1;
+        PresetEntry previousEntry;
+        bool hasPrevious = false;
 
-        presetEntries.clear();
-        presetEntries.push_back ({ "Init", PresetEntry::Kind::init, -1, {} });
+        if (presetBox.getSelectedId() > 0)
+        {
+            const int previousIndex = presetBox.getSelectedId() - 1;
+            if (previousIndex >= 0 && previousIndex < (int) presetEntries.size())
+            {
+                previousEntry = presetEntries[(size_t) previousIndex];
+                hasPrevious = true;
+            }
+        }
+
+        const int filter = selectedCategoryFilter();
+
+        std::vector<PresetEntry> allEntries;
+        allEntries.push_back ({ "Init", PresetEntry::Kind::init, -1, {},
+                                EchoMatrixPresets::Category::uncategorised });
 
         for (int i = 0; i < (int) factoryPresets.size(); ++i)
-            presetEntries.push_back ({ factoryPresets[(size_t) i].name,
-                                       PresetEntry::Kind::factory, i, {} });
+            allEntries.push_back ({ factoryPresets[(size_t) i].name,
+                                    PresetEntry::Kind::factory, i, {},
+                                    factoryPresets[(size_t) i].category });
 
         juce::Array<juce::File> files;
-        presetDirectory.findChildFiles (files, juce::File::findFiles, false, "*.echomatrix.xml");
+        presetDirectory.findChildFiles (files, juce::File::findFiles, true, "*.echomatrix.xml");
         files.sort();
 
+        std::vector<PresetEntry> userEntries;
         for (const auto& file : files)
-            presetEntries.push_back ({ readPresetName (file), PresetEntry::Kind::user, -1, file });
+        {
+            juce::String name;
+            EchoMatrixPresets::Category category = EchoMatrixPresets::Category::uncategorised;
+            EchoMatrixPresets::readFileHeader (file, name, category);
+            userEntries.push_back ({ name, PresetEntry::Kind::user, -1, file, category });
+        }
 
-        if (selectIndex < 0)
-            selectIndex = previousIndex;
+        std::sort (userEntries.begin(), userEntries.end(),
+                   [] (const PresetEntry& a, const PresetEntry& b)
+                   {
+                       const int orderA = EchoMatrixPresets::sortOrder (a.category);
+                       const int orderB = EchoMatrixPresets::sortOrder (b.category);
+                       if (orderA != orderB)
+                           return orderA < orderB;
+
+                       return a.name.compareIgnoreCase (b.name) < 0;
+                   });
+
+        allEntries.insert (allEntries.end(), userEntries.begin(), userEntries.end());
+
+        presetEntries.clear();
+        for (const auto& entry : allEntries)
+        {
+            if (entry.kind != PresetEntry::Kind::init
+                && filter >= 0
+                && (int) entry.category != filter)
+                continue;
+
+            presetEntries.push_back (entry);
+        }
 
         updatingPresetList = true;
         presetBox.clear (juce::dontSendNotification);
 
-        for (int i = 0; i < (int) presetEntries.size(); ++i)
-            presetBox.addItem (presetEntries[(size_t) i].name, i + 1);
+        EchoMatrixPresets::Category lastCategory = EchoMatrixPresets::Category::uncategorised;
+        bool haveCategory = false;
+        int nextId = 1;
 
-        if (selectIndex >= 0 && selectIndex < (int) presetEntries.size())
-            presetBox.setSelectedId (selectIndex + 1, juce::dontSendNotification);
+        for (const auto& entry : presetEntries)
+        {
+            if (entry.kind != PresetEntry::Kind::init)
+            {
+                if (! haveCategory || entry.category != lastCategory)
+                {
+                    presetBox.addSectionHeading (EchoMatrixPresets::displayName (entry.category));
+                    lastCategory = entry.category;
+                    haveCategory = true;
+                }
+            }
+
+            presetBox.addItem (entry.name, nextId++);
+        }
+
+        int indexToSelect = -1;
+
+        if (selectIndex >= 0)
+        {
+            indexToSelect = selectIndex;
+        }
+        else if (hasPrevious)
+        {
+            for (int i = 0; i < (int) presetEntries.size(); ++i)
+            {
+                if (isSamePreset (presetEntries[(size_t) i], previousEntry))
+                {
+                    indexToSelect = i;
+                    break;
+                }
+            }
+        }
+
+        if (indexToSelect >= 0 && indexToSelect < (int) presetEntries.size())
+            presetBox.setSelectedId (indexToSelect + 1, juce::dontSendNotification);
         else
             presetBox.setText ("Select preset...", juce::dontSendNotification);
 
@@ -3988,8 +4250,10 @@ private:
         {
             if (entry.factoryIndex >= 0 && entry.factoryIndex < (int) factoryPresets.size())
             {
-                processor.setDelaySyncStates ({});
-                applyPresetValues (factoryPresets[(size_t) entry.factoryIndex].values, true);
+                const auto& factory = factoryPresets[(size_t) entry.factoryIndex];
+                processor.setDelaySyncStates (factory.sync);
+                applyPresetValues (factory.values, true);
+                processor.applyDelaySyncIfNeeded (true);
                 statusLabel.setText ("Loaded factory preset: " + entry.name,
                                      juce::dontSendNotification);
             }
@@ -4005,33 +4269,16 @@ private:
             return;
         }
 
-        std::map<juce::String, float> values;
-        std::array<EchoMatrixSync::State, 6> syncStates {};
-
-        for (auto* child = xml->getFirstChildElement(); child != nullptr; child = child->getNextElement())
+        EchoMatrixPresets::ParsedPreset parsed;
+        if (! EchoMatrixPresets::parseElement (*xml, parsed))
         {
-            if (child->hasTagName ("PARAM"))
-            {
-                const auto id = child->getStringAttribute ("id");
-                if (id.isNotEmpty())
-                    values[id] = (float) child->getStringAttribute ("value").getDoubleValue();
-            }
-            else if (child->hasTagName ("SYNC"))
-            {
-                const int unit = child->getIntAttribute ("unit", -1);
-                if (unit >= 0 && unit < 6)
-                {
-                    auto& state = syncStates[(size_t) unit];
-                    state.enabled = child->getBoolAttribute ("enabled", false);
-                    state.division = juce::jlimit (0, EchoMatrixSync::numDivisions - 1,
-                                                   child->getIntAttribute ("division",
-                                                                           EchoMatrixSync::defaultDivision));
-                }
-            }
+            statusLabel.setText ("Could not read preset: " + entry.file.getFileName(),
+                                 juce::dontSendNotification);
+            return;
         }
 
-        processor.setDelaySyncStates (syncStates);
-        applyPresetValues (values, true);
+        processor.setDelaySyncStates (parsed.sync);
+        applyPresetValues (parsed.values, true);
         processor.applyDelaySyncIfNeeded (true);
         statusLabel.setText ("Loaded preset: " + entry.name, juce::dontSendNotification);
     }
@@ -4071,23 +4318,73 @@ private:
         return safe.isEmpty() ? "User_Preset" : safe;
     }
 
+    static int categoryComboId (EchoMatrixPresets::Category category)
+    {
+        return 2 + (int) category;
+    }
+
     void savePreset()
     {
+        const int filter = selectedCategoryFilter();
+
+        if (filter >= 0 && filter <= 3)
+        {
+            savePresetToCategory ((EchoMatrixPresets::Category) filter);
+            return;
+        }
+
+        const int selectedIndex = presetBox.getSelectedId() - 1;
+        if (selectedIndex >= 0 && selectedIndex < (int) presetEntries.size())
+        {
+            const auto category = presetEntries[(size_t) selectedIndex].category;
+            if (EchoMatrixPresets::isFactoryCategory (category))
+            {
+                savePresetToCategory (category);
+                return;
+            }
+        }
+
+        juce::PopupMenu menu;
+        menu.addItem (1, "Save to Delay");
+        menu.addItem (2, "Save to Chorus");
+        menu.addItem (3, "Save to Rhythmic");
+        menu.addItem (4, "Save to SpecialFX");
+
+        juce::Component::SafePointer<EchoMatrixCustomEditor> safe (this);
+        menu.showMenuAsync (
+            juce::PopupMenu::Options().withTargetComponent (&saveButton),
+            [safe] (int result)
+            {
+                if (safe.getComponent() == nullptr || result <= 0)
+                    return;
+
+                safe->savePresetToCategory ((EchoMatrixPresets::Category) (result - 1));
+            });
+    }
+
+    void savePresetToCategory (EchoMatrixPresets::Category category)
+    {
+        if (! EchoMatrixPresets::isFactoryCategory (category))
+            category = EchoMatrixPresets::Category::delay;
+
         const auto displayName = presetNameEditor.getText().trim().isEmpty()
                                ? juce::String ("User Preset")
                                : presetNameEditor.getText().trim();
         const auto safeName = sanitisePresetName (displayName);
-        const auto file = presetDirectory.getChildFile (safeName + ".echomatrix.xml");
+        const auto folder = presetDirectory.getChildFile (EchoMatrixPresets::folderName (category));
 
-        if (! presetDirectory.exists() && ! presetDirectory.createDirectory().wasOk())
+        if (! folder.exists() && ! folder.createDirectory().wasOk())
         {
             statusLabel.setText ("Could not create preset folder", juce::dontSendNotification);
             return;
         }
 
+        const auto file = folder.getChildFile (safeName + ".echomatrix.xml");
+
         juce::XmlElement root ("EchoMatrixPreset");
         root.setAttribute ("name", displayName);
-        root.setAttribute ("version", 1);
+        root.setAttribute ("version", 2);
+        root.setAttribute ("category", EchoMatrixPresets::displayName (category));
         if (lastRandomSeed != 0)
             root.setAttribute ("seed", juce::String (lastRandomSeed));
 
@@ -4113,6 +4410,10 @@ private:
             return;
         }
 
+        const int currentFilter = selectedCategoryFilter();
+        if (currentFilter >= 0 && currentFilter != (int) category)
+            categoryBox.setSelectedId (categoryComboId (category), juce::dontSendNotification);
+
         int newIndex = -1;
         refreshPresetList();
         for (int i = 0; i < (int) presetEntries.size(); ++i)
@@ -4127,7 +4428,9 @@ private:
 
         refreshPresetList (newIndex);
         presetNameEditor.setText (displayName, juce::dontSendNotification);
-        statusLabel.setText ("Saved preset: " + displayName, juce::dontSendNotification);
+        statusLabel.setText ("Saved " + EchoMatrixPresets::displayName (category)
+                                 + " preset: " + displayName,
+                             juce::dontSendNotification);
     }
 
     void deletePreset()
@@ -4157,6 +4460,8 @@ private:
     FaustPlugInAudioProcessor& processor;
 
     juce::Label presetLabel;
+    juce::Label categoryLabel;
+    juce::ComboBox categoryBox;
     juce::ComboBox presetBox;
     juce::TextEditor presetNameEditor;
     juce::TextButton saveButton { "Save" };

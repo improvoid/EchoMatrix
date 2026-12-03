@@ -116,7 +116,7 @@ With the Projucer:
 To test:
 
 - Add the build output folder as a VST3 search path in a host, or copy the
-  `.vst3` bundle to `C:\Program Files\Common Files\VST3`.
+  `.vst3` bundle to `%CommonProgramFiles%\VST3`.
 - Use the included `AudioPluginHost.exe` or any VST3 host.
 - Rescan plugins after each build.
 
@@ -124,194 +124,87 @@ On macOS, the built products go to the Xcode output; copy the `.vst3` to
 `/Library/Audio/Plug-Ins/VST3` and the `.component` to
 `/Library/Audio/Plug-Ins/Components`.
 
-## 3. Current machine state (important)
+## 3. Portable build setup
 
-These are the relevant facts found on this machine:
+The checked-in project is drive-independent. It references JUCE through a
+repository-local `JUCE` link (`<repo>/JUCE`), so the generated `.jucer`,
+`.vcxproj`, Xcode, Linux, and Android files contain only relative paths.
+
+The scripts discover everything at runtime:
+
+- `JUCE_DIR` — optional path to a JUCE SDK (must contain `modules/`).
+- `scripts/setup-juce.ps1` — finds JUCE and creates `<repo>/JUCE` as a junction
+  (or reports the path that already exists).
+- `scripts/build.ps1` — resolves MSBuild, optionally regenerates with Projucer,
+  and builds the solution.
+- `PROJUCER_PATH` — optional path to the Projucer executable.
+
+```powershell
+# One-time on a new machine / new JUCE location
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup-juce.ps1
+
+# Release build
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1
+
+# Clean build after changing the .jucer
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Clean -Regenerate
+```
+
+The current desktop uses:
 
 | Item | State |
 | --- | --- |
-| JUCE 6.0.8 SDK | Present at `C:\Projects_Audio\JUCE_6` (matches the project's version). |
-| Projucer 6.0.8 | `C:\Projects_Audio\JUCE_6\Projucer.exe`. |
-| JUCE 7.0.10 Projucer | `C:\Apps\JUCE\Projucer.exe`; do not use it casually on a 6.0.8 project. |
-| `C:\JUCE\modules` | **Present now** as a directory junction to `C:\Projects_Audio\JUCE_6`. |
-| Visual Studio | VS2019 Professional (v142) and VS2022 Community (v143). |
-| MSVC toolsets | v142 (VS2019) and v143 14.37/14.39 (VS2022). |
-| Windows SDK | 10.0.17763 / 18362 / 19041 / 22621 available. |
-| ASIO SDK | Present at `C:\SDKs\ASIOSDK2.3.2\common`. |
-| VST3 SDK | Bundled with JUCE 6.0.8 under `modules/juce_audio_processors/format_types/VST3_SDK`. No separate VST3 SDK is required. |
-| Faust CLI | No working installation found. `C:\Projects_Audio\faust_old\build\bin\faust.exe` exits with `0xC0000135` (missing DLL). |
+| JUCE SDK | JUCE 8.0.0, discovered through `JUCE_DIR` / common locations and linked as `<repo>/JUCE`. |
+| Projucer | Bundled with the JUCE SDK (`<JUCE>/Projucer.exe`). |
+| Visual Studio | Visual Studio 2022 Community, MSVC v143. The project toolset is `v143`. |
+| Windows SDK | 10.0 (latest installed). |
+| ASIO SDK | Not required. ASIO is disabled (`JUCE_ASIO=0`) so the build does not depend on a machine-specific SDK path. |
+| VST3 SDK | Bundled with JUCE under `modules/juce_audio_processors/format_types/VST3_SDK`. |
 
-### Resolved for the current build
+The project also defines `JUCE_VST3_CAN_REPLACE_VST2=0`. Without it, the VST3
+wrapper tries to include the VST2 compatibility header
+`pluginterfaces/vst2.x/vstfxstore.h`.
 
-The `.jucer` and generated `.vcxproj` files reference `C:\JUCE\modules`, and
-the projects request `PlatformToolset v142`. For this build:
+The exporter folder keeps its historical `Builds/VisualStudio2019` name for
+continuity, but the projects are generated with the `v143` toolset and build in
+Visual Studio 2022.
 
-- `C:\JUCE` was created as a junction to `C:\Projects_Audio\JUCE_6`.
-- The VS2019 Professional installation provides the v142 toolset, so no
-  retargeting was needed.
-- `JUCE_VST3_CAN_REPLACE_VST2=0` was added to the VS2019 definitions. Without
-  it, JUCE 6.0.8's VST3 wrapper tries to include the VST2 compatibility header
-  `pluginterfaces/vst2.x/vstfxstore.h`, which is not in the bundled VST3 SDK.
-
-Successful Release build:
-
-```powershell
-& 'C:\Program Files (x86)\Microsoft Visual Studio\2019\Professional\MSBuild\Current\Bin\MSBuild.exe' `
-  .\EchoMatrix\Builds\VisualStudio2019\echomatrix.sln `
-  /m /p:Configuration=Release /p:Platform=x64 /v:minimal
-```
-
-Results:
+Release outputs:
 
 ```text
 EchoMatrix/Builds/VisualStudio2019/x64/Release/VST3/echomatrix.vst3
 EchoMatrix/Builds/VisualStudio2019/x64/Release/Standalone Plugin/echomatrix.exe
 ```
 
-The VST3 was copied to
-`C:\Program Files\Common Files\VST3\ImprovOid\echomatrix.vst3` and validated
-with pluginval at strictness 10 (SUCCESS).
+## 4. Project reference rules
 
-On another machine without the junction or v142, use one of the options below.
+- Keep module paths relative to the `.jucer` (`../JUCE/modules`). The Projucer
+  rewrites them correctly for each exporter and target folder.
+- Do not add absolute drive paths to `.jucer`, `.vcxproj`, `.iss`, or the test
+  scripts. `JUCE_DIR` / `PROJUCER_PATH` are the machine-specific overrides.
+- `<repo>/JUCE` is ignored by git. It may be a junction, symlink, or a full copy
+  of the SDK; the build only needs `modules/juce_core/juce_core.h`. On
+  macOS/Linux, create it with
+  `ln -s /path/to/JUCE <repo>/JUCE` (the PowerShell setup script is Windows-only).
+- Regenerate with `scripts/build.ps1 -Regenerate` after editing the `.jucer`;
+  do not hand-edit the generated `.vcxproj` files.
 
-## 4. Fixing the build (Windows, minimal path)
-
-There are three practical approaches.
-
-### Option A — Re-point the project and retarget the toolset (smallest change)
-
-1. Make a copy of the repo or a branch.
-2. Edit `EchoMatrix/EchoMatrix.jucer` so the VS2019 module paths point to the
-   JUCE 6.0.8 SDK:
-   ```text
-   C:\JUCE\modules  →  C:\Projects_Audio\JUCE_6\modules
-   ```
-   There is one `<MODULEPATH>` per JUCE module.
-3. Open the `.jucer` with Projucer 6.0.8 and save it, so it regenerates
-   `JuceLibraryCode/` and `Builds/VisualStudio2019/`.
-4. Retarget the generated projects from v142 to v143. Either:
-   - install the "MSVC v142 - VS 2019 C++ build tools" component in the VS
-     installer, or
-   - replace `<PlatformToolset>v142</PlatformToolset>` with `v143` in the
-     `.vcxproj` files (or pass `/p:PlatformToolset=v143` to MSBuild).
-5. Build the `echomatrix - VST3` project.
-
-Caveat: JUCE 6.0.8 predates VS2022/v143. It may compile, but expect warnings
-or small compatibility fixes. If it fails, use Option B or C.
-
-### Option B — Use a newer JUCE with CMake (recommended for new work)
-
-Create a small CMake project that compiles the generated source with a
-supported JUCE version:
-
-```cmake
-cmake_minimum_required(VERSION 3.22)
-project(EchoMatrix VERSION 1.0.0 LANGUAGES CXX)
-
-add_subdirectory(/path/to/JUCE juce)
-
-juce_add_plugin(EchoMatrix
-    COMPANY_NAME "ImprovOid"
-    BUNDLE_ID "com.improvoid.echomatrix"
-    PLUGIN_MANUFACTURER_CODE Manu
-    PLUGIN_CODE 5894
-    FORMATS VST3 Standalone
-    IS_SYNTH FALSE
-    NEEDS_MIDI_INPUT FALSE
-    NEEDS_MIDI_OUTPUT FALSE
-    IS_MIDI_EFFECT FALSE
-    COPY_PLUGIN_AFTER_BUILD TRUE
-)
-
-target_sources(EchoMatrix PRIVATE
-    EchoMatrix/FaustPluginProcessor.cpp
-)
-
-target_include_directories(EchoMatrix PRIVATE
-    EchoMatrix
-    EchoMatrix/JuceLibraryCode
-)
-
-target_compile_definitions(EchoMatrix PRIVATE
-    JUCE_WEB_BROWSER=0
-    JUCE_USE_CURL=0
-    FAUSTFLOAT=float
-)
-
-target_link_libraries(EchoMatrix PRIVATE
-    juce::juce_audio_utils
-    juce::juce_audio_processors
-    juce::juce_gui_extra
-    juce::juce_dsp
-    PUBLIC
-    juce::juce_recommended_config_flags
-    juce::juce_recommended_lto_flags
-    juce::juce_recommended_warning_flags
-)
-```
-
-This is a sketch, not a tested build file. It needs care because
-`FaustPluginProcessor.cpp` includes `"JuceLibraryCode/JuceHeader.h"` and the
-generated `JucePluginDefines.h` contains plugin characteristics. With CMake,
-the `juce_add_plugin` target also defines many `JucePlugin_*` macros; the two
-sets can conflict. The checked-in `JuceHeader.h` also contains
-`JUCE_PROJUCER_VERSION 0x60008`, and current JUCE modules reject an older
-Projucer header with an `#error`; using JUCE 8 therefore requires either
-removing/adapting that header or, better, regenerating the Faust project with
-a modern `faust2juce` that emits its own `CMakeLists.txt`, then porting the
-manual edits.
-
-Advantages of CMake:
-
-- no Projucer,
-- easy VS2022/v143 builds,
-- easy CI,
-- can use a current JUCE (8.x) and current VST3 SDK,
-- `COPY_PLUGIN_AFTER_BUILD` installs the VST3 automatically.
-
-Disadvantages:
-
-- must resolve the generated `JuceHeader.h` / `JucePluginDefines.h`
-  duplication,
-- a JUCE major-version migration may require changes in the generated code,
-- a Faust regeneration may change parameter IDs.
-
-### Option C — Regenerate with a current Faust and rebuild
-
-Use a current Faust release + `faust2juce` to produce a fresh project, then:
-
-1. Port the DSP (`.dsp` is unchanged) and the manual edits.
-2. Decide whether to keep the old parameter IDs. Newer `faust2juce` uses
-   short parameter IDs by default and provides `FAUST_JUCE_FULLPATH_IDS` to
-   restore the old full-path behavior. For this project, full-path IDs are
-   what existing sessions/presets contain.
-3. Use the generated CMake build (`cmake -B build -DJUCE_DIR=...`) or the
-   `.jucer` + Projucer.
-
-This is the best long-term path if you also want the modern `faust2juce`
-features (custom editor hook, preset JSON, CMake, tail/latency metadata), but
-it is a migration.
-
-## 5. Reproducing the current binary without touching the source
-
-If the goal is only to rebuild the existing code (not regenerate Faust):
-
-1. Install JUCE 6.0.8 (or point to it) and make `C:\JUCE` available (junction
-   or edit paths).
-2. Install the v142 toolset or retarget to v143.
-3. Open `echomatrix.sln` and build `echomatrix - VST3`.
-
-This preserves the checked-in generated code and the manual edits exactly.
-
-A directory junction can avoid editing the project:
+## 5. Reproducing the current binary
 
 ```powershell
-# Run in an elevated shell if needed
-New-Item -ItemType Junction -Path C:\JUCE -Target C:\Projects_Audio\JUCE_6
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Clean
 ```
 
-Then the hard-coded `C:\JUCE\modules` paths resolve. The v142/v143 mismatch
-remains; retarget or install v142.
+If you need to call MSBuild directly, locate it with `vswhere` rather than
+hard-coding a Visual Studio install path:
+
+```powershell
+$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+$msbuild = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild `
+  -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+& $msbuild .\EchoMatrix\Builds\VisualStudio2019\echomatrix.sln `
+  /m /p:Configuration=Release /p:Platform=x64 /v:minimal
+```
 
 ## 6. Build settings that matter
 
@@ -347,7 +240,7 @@ The VST3 target has:
 - Either add that folder as a VST3 search path in the host, or copy the whole
   `echomatrix.vst3` bundle to:
   ```text
-  C:\Program Files\Common Files\VST3\
+  %CommonProgramFiles%\VST3\
   ```
 - Rescan plugins in the host.
 - For debugging, set the VST3 project's debug command to
@@ -380,14 +273,14 @@ and launches a VST3-capable JUCE AudioPluginHost with the plugin editor open.
 It selects the newest EchoMatrix binary and can fall back to the build output
 when a DAW has the installed copy loaded.
 
-The JUCE 6 AudioPluginHost used by the script is built at:
+The script looks for an AudioPluginHost in the resolved JUCE SDK
+(`<JUCE>/extras/AudioPluginHost/Builds/...`), then falls back to
+`EchoMatrix/Install/AudioPluginHost.exe`. Set `JUCE_AUDIOPLUGINHOST` or pass
+`-HostPath` to use a specific host.
 
-```text
-C:\Projects_Audio\JUCE_6\extras\AudioPluginHost\Builds\VisualStudio2019\x64\Release\App\AudioPluginHost.exe
-```
-
-The older prebuilt hosts may not instantiate VST3 plugins from a filtergraph on
-this machine, so the script prefers the JUCE 6 build.
+The script computes the VST3 class UID from the bundle's `moduleinfo.json`
+using JUCE 8's hash. JUCE 6 used a different hash, so a host built from JUCE 6
+needs `-VstUid e94b6a03` (the historical value) instead.
 
 ### macOS
 
@@ -400,8 +293,8 @@ this machine, so the script prefers the JUCE 6 build.
 
 1. Plugin appears in the host after rescan.
 2. Stereo in/out is accepted.
-3. The custom editor opens with `Cloud` and `Matrix` tabs, the preset bar, and
-   the inspector.
+3. The custom editor opens with `Cloud` and `Matrix` tabs, the category filter,
+   the preset bar, and the inspector.
 4. Moving `Output Gain` changes the value; host automation records it.
 5. Save the host session, reload, and confirm all 89 values restore.
 6. Load a simple matrix patch (e.g. `U6→U0=1`, `U0→U6=1`, `U6→U6=1`,

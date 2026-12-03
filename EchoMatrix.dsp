@@ -1,7 +1,7 @@
 declare name "EchoMatrix";
 declare author "ImprovOid";
 declare copyright "ImprovOid";
-declare version "1.00";
+declare version "2.00";
 declare license "BSD";
 
 import("stdfaust.lib");

@@ -386,3 +386,9 @@ FodyWeavers.xsd
 # JetBrains Rider
 .idea/
 *.sln.iml
+
+# Local JUCE SDK link/copy (created by scripts/build.ps1 or scripts/setup-juce.ps1)
+/JUCE/
+
+# Machine-specific Android SDK location
+EchoMatrix/Builds/Android/local.properties

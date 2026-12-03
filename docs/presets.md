@@ -1,0 +1,230 @@
+# Presets and the factory catalog
+
+**Status:** implemented. The plugin ships with **100 factory presets**, 25 in
+each of four categories, all strict true-stereo. User presets are stored by
+category under `%APPDATA%\EchoMatrix\Presets`.
+
+## 1. Categories
+
+| Category | Character |
+| --- | --- |
+| **Delay** | Clean echoes, slapback, stereo/ping-pong, long trails, series/parallel and crossfeed networks. No tempo sync. |
+| **Chorus** | Short modulated delays: slow/wide, fast/rotary, deep/vibrato, multi-voice ensemble, flanged/comb textures. |
+| **Rhythmic** | Host-tempo-synced patterns: straight, dotted, triplet, polyrhythm, multi-tap, staccato. |
+| **SpecialFX** | Long feedback networks, metallic combs, doppler motion, chaotic-but-bounded textures, spatial movement. |
+
+`Uncategorised` is an internal fallback for legacy user presets that have no
+`category` attribute and are not inside a category folder. It is not one of the
+four catalog categories.
+
+## 2. Storage
+
+### Factory presets
+
+The factory catalog is embedded in the plugin as XML strings in:
+
+```text
+EchoMatrix/EchoMatrixFactoryPresets.h
+```
+
+The readable source files live in the repository:
+
+```text
+presets/Delay/*.echomatrix.xml
+presets/Chorus/*.echomatrix.xml
+presets/Rhythmic/*.echomatrix.xml
+presets/SpecialFX/*.echomatrix.xml
+```
+
+Factory presets are read-only and always available; they do not depend on
+installed files or VST3 bundle-resource paths. They are parsed by the same code
+as user presets.
+
+### User presets
+
+New user presets are saved into a category folder:
+
+```text
+%APPDATA%\EchoMatrix\Presets\Delay\*.echomatrix.xml
+%APPDATA%\EchoMatrix\Presets\Chorus\*.echomatrix.xml
+%APPDATA%\EchoMatrix\Presets\Rhythmic\*.echomatrix.xml
+%APPDATA%\EchoMatrix\Presets\SpecialFX\*.echomatrix.xml
+```
+
+On Windows this is typically:
+
+```text
+C:\Users\<user>\AppData\Roaming\EchoMatrix\Presets
+```
+
+The whole `Presets` tree is scanned recursively. Legacy presets in the root
+folder still load and appear under `Uncategorised`.
+
+Templates remain separate:
+
+```text
+%APPDATA%\EchoMatrix\Templates\*.echomatrix-template.xml
+```
+
+The factory presets are **not** automatically added to the Templates menu; the
+template menu keeps a small curated set so it does not grow to 100 entries.
+
+## 3. XML schema
+
+```xml
+<EchoMatrixPreset name="Dotted Stereo" version="2" category="Delay">
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="375.0"/>
+  <!-- sparse or complete parameter list -->
+  <SYNC unit="0" enabled="1" division="7"/>
+  <!-- one SYNC element per delay when sync is used -->
+</EchoMatrixPreset>
+```
+
+- `category` is one of `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`.
+- `version` is written as `2`; version 1 files load unchanged.
+- Factory XML may be sparse because loading resets the DSP UI first.
+- User presets written by the plugin contain all 89 parameter values.
+- A missing `SYNC` block means sync is off.
+- `seed` is optional and is written for random patches.
+
+The loader accepts legacy files without a category. It first tries the parent
+folder name, then falls back to `Uncategorised`.
+
+## 4. Category UI
+
+The top bar has:
+
+```text
+Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/Uncategorised] | Preset list | name | Save ...
+```
+
+- The preset list is filtered by category.
+- With `All`, the list is grouped by category headings.
+- `Init` is always available at the top.
+- **Save** uses the selected category.
+- If `All` is selected, Save uses the currently loaded preset's category; if
+  nothing suitable is loaded, a small category menu is shown.
+- Selecting a category and expanding the preset list shows only that category's
+  factory and user presets.
+
+## 5. Strict stereo contract
+
+Every catalog preset must pass all of these checks:
+
+1. Both `U6` (left) and `U7` (right) output columns receive meaningful gain.
+2. Both `U6` and `U7` input rows feed something.
+3. At least two delay units are active.
+4. The active delays are not parameter-identical; left and right use different
+   times, modulation, waveform, or routing.
+5. The left and right output gain vectors are not identical.
+6. At least one input → delay → output path exists.
+7. The 6 × 6 feedback submatrix has column sums at or below 0.85.
+8. Every destination column has a gain sum at or below 1.0.
+9. All parameter values are inside their documented ranges.
+10. Rhythmic presets carry at least one tempo-sync state.
+
+A single centered mono delay routed equally to both outputs is therefore not a
+valid catalog preset. Names containing “Mono” are avoided.
+
+Because the DSP has no filters, pitch shifting, saturation, or true reverb, the
+catalog does not claim tape/plate/spring/shimmer emulation. Character comes from
+delay time, modulation, feedback/routing, and stereo structure.
+
+## 6. Catalog
+
+### Delay (25)
+
+Crossfeed Wash, Dotted Stereo, Echo Bounce, Four Tap Stereo, Half Note Echo
+Wide, Long Cross, Long Feedback Echo, Long Trails Wide, Offset Eighths,
+Parallel Echoes, Ping Pong Delay, Quarter Echo Wide, Series Echo, Short Room
+Echo, Short Stereo Echo, Simple Stereo Delay, Slapback Stereo, Slow Drift Echo,
+Soft Trails, Stereo Doubler, Tape-ish Drift, Three Tap Stereo, Velvet Trails,
+Wandering Echo, Wide Repeat.
+
+### Chorus (25)
+
+Chorus Into Delay, Chorus Wide, Deep Swirl, Detune Drift, Fast Ensemble, Fast
+Rotary, Fast Sparkle, Flanged Doubler, Gentle Widen, Quad Ensemble, Rotary
+Gentle, Rotary Swirl, Slow Dimension, Slow Ensemble, Slow Sweep, Stereo
+Ensemble, Stereo Flanger, Stereo Vibrato, Subtle Widen, Tape Chorus, Thick
+Chorus, Triple Drift, Wide Chorus, Wide Ensemble, Wide Halo.
+
+### Rhythmic (25)
+
+1/16 Cascade, 1/32 Flutter, 1/4 Cascade, 16th Ping-Pong, 1/8 Cascade, 1/8
+Ping-Pong, 1 Bar Trail, 5-Tap Rhythm, 6-Tap Pattern, Cross Rhythm 3:4, Dotted
+3-Tap Wide, Dotted 4-Tap, Dotted Echo, Dotted Triplets, Half Note Wide, Offbeat
+Eighths, Polyrhythm 2:3, Polyrhythm 3:5, Quarter Bounce, Staccato 16th,
+Staggered 16ths, Swing Eighths, Triplet 4-Tap, Triplet Cascade, Triplet
+Ping-Pong.
+
+### SpecialFX (25)
+
+Broken Machine, Broken Radio, Celestial, Deep Space, Doppler Drift, Drone
+Machine, Elastic Space, Endless Cloud, Event Horizon, Falling Stars, Fast Chaos,
+Ghost Taps, Infinite Cloud, Infinite Regression, Metal Comb, Orbit, Phase Web,
+Pulse Field, Resonant Web, Rubber Room, Slow Motion, Stereo Mirage, Stereo
+Tunnel, Stereo Wormhole, Warped Echo.
+
+## 7. Generating and validating
+
+The authoring tool is:
+
+```text
+scripts/generate-presets.py
+```
+
+It is dependency-free Python 3. It builds the catalog from recipe definitions,
+validates every preset, writes the XML files, and embeds them into
+`EchoMatrixFactoryPresets.h`.
+
+```powershell
+# Validate recipes and the existing XML files (when present)
+python scripts/generate-presets.py --check
+
+# Regenerate XML + embedded header + validation
+python scripts/generate-presets.py
+
+# Validate and re-embed edited XML files without regenerating from recipes
+python scripts/generate-presets.py --embed-only
+```
+
+The validator reads `docs/parameters.csv` for IDs, ranges, and defaults. It
+checks the 100/25-per-category counts, parameter ranges, audibility, feedback
+stability, headroom, stereo asymmetry, active-delay uniqueness, and sync
+indices. A failure prints per-preset diagnostics and exits non-zero.
+
+Do not hand-edit `EchoMatrixFactoryPresets.h`; it is generated. Edit the XML
+files and run `--embed-only`, or edit the recipe definitions in the Python
+script and regenerate.
+
+## 8. Adding or changing a preset
+
+1. Add or edit the XML under `presets/<Category>/`.
+2. Keep the file name safe (`A-Za-z0-9_-` and spaces; spaces become `_` in the
+   plugin's save path).
+3. Keep the `category` attribute consistent with the folder.
+4. Run `python scripts/generate-presets.py --check`.
+5. Run `python scripts/generate-presets.py --embed-only` to refresh the header.
+6. Rebuild and audition the preset.
+7. Update this document and any counts in `README.md`/`AGENTS.md` if the catalog
+   size changes.
+
+If adding a new category, update:
+
+- `EchoMatrixPresets::Category` and helpers in `EchoMatrixCustomEditor.h`,
+- the category combo items and `selectedCategoryFilter()`,
+- the validator category list and expected counts,
+- this document and the README counts.
+
+## 9. Testing checklist
+
+- All 100 presets load from the category-filtered list.
+- `Init` remains available.
+- A legacy root-level user preset appears under `Uncategorised`.
+- Saving with a selected category writes to the matching subfolder and sets
+  `category` in the XML.
+- Rhythmic presets show the expected sync division and BPM-derived delay time.
+- Both output channels are active and the image is audibly stereo.
+- No preset is silent, runaway, or unexpectedly loud.
+- Host session save/reload still restores values and sync.

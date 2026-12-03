@@ -3,7 +3,7 @@
 **Status:** implemented and built. Release VST3 installed at:
 
 ```text
-C:\Program Files\Common Files\VST3\ImprovOid\echomatrix.vst3
+%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3
 ```
 
 Validated with **pluginval 1.0.4 at strictness 10: SUCCESS**.
@@ -97,7 +97,9 @@ A **Matrix** tab contains an 8 × 8 grid of rotary controls:
 
 Top bar:
 
-- preset combo,
+- category filter (`All`, `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`,
+  `Uncategorised`),
+- preset combo, grouped by category with section headings,
 - name field,
 - **Save**, **Delete**, **Init**,
 - **Show all**, **Reset View**,
@@ -105,21 +107,31 @@ Top bar:
 
 Factory presets:
 
-- Init
-- Simple Stereo Delay
-- Ping Pong Delay
-- Chorus Into Delay
+- 100 built-in presets, 25 each in **Delay**, **Chorus**, **Rhythmic**, and
+  **SpecialFX**,
+- all strict true-stereo: both input channels used, both output channels fed,
+  at least two non-identical delay settings, and non-identical left/right output
+  routing,
+- stored as readable XML under `presets/<Category>/` and embedded into
+  `EchoMatrix/EchoMatrixFactoryPresets.h`,
+- parsed through the same XML path as user presets; Rhythmic presets carry
+  host-tempo sync states.
 
-User presets are XML files in:
+User presets are XML files in category folders:
 
 ```text
-%APPDATA%\EchoMatrix\Presets\*.echomatrix.xml
+%APPDATA%\EchoMatrix\Presets\<Category>\*.echomatrix.xml
 ```
 
-The XML contains the preset name, a version, and every parameter path/value
-pair. Loading resets to defaults and applies the stored values, then notifies
-the host parameters. Randomly generated presets also store a `seed` attribute
-so a happy accident can be reproduced.
+The whole preset tree is scanned recursively. Legacy root-level presets still
+load and appear under `Uncategorised`. New presets are saved to the selected
+category folder; when `All` is selected, Save uses the loaded preset’s category
+or asks for one.
+
+The XML contains the preset name, version 2, category, every active parameter
+path/value pair, and optional `SYNC` elements. Loading resets to defaults and
+applies the stored values, then notifies the host parameters. Randomly generated
+presets also store a `seed` attribute so a happy accident can be reproduced.
 
 Host session state still uses the original `JuceStateUI` path/value format, so
 existing host sessions continue to work.
@@ -257,26 +269,25 @@ All edits use the existing Faust zones and host parameters:
 - 30 Hz UI timer to reflect host automation back into the cloud, inspector,
   and matrix grid.
 
-## 2. Build fixes
+## 2. Build setup
 
-The repository still expects JUCE at `C:\JUCE\modules`. On this machine:
+The project builds without a machine-specific JUCE path:
 
-- `C:\JUCE` was created as a directory junction to
-  `C:\Projects_Audio\JUCE_6`.
-- VS2019 Professional is installed with the **v142** toolset, so the existing
-  VS2019 projects build without retargeting.
-- `JUCE_VST3_CAN_REPLACE_VST2=0` was added to the VS2019 build definitions in
-  `EchoMatrix.jucer` and the generated `.vcxproj` files. JUCE 6.0.8's bundled
-  VST3 SDK does not include the VST2 compatibility header
-  `pluginterfaces/vst2.x/vstfxstore.h`, and the JUCE VST3 wrapper includes it
-  when this flag is enabled.
+- `<repo>/JUCE` is a local link/copy of the JUCE SDK (ignored by git).
+- `scripts/setup-juce.ps1` finds JUCE through `JUCE_DIR` or common locations
+  and creates the link.
+- `scripts/build.ps1` resolves MSBuild and Projucer at runtime, optionally
+  regenerates the project, and builds the VS2019 solution with the `v143`
+  toolset.
+- ASIO is disabled (`JUCE_ASIO=0`), so an ASIO SDK is not required. Re-enable
+  it by installing the SDK and pointing the Projucer `headerPath` at it.
+- `JUCE_VST3_CAN_REPLACE_VST2=0` remains set because the bundled VST3 SDK does
+  not include the VST2 compatibility header.
 
 Build command:
 
 ```powershell
-& 'C:\Program Files (x86)\Microsoft Visual Studio\2019\Professional\MSBuild\Current\Bin\MSBuild.exe' `
-  .\EchoMatrix\Builds\VisualStudio2019\echomatrix.sln `
-  /m /p:Configuration=Release /p:Platform=x64 /v:minimal
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Clean
 ```
 
 Outputs:
@@ -286,15 +297,11 @@ EchoMatrix/Builds/VisualStudio2019/x64/Release/VST3/echomatrix.vst3
 EchoMatrix/Builds/VisualStudio2019/x64/Release/Standalone Plugin/echomatrix.exe
 ```
 
-The VST3 was copied to:
+The VST3 can be copied to:
 
 ```text
-C:\Program Files\Common Files\VST3\ImprovOid\echomatrix.vst3
+%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3
 ```
-
-The existing 2021 binary was renamed to `echomatrix.vst3.old` and the new
-build copied to `echomatrix.vst3`. The old file is a backup and can be deleted
-after closing any host that still has it loaded.
 
 ## 3. Testing performed
 
@@ -313,20 +320,27 @@ The EchoMatrix editor is opened automatically. The graph is written to
 The script:
 
 - finds the newest EchoMatrix VST3 (installed or Release/Debug build),
-- finds a VST3-capable AudioPluginHost (the JUCE 6 build at
-  `C:\Projects_Audio\JUCE_6\extras\AudioPluginHost\...` or a fallback),
-- writes a filtergraph with the correct JUCE 6 VST3 UID (`e94b6a03`),
+- finds a VST3-capable AudioPluginHost in the resolved JUCE SDK, the repo
+  `Install` folder, or `JUCE_AUDIOPLUGINHOST`,
+- computes the JUCE 8 VST3 class UID from the bundle's `moduleinfo.json`
+  (JUCE 6 hosts need `-VstUid e94b6a03`),
 - launches the host.
 
-Options: `-Standalone`, `-NoEditor`, `-HostPath`, `-VstPath`.
+Options: `-Standalone`, `-NoEditor`, `-HostPath`, `-VstPath`, `-VstUid`.
 
 ### pluginval
 
-Downloaded pluginval 1.0.4 to a temp folder and ran:
+pluginval 1.0.4 is installed at:
+
+```text
+%LOCALAPPDATA%\Programs\pluginval\pluginval.exe
+```
+
+It is also on the user PATH. The current Release build and the installed system copy were validated with:
 
 ```powershell
 pluginval.exe --strictness-level 10 --validate `
-  "C:\Program Files\Common Files\VST3\ImprovOid\echomatrix.vst3"
+  "$env:CommonProgramFiles\VST3\ImprovOid\echomatrix.vst3"
 ```
 
 Result: **SUCCESS**. Tests included:
@@ -381,11 +395,32 @@ The standalone build was launched and visually checked:
 - pluginval's plugin-state, state-restoration, and background-thread state
   tests still pass with the appended sync metadata.
 
+### Factory preset catalog
+
+- `scripts/generate-presets.py --check` validates 100 presets: 25 per category,
+  string IDs/ranges, audibility, feedback/headroom limits, strict stereo
+  asymmetry, active-delay uniqueness, and sync indices.
+- The standalone editor opens with `All` selected and the preset menu grouped by
+  `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`, and `Uncategorised`.
+- Selecting the `Chorus` category shows exactly the 25 Chorus presets plus Init.
+- Loading `1/8 Ping-Pong` reports “Loaded factory preset”, selects the synced
+  delay, and shows `1/8 = 250.0 ms` at 120 BPM.
+- Saving with `Chorus` selected writes
+  `%APPDATA%\EchoMatrix\Presets\Chorus\<name>.echomatrix.xml` with
+  `version="2"` and `category="Chorus"`.
+- The existing root-level `Random_Ping-Pong_4-Tap.echomatrix.xml` still appears
+  under `Uncategorised`.
+- The Release VST3 and standalone rebuild cleanly with the embedded catalog.
+
 ## 4. Known limitations / follow-ups
 
 - Preset **Delete** is immediate; there is no confirmation dialog.
-- Factory presets are hard-coded; no host program list (`getNumPrograms()` is
-  still 1).
+- The 100 factory presets are embedded in the plugin; there is no host program
+  list (`getNumPrograms()` is still 1).
+- A pre-category user preset in the root preset folder remains
+  `Uncategorised` until moved into a category folder or given a `category`
+  attribute.
+- Preset `version` 2 is written but there is no enforced migration path yet.
 - Camera, selection, and "Show all" are not stored in preset files or host
   state. Camera resets on preset load.
 - Edge dragging is vertical only; use the inspector or Matrix grid for precise
@@ -412,8 +447,9 @@ The standalone build was launched and visually checked:
 - The custom editor is included from the generated C++ file. Regenerating
   `FaustPluginProcessor.cpp` requires re-adding the include and the
   `createEditor()` change.
-- The build relies on the `C:\JUCE` junction on this machine and the VS2019
-  v142 toolset. A portable build should use a modern JUCE/CMake project.
+- The project targets the VS2022 `v143` toolset. On a machine with only
+  VS2019, install the v142 toolset and set `toolset="v142"` in the `.jucer`, or
+  pass `-PlatformToolset v142` to `scripts/build.ps1`.
 - The installer has not been rebuilt; only the VST3/standalone binaries were
   built and the VST3 was copied into the system folder.
 
@@ -421,11 +457,19 @@ The standalone build was launched and visually checked:
 
 | File | Change |
 | --- | --- |
-| `EchoMatrix/EchoMatrixCustomEditor.h` | New custom editor, cloud, inspector, matrix grid, preset manager. |
+| `EchoMatrix/EchoMatrixCustomEditor.h` | New custom editor, cloud, inspector, matrix grid, preset manager; category filter, XML parser, strict-stereo catalog loading. |
+| `EchoMatrix/EchoMatrixFactoryPresets.h` | Generated embedded XML for the 100 factory presets. |
+| `presets/` | 100 source preset XML files, 25 per category. |
+| `scripts/generate-presets.py` | Catalog authoring, validation, and embedded-header generation. |
+| `docs/presets.md` | Catalog, schema, storage, stereo contract, and generation workflow. |
 | `EchoMatrix/FaustPluginProcessor.cpp` | Include the custom header; `createEditor()` returns the custom editor. |
-| `EchoMatrix/EchoMatrix.jucer` | Added `JUCE_VST3_CAN_REPLACE_VST2=0` to VS2019 definitions. |
-| `EchoMatrix/Builds/VisualStudio2019/*.vcxproj` | Added `JUCE_VST3_CAN_REPLACE_VST2=0`. |
-| `scripts/start-test.ps1` | Generates a test filtergraph and launches AudioPluginHost with EchoMatrix active. |
+| `EchoMatrix/EchoMatrix.jucer` | Relative `../JUCE/modules` paths, v143 toolset, ASIO disabled, `JUCE_VST3_CAN_REPLACE_VST2=0`. |
+| `EchoMatrix/Builds/**` | Regenerated with Projucer 8; no absolute drive paths. |
+| `EchoMatrix/Builds/InnoSetup/*.iss` | Relative source/output paths instead of absolute paths. |
+| `scripts/common.ps1` | Discovers JUCE, MSBuild, and Projucer without hard-coded drives. |
+| `scripts/setup-juce.ps1` | Creates the local `JUCE` link from `JUCE_DIR` or a discovered SDK. |
+| `scripts/build.ps1` | Portable Release/Debug build wrapper. |
+| `scripts/start-test.ps1` | Generates a test filtergraph, computes the JUCE 8 UID, and launches a suitable host. |
 | `Start-EchoMatrix-Test.cmd` | Double-clickable wrapper for the test script. |
 | `README.md` | Link to the implementation notes, build status, and test launcher. |
 | `docs/README.md` | Updated status and document index. |

@@ -1,7 +1,8 @@
 # Future work: custom GUI, presets, and VST3
 
-**Status:** partially implemented. The custom editor, 3D cloud, matrix grid,
-and in-plugin XML preset manager now exist (v1). This document remains the
+**Status:** partially implemented. The custom editor, 3D cloud, matrix grid, and
+category-aware in-plugin XML preset manager now exist (v1.1), including a
+100-preset strict-stereo factory catalog. This document remains the
 architecture rationale and the roadmap for host programs, APVTS migration, and
 further polish. See [`implementation-notes.md`](implementation-notes.md) for
 what shipped and what is still open.
@@ -379,8 +380,10 @@ If moving to Option B:
    restore work. See [`build-and-vst3.md`](build-and-vst3.md).
 2. **Parameter access layer** — done in the custom editor: path → zone → host
    parameter mapping plus snapshot/apply.
-3. **Preset file format + manager** — done: XML user presets, save/load/delete,
-   Init, and factory presets. See [`implementation-notes.md`](implementation-notes.md).
+3. **Preset file format + manager** - done: XML user presets, save/load/delete,
+   Init, category folders, and a 100-preset embedded factory catalog. See
+   [`presets.md`](presets.md) and
+   [`implementation-notes.md`](implementation-notes.md).
 4. **Custom editor** — done v1: 3D cloud, inspector, Matrix tab, preset bar.
 5. **Host programs** — open: expose factory presets through the JUCE program
    API (`getNumPrograms()` is still 1).

@@ -5,9 +5,15 @@ They are written so that the DSP, the generated JUCE plugin, and the eventual
 custom-GUI/preset work can be understood without re-reading the 638 KB
 generated C++ file.
 
+Start a new working session with [`../AGENTS.md`](../AGENTS.md); it summarises
+the architecture, invariants, change playbooks, and build/test commands, then
+points back into these documents.
+
 **Status:** the custom editor, preset manager, patch templates, delay
 copy/paste and add-tap tools, constrained random patch generator, per-delay
-host-tempo sync, and Release VST3 are implemented and built. See
+host-tempo sync, and Release VST3 are implemented and built. The factory
+catalog now contains 100 strict-stereo presets across Delay, Chorus, Rhythmic,
+and SpecialFX. See [`presets.md`](presets.md) for the catalog and
 [`implementation-notes.md`](implementation-notes.md) for what shipped, the
 build fixes, and the pluginval results.
 
@@ -36,11 +42,18 @@ are generated algorithmically with `par(...)` and recursion.
 | `EchoMatrix.dsp` | The complete DSP source. This is the source of truth for the algorithm. |
 | `EchoMatrix/FaustPluginProcessor.cpp` | Generated C++ (Faust 2.32.16) plus the JUCE plugin wrapper. Contains the DSP, generic JUCE UI, host parameters, state save/restore, and the include/hook for the custom editor. |
 | `EchoMatrix/EchoMatrixCustomEditor.h` | Custom editor: 3D cloud, inspector, 8 × 8 matrix grid, preset manager, templates, copy/paste, add-tap, random patch generator, tempo sync UI. |
+| `EchoMatrix/EchoMatrixFactoryPresets.h` | Generated embedded catalog of 100 factory preset XML documents. |
+| `presets/` | Readable source XML for the factory catalog, one folder per category. |
+| `scripts/generate-presets.py` | Validates the catalog and regenerates the XML/embedded header. |
 | `EchoMatrix/EchoMatrixSync.h` | Shared tempo-sync state and note-division math used by the processor and editor. |
 | `EchoMatrix/EchoMatrix.jucer` | Projucer project. Builds VST3, AU, and Standalone (not VST2). |
 | `EchoMatrix/Builds/VisualStudio2019/` | The Windows solution/projects (`echomatrix.sln`). |
 | `EchoMatrix/JuceLibraryCode/` | Projucer-generated JUCE headers for this project. |
 | `EchoMatrix/Install/` | Pre-built Windows/macOS installers and plugin binaries. |
+| `<repo>/JUCE` | Local JUCE SDK link/copy, discovered by the scripts and ignored by git. |
+| `scripts/common.ps1` | Shared JUCE/MSBuild/Projucer discovery. |
+| `scripts/setup-juce.ps1` | Creates the local `JUCE` link from `JUCE_DIR` or a discovered SDK. |
+| `scripts/build.ps1` | Portable Release/Debug build wrapper (optional Projucer regeneration). |
 | `scripts/start-test.ps1` | Generates an AudioPluginHost graph and launches EchoMatrix VST3 with its editor open. |
 | `Start-EchoMatrix-Test.cmd` | Double-clickable wrapper for the test script. |
 | `Images/` | Screenshots and signal-flow diagrams used by the README. |
@@ -74,12 +87,14 @@ are generated algorithmically with `par(...)` and recursion.
 
 | Document | Contents |
 | --- | --- |
+| [`../AGENTS.md`](../AGENTS.md) | Startup briefing for a new session: architecture, invariants, change playbooks, build/test commands, and known issues. |
 | [`faust-language-notes.md`](faust-language-notes.md) | The Faust syntax and library functions used by EchoMatrix, with links to the official docs. |
 | [`echomatrix-dsp.md`](echomatrix-dsp.md) | Full reverse-engineering of the DSP: signal flow, matrix mathematics, delay/modulation, parameters, memory, stability. |
 | [`generated-juce-plugin.md`](generated-juce-plugin.md) | How the generated C++ is structured, how parameters and state work today, and what that means for presets. |
 | [`build-and-vst3.md`](build-and-vst3.md) | How the VST3 is generated/built, the successful build setup, and alternative build paths. |
 | [`future-custom-gui-presets.md`](future-custom-gui-presets.md) | Design notes for the stated future objective (custom GUI + preset save + VST3), without implementing it yet. |
 | [`3d-gui-concept.md`](3d-gui-concept.md) | The rotatable 3D delay-cloud concept and the implemented v1 design. |
+| [`presets.md`](presets.md) | Factory catalog, category schema, storage paths, stereo contract, and generation/validation workflow. |
 | [`implementation-notes.md`](implementation-notes.md) | What shipped, build fixes, pluginval results, and known limitations. |
 | [`references.md`](references.md) | Official Faust/JUCE/VST3 links and version notes. |
 | [`parameters.csv`](parameters.csv) | All 89 controls in CSV form. |

@@ -3,7 +3,7 @@ author: "ImprovOid"
 copyright: "ImprovOid"
 license: "BSD"
 name: "EchoMatrix"
-version: "1.00"
+version: "2.00"
 Code generated with Faust 2.32.16 (https://faust.grame.fr)
 Compilation options: -a /usr/local/share/faust/juce/juce-plugin.cpp -lang cpp -es 1 -single -ftz 0
 ------------------------------------------------------------ */
@@ -14501,7 +14501,7 @@ class mydsp : public dsp {
 		m->declare("platform.lib/version", "0.1");
 		m->declare("signals.lib/name", "Faust Signal Routing Library");
 		m->declare("signals.lib/version", "0.0");
-		m->declare("version", "1.00");
+		m->declare("version", "2.00");
 	}
 
 	virtual int getNumInputs() {

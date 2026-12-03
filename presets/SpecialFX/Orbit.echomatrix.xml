@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<EchoMatrixPreset name="Orbit" version="2" category="SpecialFX">
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="300" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="450" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="700" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U0" value="0.06" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U1" value="0.06" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U2" value="0.04" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U0" value="0.08" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U1" value="0.11" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U2" value="0.06" />
+  <PARAM id="/EchoMatrix/Delays/ModWave/MW_U0" value="0.5" />
+  <PARAM id="/EchoMatrix/Delays/ModWave/MW_U1" value="0.5" />
+  <PARAM id="/EchoMatrix/Delays/ModWave/MW_U2" value="0.5" />
+  <PARAM id="/EchoMatrix/Delays/Output_Gain" value="0.86" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U1" value="0.25" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U6" value="0.3" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U2" value="0.25" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U7" value="0.3" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_2_Out/U2_to_U0" value="0.25" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_2_Out/U2_to_U6" value="0.18" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U0" value="0.45" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U2" value="0.2" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U6" value="0.3" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U1" value="0.45" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.3" />
+</EchoMatrixPreset>

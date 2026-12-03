@@ -1,39 +1,33 @@
-# Automatically generated makefile, created by the Projucer
+# Automatically generated CMakeLists, created by the Projucer
 # Don't edit this file! Your changes will be overwritten when you re-save the Projucer project!
 
-cmake_minimum_required(VERSION 3.4.1)
+cmake_minimum_required(VERSION 3.22)
+
+project(juce_jni_project)
 
 set(BINARY_NAME "juce_jni")
 
-set(OBOE_DIR "/Users/skraninger/Documents/JUCE/modules/juce_audio_devices/native/oboe")
+set(OBOE_DIR "../../../../JUCE/modules/juce_audio_devices/native/oboe")
 
 add_subdirectory (${OBOE_DIR} ./oboe)
 
 add_library("cpufeatures" STATIC "${ANDROID_NDK}/sources/android/cpufeatures/cpu-features.c")
 set_source_files_properties("${ANDROID_NDK}/sources/android/cpufeatures/cpu-features.c" PROPERTIES COMPILE_FLAGS "-Wno-sign-conversion -Wno-gnu-statement-expression")
 
-add_definitions("-DJUCE_ANDROID=1" "-DJUCE_ANDROID_API_VERSION=16" "-DJUCE_PUSH_NOTIFICATIONS=1" "-DJUCE_PUSH_NOTIFICATIONS_ACTIVITY=\"com/rmsl/juce/JuceActivity\"" "-DJUCER_ANDROIDSTUDIO_7F0E4A25=1" "-DJUCE_APP_VERSION=1.0.0" "-DJUCE_APP_VERSION_HEX=0x10000")
+add_definitions([[-DJUCE_ANDROID=1]] [[-DJUCE_ANDROID_API_VERSION=21]] [[-DJUCE_PUSH_NOTIFICATIONS=1]] [[-DJUCE_PUSH_NOTIFICATIONS_ACTIVITY="com/rmsl/juce/JuceActivity"]] [[-DJUCE_ANDROID_GL_ES_VERSION_3_0=1]] [[-DJUCER_ANDROIDSTUDIO_7F0E4A25=1]] [[-DJUCE_APP_VERSION=2.0.0]] [[-DJUCE_APP_VERSION_HEX=0x20000]])
 
 include_directories( AFTER
     "../../../JuceLibraryCode"
-    "/Users/skraninger/Documents/JUCE/modules"
+    "../../../../JUCE/modules"
     "${ANDROID_NDK}/sources/android/cpufeatures"
 )
 
 enable_language(ASM)
 
 if(JUCE_BUILD_CONFIGURATION MATCHES "DEBUG")
-    add_definitions("-DJUCER_ANDROIDSTUDIO_7F0E4A25=1" "-DJUCE_APP_VERSION=1.0.0" "-DJUCE_APP_VERSION_HEX=0x10000" "-DDEBUG=1" "-D_DEBUG=1")
-    include_directories( AFTER
-        "C:/SDKs/ASIOSDK2.3.2/common"
-    )
-
+    add_definitions([[-DJUCER_ANDROIDSTUDIO_7F0E4A25=1]] [[-DJUCE_APP_VERSION=2.0.0]] [[-DJUCE_APP_VERSION_HEX=0x20000]] [[-DDEBUG=1]] [[-D_DEBUG=1]])
 elseif(JUCE_BUILD_CONFIGURATION MATCHES "RELEASE")
-    add_definitions("-DJUCER_ANDROIDSTUDIO_7F0E4A25=1" "-DJUCE_APP_VERSION=1.0.0" "-DJUCE_APP_VERSION_HEX=0x10000" "-DNDEBUG=1")
-    include_directories( AFTER
-        "C:/SDKs/ASIOSDK2.3.2/common"
-    )
-
+    add_definitions([[-DJUCER_ANDROIDSTUDIO_7F0E4A25=1]] [[-DJUCE_APP_VERSION=2.0.0]] [[-DJUCE_APP_VERSION_HEX=0x20000]] [[-DNDEBUG=1]])
 else()
     message( FATAL_ERROR "No matching build-configuration found." )
 endif()
@@ -43,1598 +37,2485 @@ add_library( ${BINARY_NAME}
     SHARED
 
     "../../../FaustPluginProcessor.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/audio_play_head/juce_AudioPlayHead.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioChannelSet.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioChannelSet.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioDataConverters.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioDataConverters.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioProcessLoadMeasurer.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioProcessLoadMeasurer.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioSampleBuffer.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_FloatVectorOperations.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_FloatVectorOperations.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiBuffer.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiBuffer.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiFile.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiFile.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiKeyboardState.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiKeyboardState.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessage.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessage.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessageSequence.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessageSequence.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiRPN.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiRPN.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEInstrument.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEInstrument.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEMessages.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEMessages.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPENote.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPENote.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiser.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiser.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserBase.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserBase.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserVoice.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserVoice.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEUtils.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEUtils.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEValue.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEValue.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEZoneLayout.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEZoneLayout.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/native/juce_mac_CoreAudioLayouts.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_AudioSource.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_BufferingAudioSource.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_BufferingAudioSource.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ChannelRemappingAudioSource.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ChannelRemappingAudioSource.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_IIRFilterAudioSource.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_IIRFilterAudioSource.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_MemoryAudioSource.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_MemoryAudioSource.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_MixerAudioSource.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_MixerAudioSource.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_PositionableAudioSource.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ResamplingAudioSource.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ResamplingAudioSource.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ReverbAudioSource.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ReverbAudioSource.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ToneGeneratorAudioSource.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ToneGeneratorAudioSource.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/synthesisers/juce_Synthesiser.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/synthesisers/juce_Synthesiser.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_ADSR.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_Decibels.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_GenericInterpolator.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_IIRFilter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_IIRFilter.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_Interpolators.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_Interpolators.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_LagrangeInterpolator.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_Reverb.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_SmoothedValue.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_SmoothedValue.h"
-    "../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_WindowedSincInterpolator.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.cpp"
-    "../../../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.mm"
-    "../../../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODevice.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODevice.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODeviceType.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODeviceType.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_SystemAudioVolume.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPacket.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPackets.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPBytestreamInputHandler.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPConversion.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPConverters.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPDispatcher.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPFactory.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPIterator.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPMidi1ToBytestreamTranslator.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPMidi1ToMidi2DefaultTranslator.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPMidi1ToMidi2DefaultTranslator.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPProtocols.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPReceiver.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPSysEx7.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPSysEx7.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPTests.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPU32InputHandler.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPUtils.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPUtils.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPView.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPView.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiDevices.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiDevices.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiMessageCollector.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiMessageCollector.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStream.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamBase.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamBuilder.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamCallback.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Definitions.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/LatencyTuner.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Oboe.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/ResultWithValue.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/StabilizedCallback.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Utilities.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Version.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AAudioLoader.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AAudioLoader.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AudioStreamAAudio.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AudioStreamAAudio.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioClock.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioSourceCaller.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioSourceCaller.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioStream.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioStreamBuilder.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/DataConversionFlowGraph.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/DataConversionFlowGraph.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FilterAudioStream.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FilterAudioStream.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockAdapter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockAdapter.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockReader.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockReader.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockWriter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockWriter.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/LatencyTuner.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/MonotonicCounter.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/OboeDebug.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/QuirksManager.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/QuirksManager.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceFloatCaller.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceFloatCaller.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI16Caller.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI16Caller.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/StabilizedCallback.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Trace.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Trace.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Utilities.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Version.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoBuffer.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoBuffer.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoController.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoController.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerBase.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerBase.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerIndirect.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerIndirect.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/HyperbolicCosineWindow.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/IntegerRatio.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/IntegerRatio.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/KaiserWindow.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/LinearResampler.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/LinearResampler.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/MultiChannelResampler.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/MultiChannelResampler.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResampler.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResampler.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerMono.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerMono.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerStereo.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerStereo.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResampler.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResampler.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResamplerStereo.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResamplerStereo.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ChannelCountConverter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ChannelCountConverter.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ClipToRange.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ClipToRange.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/FlowGraphNode.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/FlowGraphNode.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ManyToMultiConverter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ManyToMultiConverter.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoToMultiConverter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoToMultiConverter.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToMonoConverter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToMonoConverter.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/RampLinear.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/RampLinear.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SampleRateConverter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SampleRateConverter.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkFloat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkFloat.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI16.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI16.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI24.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI24.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceFloat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceFloat.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI16.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI16.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI24.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI24.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioInputStreamOpenSLES.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioInputStreamOpenSLES.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioOutputStreamOpenSLES.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioOutputStreamOpenSLES.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamBuffered.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamBuffered.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamOpenSLES.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamOpenSLES.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/EngineOpenSLES.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/EngineOpenSLES.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OpenSLESUtilities.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OpenSLESUtilities.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OutputMixerOpenSLES.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OutputMixerOpenSLES.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/CMakeLists.txt"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/oboe/readme.md"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_android_Audio.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_android_HighPerformanceAudioHelpers.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_android_Midi.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_android_Oboe.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_android_OpenSL.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_ios_Audio.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_ios_Audio.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_linux_ALSA.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_linux_Bela.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_linux_JackAudio.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_linux_Midi.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_mac_CoreAudio.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_mac_CoreMidi.mm"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_MidiDataConcatenator.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_win32_ASIO.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_win32_DirectSound.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_win32_Midi.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/native/juce_win32_WASAPI.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioSourcePlayer.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioSourcePlayer.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioTransportSource.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioTransportSource.h"
-    "../../../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.cpp"
-    "../../../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.mm"
-    "../../../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/all.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitmath.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitreader.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitwriter.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/cpu.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/crc.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/fixed.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/float.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/format.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/lpc.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/md5.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/memory.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/metadata.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/stream_encoder.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/stream_encoder_framing.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/window.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/protected/all.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/protected/stream_decoder.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/protected/stream_encoder.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitmath.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitreader.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitwriter.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/cpu.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/crc.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/fixed.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/float.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/format.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/lpc_flac.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/md5.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/memory.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_decoder.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_encoder.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_encoder_framing.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/window_flac.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/all.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/alloc.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/assert.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/callback.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/compat.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/endswap.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/export.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/Flac Licence.txt"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/format.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/metadata.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/ordinals.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/stream_decoder.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/stream_encoder.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/win_utf8_io.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/coupled/res_books_51.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/coupled/res_books_stereo.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/floor/floor_books.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/uncoupled/res_books_uncoupled.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/floor_all.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_8.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_11.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_16.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_44.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_8.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_16.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44p51.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44u.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_8.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_11.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_16.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_22.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_32.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44p51.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44u.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_X.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/analysis.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/backends.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/bitrate.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/bitrate.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/block.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codebook.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codebook.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codec_internal.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/envelope.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/envelope.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/floor0.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/floor1.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/highlevel.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/info.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup_data.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lpc.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lpc.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lsp.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lsp.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mapping0.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/masking.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mdct.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mdct.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/misc.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/misc.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/os.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/psy.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/psy.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/registry.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/registry.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/res0.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/scales.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/sharedbook.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/smallft.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/smallft.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/synthesis.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/vorbisenc.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/vorbisfile.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/window.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/window.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/README.md"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/bitwise.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/codec.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/config_types.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/crctable.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/framing.c"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/Ogg Vorbis Licence.txt"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/ogg.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/os_types.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/vorbisenc.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/vorbisfile.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_AiffAudioFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_AiffAudioFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_CoreAudioFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_CoreAudioFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_FlacAudioFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_FlacAudioFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_LAMEEncoderAudioFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_LAMEEncoderAudioFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_MP3AudioFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_MP3AudioFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_OggVorbisAudioFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_OggVorbisAudioFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_WavAudioFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_WavAudioFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_WindowsMediaAudioFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_WindowsMediaAudioFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatManager.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatManager.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReader.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReader.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReaderSource.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReaderSource.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatWriter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatWriter.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioSubsectionReader.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioSubsectionReader.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_BufferingAudioFormatReader.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_BufferingAudioFormatReader.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/format/juce_MemoryMappedAudioFormatReader.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/sampler/juce_Sampler.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/sampler/juce_Sampler.h"
-    "../../../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.cpp"
-    "../../../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.mm"
-    "../../../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AAX/juce_AAX_Modifier_Injector.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AAX/juce_AAX_Wrapper.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUBase.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUBase.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUBaseHelper.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUBuffer.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUBuffer.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUCarbonViewBase.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUCarbonViewBase.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUCarbonViewControl.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUCarbonViewControl.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUCarbonViewDispatch.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUDispatch.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUDispatch.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUInputElement.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUInputElement.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUInputFormatConverter.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUMIDIBase.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUMIDIBase.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUOutputBase.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUOutputBase.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUOutputElement.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUOutputElement.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUPlugInDispatch.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUPlugInDispatch.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUScopeElement.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUScopeElement.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUSilentTimeout.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUTimestampGenerator.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUViewLocalizedStringKeys.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAtomic.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAtomicStack.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAudioChannelLayout.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAudioChannelLayout.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAUParameter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAUParameter.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAutoDisposer.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CADebugMacros.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CADebugPrintf.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAException.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAHostTimeBase.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAMath.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAMutex.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAMutex.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CarbonEventHandler.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CarbonEventHandler.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAReferenceCounted.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAStreamBasicDescription.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAStreamBasicDescription.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAThreadSafeList.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAVectorUnit.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAVectorUnit.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAVectorUnitTypes.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAXException.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/ComponentBase.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/ComponentBase.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/MusicDeviceBase.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/MusicDeviceBase.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/juce_AU_Wrapper.mm"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/AU/juce_AUv3_Wrapper.mm"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_DigiCode_Header.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_DigiCode1.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_DigiCode2.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_DigiCode3.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_MacUtilities.mm"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_WinUtilities.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_Wrapper.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/Standalone/juce_StandaloneFilterApp.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/Standalone/juce_StandaloneFilterWindow.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/Unity/juce_Unity_Wrapper.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/Unity/juce_UnityPluginInterface.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_CarbonVisibility.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_CheckSettingMacros.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_CreatePluginFilter.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_FakeMouseMoveGenerator.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_IncludeModuleHeaders.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_IncludeSystemHeaders.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_PluginUtilities.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_WindowsHooks.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/VST/juce_VST_Wrapper.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/VST/juce_VST_Wrapper.mm"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/VST/juce_VSTCallbackHandler.h"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3_Wrapper.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_1.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_2.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_3.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_4.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_utils.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_utils.mm"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_utils.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST_utils.mm"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp"
-    "../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormatManager.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormatManager.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/baseiids.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/classfactoryhelpers.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fbuffer.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fbuffer.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fdebug.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fdebug.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fobject.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fobject.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstreamer.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstreamer.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstring.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstring.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/updatehandler.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/updatehandler.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/thread/include/flock.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/thread/source/flock.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/LICENSE.txt"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/README.md"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/conststringtable.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/conststringtable.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/coreiids.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/falignpop.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/falignpush.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fplatform.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fstrdefs.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ftypes.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/funknown.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/funknown.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/futils.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fvariant.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ibstream.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/icloneable.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ipersistent.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ipluginbase.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/istringresult.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/iupdatehandler.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/smartpointer.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/typesizecheck.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ustring.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ustring.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/gui/iplugview.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/gui/iplugviewcontentscalesupport.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstattributes.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstaudioprocessor.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstautomationstate.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstchannelcontextinfo.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstcomponent.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstcontextmenu.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsteditcontroller.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstevents.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsthostapplication.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstinterappaudio.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmessage.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmidicontrollers.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmidilearn.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstnoteexpression.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstparameterchanges.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstphysicalui.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstpluginterfacesupport.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstplugview.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstprefetchablesupport.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstprocesscontext.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstrepresentation.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsttestplugprovider.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstunits.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vstpshpack4.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vstspeaker.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vsttypes.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/LICENSE.txt"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/README.md"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/memorystream.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/memorystream.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/pluginview.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/pluginview.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/hostclasses.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/hostclasses.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/pluginterfacesupport.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/pluginterfacesupport.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstbus.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstbus.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponent.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponent.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponentbase.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponentbase.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vsteditcontroller.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vsteditcontroller.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstinitiids.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstparameters.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstparameters.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstpresetfile.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstpresetfile.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/LICENSE.txt"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/README.md"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/LICENSE.txt"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/README.md"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_AU_Shared.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_AudioUnitPluginFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_AudioUnitPluginFormat.mm"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_LADSPAPluginFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_LADSPAPluginFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_LegacyAudioParameter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3Common.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3Headers.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTCommon.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTMidiEventList.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTPluginFormat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTPluginFormat.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioPluginInstance.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioPluginInstance.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessor.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessor.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorGraph.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorGraph.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorListener.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameter.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameterGroup.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameterGroup.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_GenericAudioProcessorEditor.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_GenericAudioProcessorEditor.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_PluginDescription.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/processors/juce_PluginDescription.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_KnownPluginList.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_KnownPluginList.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginDirectoryScanner.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginDirectoryScanner.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginListComponent.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginListComponent.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterBool.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterBool.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterChoice.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterChoice.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterFloat.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterFloat.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterInt.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterInt.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorParameterWithID.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorParameterWithID.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorValueTreeState.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorValueTreeState.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_ParameterAttachments.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_ParameterAttachments.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_PluginHostType.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_PluginHostType.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_RangedAudioParameter.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_RangedAudioParameter.h"
-    "../../../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.cpp"
-    "../../../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.mm"
-    "../../../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDBurner.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDReader.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDReader.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioAppComponent.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioAppComponent.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioDeviceSelectorComponent.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioDeviceSelectorComponent.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnail.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnail.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailBase.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailCache.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailCache.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioVisualiserComponent.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioVisualiserComponent.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_BluetoothMidiDevicePairingDialogue.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_MidiKeyboardComponent.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/gui/juce_MidiKeyboardComponent.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/native/juce_android_BluetoothMidiDevicePairingDialogue.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/native/juce_ios_BluetoothMidiDevicePairingDialogue.mm"
-    "../../../../../../JUCE/modules/juce_audio_utils/native/juce_linux_AudioCDReader.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/native/juce_linux_BluetoothMidiDevicePairingDialogue.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/native/juce_mac_AudioCDBurner.mm"
-    "../../../../../../JUCE/modules/juce_audio_utils/native/juce_mac_AudioCDReader.mm"
-    "../../../../../../JUCE/modules/juce_audio_utils/native/juce_mac_BluetoothMidiDevicePairingDialogue.mm"
-    "../../../../../../JUCE/modules/juce_audio_utils/native/juce_win_BluetoothMidiDevicePairingDialogue.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/native/juce_win32_AudioCDBurner.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/native/juce_win32_AudioCDReader.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/players/juce_AudioProcessorPlayer.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/players/juce_AudioProcessorPlayer.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/players/juce_SoundPlayer.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/players/juce_SoundPlayer.h"
-    "../../../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.cpp"
-    "../../../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.mm"
-    "../../../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_AbstractFifo.cpp"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_AbstractFifo.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_Array.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_ArrayAllocationBase.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_ArrayBase.cpp"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_ArrayBase.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_DynamicObject.cpp"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_DynamicObject.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_ElementComparator.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_HashMap.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_HashMap_test.cpp"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_LinkedListPointer.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_ListenerList.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_NamedValueSet.cpp"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_NamedValueSet.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_OwnedArray.cpp"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_OwnedArray.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_PropertySet.cpp"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_PropertySet.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_ReferenceCountedArray.cpp"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_ReferenceCountedArray.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_ScopedValueSetter.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_SortedSet.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_SparseSet.cpp"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_SparseSet.h"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_Variant.cpp"
-    "../../../../../../JUCE/modules/juce_core/containers/juce_Variant.h"
-    "../../../../../../JUCE/modules/juce_core/files/juce_DirectoryIterator.cpp"
-    "../../../../../../JUCE/modules/juce_core/files/juce_DirectoryIterator.h"
-    "../../../../../../JUCE/modules/juce_core/files/juce_File.cpp"
-    "../../../../../../JUCE/modules/juce_core/files/juce_File.h"
-    "../../../../../../JUCE/modules/juce_core/files/juce_FileFilter.cpp"
-    "../../../../../../JUCE/modules/juce_core/files/juce_FileFilter.h"
-    "../../../../../../JUCE/modules/juce_core/files/juce_FileInputStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/files/juce_FileInputStream.h"
-    "../../../../../../JUCE/modules/juce_core/files/juce_FileOutputStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/files/juce_FileOutputStream.h"
-    "../../../../../../JUCE/modules/juce_core/files/juce_FileSearchPath.cpp"
-    "../../../../../../JUCE/modules/juce_core/files/juce_FileSearchPath.h"
-    "../../../../../../JUCE/modules/juce_core/files/juce_MemoryMappedFile.h"
-    "../../../../../../JUCE/modules/juce_core/files/juce_RangedDirectoryIterator.cpp"
-    "../../../../../../JUCE/modules/juce_core/files/juce_RangedDirectoryIterator.h"
-    "../../../../../../JUCE/modules/juce_core/files/juce_TemporaryFile.cpp"
-    "../../../../../../JUCE/modules/juce_core/files/juce_TemporaryFile.h"
-    "../../../../../../JUCE/modules/juce_core/files/juce_WildcardFileFilter.cpp"
-    "../../../../../../JUCE/modules/juce_core/files/juce_WildcardFileFilter.h"
-    "../../../../../../JUCE/modules/juce_core/javascript/juce_Javascript.cpp"
-    "../../../../../../JUCE/modules/juce_core/javascript/juce_Javascript.h"
-    "../../../../../../JUCE/modules/juce_core/javascript/juce_JSON.cpp"
-    "../../../../../../JUCE/modules/juce_core/javascript/juce_JSON.h"
-    "../../../../../../JUCE/modules/juce_core/logging/juce_FileLogger.cpp"
-    "../../../../../../JUCE/modules/juce_core/logging/juce_FileLogger.h"
-    "../../../../../../JUCE/modules/juce_core/logging/juce_Logger.cpp"
-    "../../../../../../JUCE/modules/juce_core/logging/juce_Logger.h"
-    "../../../../../../JUCE/modules/juce_core/maths/juce_BigInteger.cpp"
-    "../../../../../../JUCE/modules/juce_core/maths/juce_BigInteger.h"
-    "../../../../../../JUCE/modules/juce_core/maths/juce_Expression.cpp"
-    "../../../../../../JUCE/modules/juce_core/maths/juce_Expression.h"
-    "../../../../../../JUCE/modules/juce_core/maths/juce_MathsFunctions.h"
-    "../../../../../../JUCE/modules/juce_core/maths/juce_NormalisableRange.h"
-    "../../../../../../JUCE/modules/juce_core/maths/juce_Random.cpp"
-    "../../../../../../JUCE/modules/juce_core/maths/juce_Random.h"
-    "../../../../../../JUCE/modules/juce_core/maths/juce_Range.h"
-    "../../../../../../JUCE/modules/juce_core/maths/juce_StatisticsAccumulator.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_AllocationHooks.cpp"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_AllocationHooks.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_Atomic.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_ByteOrder.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_ContainerDeletePolicy.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_HeapBlock.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_HeavyweightLeakedObjectDetector.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_LeakedObjectDetector.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_Memory.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_MemoryBlock.cpp"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_MemoryBlock.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_OptionalScopedPointer.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_ReferenceCountedObject.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_ScopedPointer.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_SharedResourcePointer.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_Singleton.h"
-    "../../../../../../JUCE/modules/juce_core/memory/juce_WeakReference.h"
-    "../../../../../../JUCE/modules/juce_core/misc/juce_ConsoleApplication.cpp"
-    "../../../../../../JUCE/modules/juce_core/misc/juce_ConsoleApplication.h"
-    "../../../../../../JUCE/modules/juce_core/misc/juce_Result.cpp"
-    "../../../../../../JUCE/modules/juce_core/misc/juce_Result.h"
-    "../../../../../../JUCE/modules/juce_core/misc/juce_RuntimePermissions.cpp"
-    "../../../../../../JUCE/modules/juce_core/misc/juce_RuntimePermissions.h"
-    "../../../../../../JUCE/modules/juce_core/misc/juce_Uuid.cpp"
-    "../../../../../../JUCE/modules/juce_core/misc/juce_Uuid.h"
-    "../../../../../../JUCE/modules/juce_core/misc/juce_WindowsRegistry.h"
-    "../../../../../../JUCE/modules/juce_core/native/java/README.txt"
-    "../../../../../../JUCE/modules/juce_core/native/juce_android_Files.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_android_JNIHelpers.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_android_JNIHelpers.h"
-    "../../../../../../JUCE/modules/juce_core/native/juce_android_Misc.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_android_Network.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_android_RuntimePermissions.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_android_SystemStats.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_android_Threads.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_BasicNativeHeaders.h"
-    "../../../../../../JUCE/modules/juce_core/native/juce_curl_Network.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_linux_CommonFile.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_linux_Files.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_linux_Network.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_linux_SystemStats.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_linux_Threads.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_mac_ClangBugWorkaround.h"
-    "../../../../../../JUCE/modules/juce_core/native/juce_mac_Files.mm"
-    "../../../../../../JUCE/modules/juce_core/native/juce_mac_Network.mm"
-    "../../../../../../JUCE/modules/juce_core/native/juce_mac_Strings.mm"
-    "../../../../../../JUCE/modules/juce_core/native/juce_mac_SystemStats.mm"
-    "../../../../../../JUCE/modules/juce_core/native/juce_mac_Threads.mm"
-    "../../../../../../JUCE/modules/juce_core/native/juce_osx_ObjCHelpers.h"
-    "../../../../../../JUCE/modules/juce_core/native/juce_posix_IPAddress.h"
-    "../../../../../../JUCE/modules/juce_core/native/juce_posix_NamedPipe.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_posix_SharedCode.h"
-    "../../../../../../JUCE/modules/juce_core/native/juce_wasm_SystemStats.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_win32_ComSmartPtr.h"
-    "../../../../../../JUCE/modules/juce_core/native/juce_win32_Files.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_win32_Network.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_win32_Registry.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_win32_SystemStats.cpp"
-    "../../../../../../JUCE/modules/juce_core/native/juce_win32_Threads.cpp"
-    "../../../../../../JUCE/modules/juce_core/network/juce_IPAddress.cpp"
-    "../../../../../../JUCE/modules/juce_core/network/juce_IPAddress.h"
-    "../../../../../../JUCE/modules/juce_core/network/juce_MACAddress.cpp"
-    "../../../../../../JUCE/modules/juce_core/network/juce_MACAddress.h"
-    "../../../../../../JUCE/modules/juce_core/network/juce_NamedPipe.cpp"
-    "../../../../../../JUCE/modules/juce_core/network/juce_NamedPipe.h"
-    "../../../../../../JUCE/modules/juce_core/network/juce_Socket.cpp"
-    "../../../../../../JUCE/modules/juce_core/network/juce_Socket.h"
-    "../../../../../../JUCE/modules/juce_core/network/juce_URL.cpp"
-    "../../../../../../JUCE/modules/juce_core/network/juce_URL.h"
-    "../../../../../../JUCE/modules/juce_core/network/juce_WebInputStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/network/juce_WebInputStream.h"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_BufferedInputStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_BufferedInputStream.h"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_FileInputSource.cpp"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_FileInputSource.h"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_InputSource.h"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_InputStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_InputStream.h"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_MemoryInputStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_MemoryInputStream.h"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_MemoryOutputStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_MemoryOutputStream.h"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_OutputStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_OutputStream.h"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_SubregionStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_SubregionStream.h"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_URLInputSource.cpp"
-    "../../../../../../JUCE/modules/juce_core/streams/juce_URLInputSource.h"
-    "../../../../../../JUCE/modules/juce_core/system/juce_CompilerSupport.h"
-    "../../../../../../JUCE/modules/juce_core/system/juce_CompilerWarnings.h"
-    "../../../../../../JUCE/modules/juce_core/system/juce_PlatformDefs.h"
-    "../../../../../../JUCE/modules/juce_core/system/juce_StandardHeader.h"
-    "../../../../../../JUCE/modules/juce_core/system/juce_SystemStats.cpp"
-    "../../../../../../JUCE/modules/juce_core/system/juce_SystemStats.h"
-    "../../../../../../JUCE/modules/juce_core/system/juce_TargetPlatform.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_Base64.cpp"
-    "../../../../../../JUCE/modules/juce_core/text/juce_Base64.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_CharacterFunctions.cpp"
-    "../../../../../../JUCE/modules/juce_core/text/juce_CharacterFunctions.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_CharPointer_ASCII.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF8.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF16.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF32.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_Identifier.cpp"
-    "../../../../../../JUCE/modules/juce_core/text/juce_Identifier.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_LocalisedStrings.cpp"
-    "../../../../../../JUCE/modules/juce_core/text/juce_LocalisedStrings.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_NewLine.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_String.cpp"
-    "../../../../../../JUCE/modules/juce_core/text/juce_String.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_StringArray.cpp"
-    "../../../../../../JUCE/modules/juce_core/text/juce_StringArray.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_StringPairArray.cpp"
-    "../../../../../../JUCE/modules/juce_core/text/juce_StringPairArray.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_StringPool.cpp"
-    "../../../../../../JUCE/modules/juce_core/text/juce_StringPool.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_StringRef.h"
-    "../../../../../../JUCE/modules/juce_core/text/juce_TextDiff.cpp"
-    "../../../../../../JUCE/modules/juce_core/text/juce_TextDiff.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_ChildProcess.cpp"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_ChildProcess.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_CriticalSection.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_DynamicLibrary.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_HighResolutionTimer.cpp"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_HighResolutionTimer.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_InterProcessLock.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_Process.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_ReadWriteLock.cpp"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_ReadWriteLock.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_ScopedLock.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_ScopedReadLock.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_ScopedWriteLock.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_SpinLock.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_Thread.cpp"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_Thread.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_ThreadLocalValue.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_ThreadPool.cpp"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_ThreadPool.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_TimeSliceThread.cpp"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_TimeSliceThread.h"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_WaitableEvent.cpp"
-    "../../../../../../JUCE/modules/juce_core/threads/juce_WaitableEvent.h"
-    "../../../../../../JUCE/modules/juce_core/time/juce_PerformanceCounter.cpp"
-    "../../../../../../JUCE/modules/juce_core/time/juce_PerformanceCounter.h"
-    "../../../../../../JUCE/modules/juce_core/time/juce_RelativeTime.cpp"
-    "../../../../../../JUCE/modules/juce_core/time/juce_RelativeTime.h"
-    "../../../../../../JUCE/modules/juce_core/time/juce_Time.cpp"
-    "../../../../../../JUCE/modules/juce_core/time/juce_Time.h"
-    "../../../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTest.cpp"
-    "../../../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTest.h"
-    "../../../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTestCategories.h"
-    "../../../../../../JUCE/modules/juce_core/xml/juce_XmlDocument.cpp"
-    "../../../../../../JUCE/modules/juce_core/xml/juce_XmlDocument.h"
-    "../../../../../../JUCE/modules/juce_core/xml/juce_XmlElement.cpp"
-    "../../../../../../JUCE/modules/juce_core/xml/juce_XmlElement.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/adler32.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/compress.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/crc32.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/crc32.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/deflate.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/deflate.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/infback.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/inffast.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/inffast.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/inffixed.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/inflate.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/inflate.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/inftrees.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/inftrees.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/trees.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/trees.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/uncompr.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/zconf.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/zconf.in.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/zlib.h"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/zutil.c"
-    "../../../../../../JUCE/modules/juce_core/zip/zlib/zutil.h"
-    "../../../../../../JUCE/modules/juce_core/zip/juce_GZIPCompressorOutputStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/zip/juce_GZIPCompressorOutputStream.h"
-    "../../../../../../JUCE/modules/juce_core/zip/juce_GZIPDecompressorInputStream.cpp"
-    "../../../../../../JUCE/modules/juce_core/zip/juce_GZIPDecompressorInputStream.h"
-    "../../../../../../JUCE/modules/juce_core/zip/juce_ZipFile.cpp"
-    "../../../../../../JUCE/modules/juce_core/zip/juce_ZipFile.h"
-    "../../../../../../JUCE/modules/juce_core/juce_core.cpp"
-    "../../../../../../JUCE/modules/juce_core/juce_core.mm"
-    "../../../../../../JUCE/modules/juce_core/juce_core.h"
-    "../../../../../../JUCE/modules/juce_data_structures/app_properties/juce_ApplicationProperties.cpp"
-    "../../../../../../JUCE/modules/juce_data_structures/app_properties/juce_ApplicationProperties.h"
-    "../../../../../../JUCE/modules/juce_data_structures/app_properties/juce_PropertiesFile.cpp"
-    "../../../../../../JUCE/modules/juce_data_structures/app_properties/juce_PropertiesFile.h"
-    "../../../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoableAction.h"
-    "../../../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoManager.cpp"
-    "../../../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoManager.h"
-    "../../../../../../JUCE/modules/juce_data_structures/values/juce_CachedValue.cpp"
-    "../../../../../../JUCE/modules/juce_data_structures/values/juce_CachedValue.h"
-    "../../../../../../JUCE/modules/juce_data_structures/values/juce_Value.cpp"
-    "../../../../../../JUCE/modules/juce_data_structures/values/juce_Value.h"
-    "../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueTree.cpp"
-    "../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueTree.h"
-    "../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreeSynchroniser.cpp"
-    "../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreeSynchroniser.h"
-    "../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueWithDefault.cpp"
-    "../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueWithDefault.h"
-    "../../../../../../JUCE/modules/juce_data_structures/juce_data_structures.cpp"
-    "../../../../../../JUCE/modules/juce_data_structures/juce_data_structures.mm"
-    "../../../../../../JUCE/modules/juce_data_structures/juce_data_structures.h"
-    "../../../../../../JUCE/modules/juce_events/broadcasters/juce_ActionBroadcaster.cpp"
-    "../../../../../../JUCE/modules/juce_events/broadcasters/juce_ActionBroadcaster.h"
-    "../../../../../../JUCE/modules/juce_events/broadcasters/juce_ActionListener.h"
-    "../../../../../../JUCE/modules/juce_events/broadcasters/juce_AsyncUpdater.cpp"
-    "../../../../../../JUCE/modules/juce_events/broadcasters/juce_AsyncUpdater.h"
-    "../../../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeBroadcaster.cpp"
-    "../../../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeBroadcaster.h"
-    "../../../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeListener.h"
-    "../../../../../../JUCE/modules/juce_events/interprocess/juce_ConnectedChildProcess.cpp"
-    "../../../../../../JUCE/modules/juce_events/interprocess/juce_ConnectedChildProcess.h"
-    "../../../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnection.cpp"
-    "../../../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnection.h"
-    "../../../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnectionServer.cpp"
-    "../../../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnectionServer.h"
-    "../../../../../../JUCE/modules/juce_events/interprocess/juce_NetworkServiceDiscovery.cpp"
-    "../../../../../../JUCE/modules/juce_events/interprocess/juce_NetworkServiceDiscovery.h"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_ApplicationBase.cpp"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_ApplicationBase.h"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_CallbackMessage.h"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_DeletedAtShutdown.cpp"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_DeletedAtShutdown.h"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_Initialisation.h"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_Message.h"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_MessageListener.cpp"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_MessageListener.h"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_MessageManager.cpp"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_MessageManager.h"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_MountedVolumeListChangeDetector.h"
-    "../../../../../../JUCE/modules/juce_events/messages/juce_NotificationType.h"
-    "../../../../../../JUCE/modules/juce_events/native/juce_android_Messaging.cpp"
-    "../../../../../../JUCE/modules/juce_events/native/juce_ios_MessageManager.mm"
-    "../../../../../../JUCE/modules/juce_events/native/juce_linux_EventLoop.h"
-    "../../../../../../JUCE/modules/juce_events/native/juce_linux_Messaging.cpp"
-    "../../../../../../JUCE/modules/juce_events/native/juce_mac_MessageManager.mm"
-    "../../../../../../JUCE/modules/juce_events/native/juce_osx_MessageQueue.h"
-    "../../../../../../JUCE/modules/juce_events/native/juce_win32_HiddenMessageWindow.h"
-    "../../../../../../JUCE/modules/juce_events/native/juce_win32_Messaging.cpp"
-    "../../../../../../JUCE/modules/juce_events/native/juce_win32_WinRTWrapper.cpp"
-    "../../../../../../JUCE/modules/juce_events/native/juce_win32_WinRTWrapper.h"
-    "../../../../../../JUCE/modules/juce_events/timers/juce_MultiTimer.cpp"
-    "../../../../../../JUCE/modules/juce_events/timers/juce_MultiTimer.h"
-    "../../../../../../JUCE/modules/juce_events/timers/juce_Timer.cpp"
-    "../../../../../../JUCE/modules/juce_events/timers/juce_Timer.h"
-    "../../../../../../JUCE/modules/juce_events/juce_events.cpp"
-    "../../../../../../JUCE/modules/juce_events/juce_events.mm"
-    "../../../../../../JUCE/modules/juce_events/juce_events.h"
-    "../../../../../../JUCE/modules/juce_graphics/colour/juce_Colour.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/colour/juce_Colour.h"
-    "../../../../../../JUCE/modules/juce_graphics/colour/juce_ColourGradient.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/colour/juce_ColourGradient.h"
-    "../../../../../../JUCE/modules/juce_graphics/colour/juce_Colours.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/colour/juce_Colours.h"
-    "../../../../../../JUCE/modules/juce_graphics/colour/juce_FillType.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/colour/juce_FillType.h"
-    "../../../../../../JUCE/modules/juce_graphics/colour/juce_PixelFormats.h"
-    "../../../../../../JUCE/modules/juce_graphics/contexts/juce_GraphicsContext.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/contexts/juce_GraphicsContext.h"
-    "../../../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsContext.h"
-    "../../../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsPostScriptRenderer.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsPostScriptRenderer.h"
-    "../../../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsSoftwareRenderer.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsSoftwareRenderer.h"
-    "../../../../../../JUCE/modules/juce_graphics/effects/juce_DropShadowEffect.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/effects/juce_DropShadowEffect.h"
-    "../../../../../../JUCE/modules/juce_graphics/effects/juce_GlowEffect.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/effects/juce_GlowEffect.h"
-    "../../../../../../JUCE/modules/juce_graphics/effects/juce_ImageEffectFilter.h"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_AttributedString.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_AttributedString.h"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_CustomTypeface.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_CustomTypeface.h"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_Font.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_Font.h"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_GlyphArrangement.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_GlyphArrangement.h"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_TextLayout.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_TextLayout.h"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_Typeface.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/fonts/juce_Typeface.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_AffineTransform.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_AffineTransform.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_BorderSize.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_EdgeTable.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_EdgeTable.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_Line.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_Parallelogram.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_Path.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_Path.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_PathIterator.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_PathIterator.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_PathStrokeType.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_PathStrokeType.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_Point.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_Rectangle.h"
-    "../../../../../../JUCE/modules/juce_graphics/geometry/juce_RectangleList.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/cderror.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/changes to libjpeg for JUCE.txt"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcapimin.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcapistd.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jccoefct.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jccolor.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcdctmgr.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jchuff.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jchuff.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcinit.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmainct.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmarker.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmaster.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcomapi.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jconfig.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcparam.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcphuff.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcprepct.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcsample.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jctrans.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdapimin.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdapistd.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdatasrc.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdcoefct.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdcolor.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdct.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jddctmgr.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdhuff.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdhuff.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdinput.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmainct.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmarker.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmaster.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmerge.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdphuff.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdpostct.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdsample.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdtrans.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jerror.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jerror.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctflt.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctfst.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctint.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctflt.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctfst.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctint.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctred.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jinclude.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemmgr.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemnobs.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemsys.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmorecfg.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jpegint.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jpeglib.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jquant1.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jquant2.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jutils.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jversion.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/transupp.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/transupp.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/libpng_readme.txt"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/png.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/png.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngconf.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngdebug.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngerror.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngget.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pnginfo.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngmem.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngpread.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngpriv.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngread.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrio.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrtran.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrutil.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngset.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngstruct.h"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngtrans.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwio.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwrite.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwtran.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwutil.c"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/juce_GIFLoader.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/juce_JPEGLoader.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/image_formats/juce_PNGLoader.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/images/juce_Image.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/images/juce_Image.h"
-    "../../../../../../JUCE/modules/juce_graphics/images/juce_ImageCache.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/images/juce_ImageCache.h"
-    "../../../../../../JUCE/modules/juce_graphics/images/juce_ImageConvolutionKernel.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/images/juce_ImageConvolutionKernel.h"
-    "../../../../../../JUCE/modules/juce_graphics/images/juce_ImageFileFormat.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/images/juce_ImageFileFormat.h"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_android_Fonts.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_android_GraphicsContext.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_android_IconHelpers.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_freetype_Fonts.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_linux_Fonts.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_linux_IconHelpers.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_mac_CoreGraphicsContext.h"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_mac_CoreGraphicsContext.mm"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_mac_CoreGraphicsHelpers.h"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_mac_Fonts.mm"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_mac_IconHelpers.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_RenderingHelpers.h"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_win32_Direct2DGraphicsContext.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_win32_Direct2DGraphicsContext.h"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_win32_DirectWriteTypeface.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_win32_DirectWriteTypeLayout.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_win32_Fonts.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/native/juce_win32_IconHelpers.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/placement/juce_Justification.h"
-    "../../../../../../JUCE/modules/juce_graphics/placement/juce_RectanglePlacement.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/placement/juce_RectanglePlacement.h"
-    "../../../../../../JUCE/modules/juce_graphics/juce_graphics.cpp"
-    "../../../../../../JUCE/modules/juce_graphics/juce_graphics.mm"
-    "../../../../../../JUCE/modules/juce_graphics/juce_graphics.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/application/juce_Application.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/application/juce_Application.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ArrowButton.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ArrowButton.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_Button.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_Button.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_DrawableButton.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_DrawableButton.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_HyperlinkButton.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_HyperlinkButton.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ImageButton.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ImageButton.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ShapeButton.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ShapeButton.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_TextButton.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_TextButton.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToggleButton.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToggleButton.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToolbarButton.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToolbarButton.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandID.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandInfo.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandInfo.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandManager.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandManager.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandTarget.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandTarget.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/commands/juce_KeyPressMappingSet.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/commands/juce_KeyPressMappingSet.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/components/juce_CachedComponentImage.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/components/juce_Component.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/components/juce_Component.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/components/juce_ComponentListener.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/components/juce_ComponentListener.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/components/juce_ModalComponentManager.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/components/juce_ModalComponentManager.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/desktop/juce_Desktop.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/desktop/juce_Desktop.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/desktop/juce_Displays.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/desktop/juce_Displays.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_Drawable.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_Drawable.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableComposite.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableComposite.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableImage.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableImage.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawablePath.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawablePath.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableRectangle.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableRectangle.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableShape.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableShape.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableText.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableText.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_SVGParser.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ContentSharer.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ContentSharer.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsDisplayComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsDisplayComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsList.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsList.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserListener.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooser.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooser.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooserDialogBox.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooserDialogBox.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileListComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileListComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilenameComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilenameComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilePreviewComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileSearchPathListComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileSearchPathListComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileTreeComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileTreeComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ImagePreviewComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ImagePreviewComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_CaretComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_CaretComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyboardFocusTraverser.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyboardFocusTraverser.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyListener.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyListener.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyPress.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyPress.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_ModifierKeys.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_ModifierKeys.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_SystemClipboard.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_TextEditorKeyMapper.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_TextInputTarget.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_AnimatedPosition.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_AnimatedPositionBehaviours.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentAnimator.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentAnimator.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBoundsConstrainer.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBoundsConstrainer.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBuilder.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBuilder.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentMovementWatcher.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentMovementWatcher.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ConcertinaPanel.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ConcertinaPanel.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexBox.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexBox.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexItem.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_Grid.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_Grid.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_GridItem.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_GridItem.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_GroupComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_GroupComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_MultiDocumentPanel.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_MultiDocumentPanel.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableBorderComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableBorderComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableCornerComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableCornerComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableEdgeComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableEdgeComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ScrollBar.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ScrollBar.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_SidePanel.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_SidePanel.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutManager.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutManager.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutResizerBar.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutResizerBar.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableObjectResizer.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableObjectResizer.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedButtonBar.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedButtonBar.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_Viewport.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/layout/juce_Viewport.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V1.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V1.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V2.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V2.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V3.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V3.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V4.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V4.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/menus/juce_BurgerMenuComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/menus/juce_BurgerMenuComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarModel.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarModel.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/menus/juce_PopupMenu.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/menus/juce_PopupMenu.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/misc/juce_BubbleComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/misc/juce_BubbleComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/misc/juce_DropShadower.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/misc/juce_DropShadower.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/misc/juce_JUCESplashScreen.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/misc/juce_JUCESplashScreen.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_ComponentDragger.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_ComponentDragger.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropContainer.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropContainer.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropTarget.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_FileDragAndDropTarget.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_LassoComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseCursor.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseCursor.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseEvent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseEvent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInactivityDetector.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInactivityDetector.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInputSource.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInputSource.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseListener.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseListener.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_SelectedItemSet.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_TextDragAndDropTarget.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_TooltipClient.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/x11/juce_linux_X11_DragAndDrop.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/x11/juce_linux_X11_Symbols.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/x11/juce_linux_X11_Symbols.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/x11/juce_linux_XWindowSystem.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/x11/juce_linux_XWindowSystem.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_android_ContentSharer.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_android_FileChooser.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_android_Windowing.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_common_MimeTypes.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_ios_ContentSharer.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_ios_FileChooser.mm"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_ios_UIViewComponentPeer.mm"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_ios_Windowing.mm"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_linux_FileChooser.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_linux_Windowing.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_mac_FileChooser.mm"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_mac_MainMenu.mm"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_mac_MouseCursor.mm"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_mac_NSViewComponentPeer.mm"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_mac_Windowing.mm"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_MultiTouchMapper.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_win32_DragAndDrop.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_win32_FileChooser.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_win32_ScopedThreadDPIAwarenessSetter.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/native/juce_win32_Windowing.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_MarkerList.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_MarkerList.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinate.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinate.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinatePositioner.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinatePositioner.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeParallelogram.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeParallelogram.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePoint.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePoint.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePointPath.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePointPath.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeRectangle.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeRectangle.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_BooleanPropertyComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_BooleanPropertyComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_ButtonPropertyComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_ButtonPropertyComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_ChoicePropertyComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_ChoicePropertyComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_MultiChoicePropertyComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_MultiChoicePropertyComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyPanel.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyPanel.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_SliderPropertyComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_SliderPropertyComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_TextPropertyComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/properties/juce_TextPropertyComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ComboBox.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ComboBox.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ImageComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ImageComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Label.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Label.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ListBox.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ListBox.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ProgressBar.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ProgressBar.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Slider.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Slider.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableHeaderComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableHeaderComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableListBox.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableListBox.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TextEditor.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TextEditor.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Toolbar.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Toolbar.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemFactory.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemPalette.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemPalette.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TreeView.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TreeView.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_AlertWindow.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_AlertWindow.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_CallOutBox.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_CallOutBox.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_DialogWindow.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_DialogWindow.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_DocumentWindow.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_DocumentWindow.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_NativeMessageBox.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ResizableWindow.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ResizableWindow.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ThreadWithProgressWindow.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ThreadWithProgressWindow.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_TooltipWindow.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_TooltipWindow.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_TopLevelWindow.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/windows/juce_TopLevelWindow.h"
-    "../../../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.cpp"
-    "../../../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.mm"
-    "../../../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeDocument.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeDocument.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeEditorComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeEditorComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeTokeniser.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniser.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniser.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniserFunctions.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_LuaCodeTokeniser.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_LuaCodeTokeniser.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_XMLCodeTokeniser.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_XMLCodeTokeniser.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/documents/juce_FileBasedDocument.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/documents/juce_FileBasedDocument.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_ActiveXControlComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_AndroidViewComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_HWNDComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_NSViewComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_ScopedDPIAwarenessDisabler.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_UIViewComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_XEmbedComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_AnimatedAppComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_AnimatedAppComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_AppleRemote.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_BubbleMessageComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_BubbleMessageComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_ColourSelector.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_ColourSelector.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_KeyMappingEditorComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_KeyMappingEditorComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_LiveConstantEditor.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_LiveConstantEditor.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_PreferencesPanel.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_PreferencesPanel.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_PushNotifications.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_PushNotifications.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_RecentlyOpenedFilesList.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_RecentlyOpenedFilesList.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_SplashScreen.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_SplashScreen.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_SystemTrayIconComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_SystemTrayIconComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/misc/juce_WebBrowserComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_android_PushNotifications.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_android_WebBrowserComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_AndroidViewComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_ios_PushNotifications.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_ios_UIViewComponent.mm"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_linux_X11_SystemTrayIcon.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_linux_X11_WebBrowserComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_linux_XEmbedComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_AppleRemote.mm"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_CarbonViewWrapperComponent.h"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_NSViewComponent.mm"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_PushNotifications.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_SystemTrayIcon.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_WebBrowserComponent.mm"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_win32_ActiveXComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_win32_HWNDComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_win32_SystemTrayIcon.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/native/juce_win32_WebBrowserComponent.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.cpp"
-    "../../../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.mm"
-    "../../../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.h"
-    "../../../../../../JUCE/modules/juce_opengl/geometry/juce_Draggable3DOrientation.h"
-    "../../../../../../JUCE/modules/juce_opengl/geometry/juce_Matrix3D.h"
-    "../../../../../../JUCE/modules/juce_opengl/geometry/juce_Quaternion.h"
-    "../../../../../../JUCE/modules/juce_opengl/geometry/juce_Vector3D.h"
-    "../../../../../../JUCE/modules/juce_opengl/native/juce_MissingGLDefinitions.h"
-    "../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_android.h"
-    "../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_ios.h"
-    "../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_linux_X11.h"
-    "../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_osx.h"
-    "../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_win32.h"
-    "../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGLExtensions.h"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLContext.cpp"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLContext.h"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLFrameBuffer.cpp"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLFrameBuffer.h"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLGraphicsContext.cpp"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLGraphicsContext.h"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLHelpers.cpp"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLHelpers.h"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLImage.cpp"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLImage.h"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLPixelFormat.cpp"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLPixelFormat.h"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLRenderer.h"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLShaderProgram.cpp"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLShaderProgram.h"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLTexture.cpp"
-    "../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLTexture.h"
-    "../../../../../../JUCE/modules/juce_opengl/utils/juce_OpenGLAppComponent.cpp"
-    "../../../../../../JUCE/modules/juce_opengl/utils/juce_OpenGLAppComponent.h"
-    "../../../../../../JUCE/modules/juce_opengl/juce_opengl.cpp"
-    "../../../../../../JUCE/modules/juce_opengl/juce_opengl.mm"
-    "../../../../../../JUCE/modules/juce_opengl/juce_opengl.h"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCAddress.cpp"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCAddress.h"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCArgument.cpp"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCArgument.h"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCBundle.cpp"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCBundle.h"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCMessage.cpp"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCMessage.h"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCReceiver.cpp"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCReceiver.h"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCSender.cpp"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCSender.h"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCTimeTag.cpp"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCTimeTag.h"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCTypes.cpp"
-    "../../../../../../JUCE/modules/juce_osc/osc/juce_OSCTypes.h"
-    "../../../../../../JUCE/modules/juce_osc/juce_osc.cpp"
-    "../../../../../../JUCE/modules/juce_osc/juce_osc.h"
+    "../../../EchoMatrixCustomEditor.h"
+    "../../../../JUCE/modules/juce_audio_basics/audio_play_head/juce_AudioPlayHead.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/audio_play_head/juce_AudioPlayHead.h"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioChannelSet.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioChannelSet.h"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioDataConverters.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioDataConverters.h"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioProcessLoadMeasurer.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioProcessLoadMeasurer.h"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioSampleBuffer.h"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_FloatVectorOperations.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_FloatVectorOperations.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMP.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMP_test.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPacket.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPackets.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPBytesOnGroup.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPConversion.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPConverters.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPDeviceInfo.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPDispatcher.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPFactory.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPIterator.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPIterator.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPMidi1ToBytestreamTranslator.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPMidi1ToMidi2DefaultTranslator.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPMidi1ToMidi2DefaultTranslator.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPProtocols.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPReceiver.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPSysEx7.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPSysEx7.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPUtils.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPUtils.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPView.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPView.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiBuffer.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiBuffer.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiDataConcatenator.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiFile.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiFile.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiKeyboardState.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiKeyboardState.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessage.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessage.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessageSequence.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessageSequence.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiRPN.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiRPN.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEInstrument.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEInstrument.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEMessages.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEMessages.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPENote.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPENote.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiser.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiser.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserBase.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserBase.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserVoice.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserVoice.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEUtils.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEUtils.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEValue.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEValue.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEZoneLayout.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEZoneLayout.h"
+    "../../../../JUCE/modules/juce_audio_basics/native/juce_AudioWorkgroup_mac.h"
+    "../../../../JUCE/modules/juce_audio_basics/native/juce_CoreAudioLayouts_mac.h"
+    "../../../../JUCE/modules/juce_audio_basics/native/juce_CoreAudioTimeConversions_mac.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_AudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_BufferingAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_BufferingAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ChannelRemappingAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ChannelRemappingAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_IIRFilterAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_IIRFilterAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_MemoryAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_MemoryAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_MixerAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_MixerAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_PositionableAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_PositionableAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ResamplingAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ResamplingAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ReverbAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ReverbAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ToneGeneratorAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ToneGeneratorAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/synthesisers/juce_Synthesiser.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/synthesisers/juce_Synthesiser.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_ADSR.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_ADSR_test.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_AudioWorkgroup.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_AudioWorkgroup.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_Decibels.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_GenericInterpolator.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_IIRFilter.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_IIRFilter.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_Interpolators.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_Interpolators.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_LagrangeInterpolator.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_Reverb.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_SmoothedValue.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_SmoothedValue.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_WindowedSincInterpolator.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.mm"
+    "../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.h"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.h"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODevice.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODevice.h"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODeviceType.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODeviceType.h"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_SampleRateHelpers.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_SystemAudioVolume.h"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPBytestreamInputHandler.h"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPU32InputHandler.h"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiDevices.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiDevices.h"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiMessageCollector.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiMessageCollector.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStream.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamBase.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamBuilder.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamCallback.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Definitions.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/FifoBuffer.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/FifoControllerBase.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/FullDuplexStream.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/LatencyTuner.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Oboe.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/OboeExtensions.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/ResultWithValue.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/StabilizedCallback.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Utilities.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Version.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AAudioExtensions.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AAudioLoader.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AAudioLoader.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AudioStreamAAudio.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AudioStreamAAudio.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AdpfWrapper.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AdpfWrapper.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioClock.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioSourceCaller.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioSourceCaller.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioStream.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioStreamBuilder.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/DataConversionFlowGraph.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/DataConversionFlowGraph.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FilterAudioStream.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FilterAudioStream.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockAdapter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockAdapter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockReader.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockReader.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockWriter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockWriter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/LatencyTuner.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/MonotonicCounter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/OboeDebug.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/OboeExtensions.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/QuirksManager.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/QuirksManager.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/README.md"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceFloatCaller.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceFloatCaller.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI16Caller.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI16Caller.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI24Caller.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI24Caller.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI32Caller.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI32Caller.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/StabilizedCallback.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Trace.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Trace.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Utilities.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Version.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoBuffer.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoController.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoController.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerBase.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerIndirect.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerIndirect.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/HyperbolicCosineWindow.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/IntegerRatio.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/IntegerRatio.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/KaiserWindow.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/LinearResampler.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/LinearResampler.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/MultiChannelResampler.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/MultiChannelResampler.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResampler.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResampler.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerMono.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerMono.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerStereo.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerStereo.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/README.md"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/ResamplerDefinitions.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResampler.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResampler.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResamplerStereo.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResamplerStereo.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ChannelCountConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ChannelCountConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ClipToRange.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ClipToRange.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/FlowGraphNode.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/FlowGraphNode.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/FlowgraphUtilities.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/Limiter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/Limiter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ManyToMultiConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ManyToMultiConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoBlend.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoBlend.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoToMultiConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoToMultiConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToManyConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToManyConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToMonoConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToMonoConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/RampLinear.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/RampLinear.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SampleRateConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SampleRateConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkFloat.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkFloat.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI16.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI16.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI24.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI24.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI32.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI32.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceFloat.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceFloat.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI16.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI16.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI24.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI24.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI32.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI32.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioInputStreamOpenSLES.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioInputStreamOpenSLES.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioOutputStreamOpenSLES.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioOutputStreamOpenSLES.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamBuffered.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamBuffered.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamOpenSLES.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamOpenSLES.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/EngineOpenSLES.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/EngineOpenSLES.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OpenSLESUtilities.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OpenSLESUtilities.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OutputMixerOpenSLES.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OutputMixerOpenSLES.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/CMakeLists.txt"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/README.md"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_ALSA_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_ASIO_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Audio_android.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Audio_ios.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Audio_ios.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Bela_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_CoreAudio_mac.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_CoreMidi_mac.mm"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_DirectSound_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_HighPerformanceAudioHelpers_android.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_JackAudio_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Midi_android.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Midi_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Midi_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Oboe_android.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_OpenSL_android.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_WASAPI_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioSourcePlayer.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioSourcePlayer.h"
+    "../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioTransportSource.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioTransportSource.h"
+    "../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.mm"
+    "../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/deduplication/bitreader_read_rice_signed_block.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/deduplication/lpc_compute_autocorrelation_intrin.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/deduplication/lpc_compute_autocorrelation_intrin_neon.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitmath.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitreader.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitwriter.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/cpu.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/crc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/fixed.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/float.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/format.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/lpc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/md5.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/memory.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/stream_encoder.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/stream_encoder_framing.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/window.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/protected/stream_decoder.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/protected/stream_encoder.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitmath.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitreader.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitwriter.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/cpu.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/crc.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/fixed.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/float.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/format.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/lpc_flac.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/lpc_intrin_neon.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/md5.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/memory.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_decoder.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_encoder.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_encoder_framing.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/window_flac.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/all.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/alloc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/assert.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/callback.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/compat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/endswap.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/export.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/Flac Licence.txt"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/format.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/JUCE_CHANGES.txt"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/metadata.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/ordinals.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/private.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/stream_decoder.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/stream_encoder.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/coupled/res_books_51.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/coupled/res_books_stereo.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/floor/floor_books.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/uncoupled/res_books_uncoupled.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/floor_all.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_8.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_11.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_16.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_44.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_8.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_16.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44p51.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44u.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_8.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_11.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_16.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_22.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_32.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44p51.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44u.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_X.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/analysis.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/backends.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/bitrate.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/bitrate.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/block.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codebook.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codebook.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codec_internal.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/envelope.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/envelope.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/floor0.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/floor1.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/highlevel.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/info.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup_data.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lpc.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lpc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lsp.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lsp.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mapping0.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/masking.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mdct.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mdct.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/misc.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/misc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/os.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/psy.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/psy.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/registry.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/registry.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/res0.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/scales.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/sharedbook.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/smallft.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/smallft.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/synthesis.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/vorbisenc.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/vorbisfile.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/window.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/window.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/README.md"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/bitwise.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/codec.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/config_types.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/crctable.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/framing.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/Ogg Vorbis Licence.txt"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/ogg.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/os_types.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/vorbisenc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/vorbisfile.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_AiffAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_AiffAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_CoreAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_CoreAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_FlacAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_FlacAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_LAMEEncoderAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_LAMEEncoderAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_MP3AudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_MP3AudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_OggVorbisAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_OggVorbisAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_WavAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_WavAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_WindowsMediaAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_WindowsMediaAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_ARAAudioReaders.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_ARAAudioReaders.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatManager.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatManager.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReader.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReader.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReaderSource.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReaderSource.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatWriter.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatWriter.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioSubsectionReader.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioSubsectionReader.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_BufferingAudioFormatReader.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_BufferingAudioFormatReader.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_MemoryMappedAudioFormatReader.h"
+    "../../../../JUCE/modules/juce_audio_formats/sampler/juce_Sampler.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/sampler/juce_Sampler.h"
+    "../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.mm"
+    "../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfassert.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfbaseapi.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfbasetypes.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfcheckm.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfextras.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/ACFPtr.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfresult.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfuids.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfunknown.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/CACFClassFactory.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/CACFClassFactory.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/CACFUnknown.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/ConstACFPtr.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/defineacfuid.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/initacfuid.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Assert.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Atomic.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Callbacks.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CArrayDataBuffer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CAtomicQueue.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CAutoreleasePool.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CBinaryDisplayDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CBinaryTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CChunkDataParser.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CDecibelDisplayDelegateDecorator.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CEffectDirectData.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CEffectGUI.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CEffectParameters.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CHostProcessor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CHostServices.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CLinearTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CLogTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CMutex.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CNumberDisplayDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CommonConversions.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CPacketDispatcher.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CParameter.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CParameterManager.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CPercentDisplayDelegateDecorator.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CPieceWiseLinearTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CRangeTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CSessionDocumentClient.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CStateDisplayDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CStateTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CString.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CStringDataBuffer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CStringDisplayDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CTaskAgent.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CUnitDisplayDelegateDecorator.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CUnitPrefixDisplayDelegateDecorator.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_EndianSwap.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Enums.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_EnvironmentUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Errors.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Exception.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Exports.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_GUITypes.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFAutomationDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFCollection.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFComponentDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFController.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFDataBuffer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFDescriptionHost.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFEffectDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFEffectDirectData.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFEffectGUI.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFEffectParameters.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFFeatureInfo.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFHostProcessor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFHostProcessorDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFHostServices.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFPageTable.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFPageTableController.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFPrivateDataAccess.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFPropertyMap.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFSessionDocument.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFSessionDocumentClient.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFTask.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFTaskAgent.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFTransport.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFTransportControl.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFViewContainer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IAutomationDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ICollection.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IComponentDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IContainer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IController.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDataBuffer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDataBufferWrapper.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDescriptionHost.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDisplayDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDisplayDelegateDecorator.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDma.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IEffectDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IEffectDirectData.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IEffectGUI.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IEffectParameters.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IFeatureInfo.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IHostProcessor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IHostProcessorDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IHostServices.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IMIDINode.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Init.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IPageTable.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IParameter.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IPointerQueue.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IPrivateDataAccess.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IPropertyMap.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ISessionDocument.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ISessionDocumentClient.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IString.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ITaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ITask.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ITaskAgent.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ITransport.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IViewContainer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_MIDIUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_PageTableUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_PopStructAlignment.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_PostStructAlignmentHelper.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_PreStructAlignmentHelper.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Properties.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Push2ByteStructAlignment.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Push4ByteStructAlignment.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Push8ByteStructAlignment.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_SessionDocumentTypes.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_SliderConversions.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_StringUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_StringUtilities.hpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_TransportTypes.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_UIDs.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_UtilsNative.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VAutomationDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VCollection.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VComponentDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VController.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VDataBufferWrapper.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VDescriptionHost.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VEffectDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Version.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VFeatureInfo.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VHostProcessorDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VHostServices.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VPageTable.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VPrivateDataAccess.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VPropertyMap.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VSessionDocument.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VTask.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VTransport.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VViewContainer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CACFUnknown.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CAutoreleasePool.Win.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CChunkDataParser.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CEffectDirectData.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CEffectGUI.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CEffectParameters.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CHostProcessor.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CHostServices.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CMutex.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CommonConversions.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CPacketDispatcher.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CParameter.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CParameterManager.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CString.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CUIDs.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_IEffectDirectData.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_IEffectGUI.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_IEffectParameters.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_IHostProcessor.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_Init.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_Properties.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_SliderConversions.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VAutomationDelegate.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VCollection.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VComponentDescriptor.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VController.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VDescriptionHost.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VEffectDescriptor.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VFeatureInfo.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VHostProcessorDelegate.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VHostServices.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VPageTable.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VPrivateDataAccess.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VPropertyMap.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VTransport.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VViewContainer.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/juce_AAX_Modifier_Injector.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBuffer.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBuffer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBufferAllocator.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AudioUnitSDK.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUEffectBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUEffectBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUInputElement.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUInputElement.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUMIDIBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUMIDIBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUMIDIEffectBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUMIDIEffectBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUMIDIUtility.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUOutputElement.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUOutputElement.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUPlugInDispatch.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUPlugInDispatch.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUScopeElement.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUScopeElement.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUSilentTimeout.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUUtility.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/ComponentBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/ComponentBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/JUCE CHANGES.txt"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/MusicDeviceBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/MusicDeviceBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_CheckSettingMacros.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_CreatePluginFilter.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_IncludeModuleHeaders.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_IncludeSystemHeaders.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_LinuxMessageThread.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_PluginUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_VSTWindowUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/LV2/juce_LV2ManifestHelper.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/Standalone/juce_StandaloneFilterWindow.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/Unity/juce_UnityPluginInterface.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client.h"
+    "../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormatManager.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormatManager.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/lilv/lilv.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/lilv/lilvmm.hpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/zix/common.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/zix/tree.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/zix/tree.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/collections.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/filesystem.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/filesystem.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/instance.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/lib.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/lilv_internal.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/node.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/plugin.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/pluginclass.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/port.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/query.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/scalepoint.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/state.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/ui.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/util.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/world.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom-test-utils.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom-test.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/forge-overflow-test.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/forge.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/util.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/buf-size/buf-size.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/attributes.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/lv2.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/lv2_util.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/data-access/data-access.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/dynmanifest/dynmanifest.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/event/event-helpers.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/event/event.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/instance-access/instance-access.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/log/log.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/log/logger.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/midi/midi.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/morph/morph.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/options/options.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/parameters/parameters.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/patch/patch.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/port-groups/port-groups.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/port-props/port-props.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/presets/presets.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/resize-port/resize-port.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/state/state.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/time/time.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/ui/ui.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/units/units.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/uri-map/uri-map.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/urid/urid.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/worker/worker.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/serd/serd.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/attributes.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/base64.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/base64.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/byte_sink.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/byte_source.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/byte_source.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/env.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/n3.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/node.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/node.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/reader.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/reader.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/serd_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/serd_internal.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/serdi.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/stack.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/string.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/string_utils.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/system.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/system.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/uri.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/uri_utils.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/writer.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/sord/sord.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/sord/sordmm.hpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/btree.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/btree.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/common.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/digest.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/digest.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/hash.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/hash.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_internal.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_test.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_validate.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sordi.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sordmm_test.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/syntax.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sratom/sratom/sratom.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sratom/src/sratom.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/juce_lv2_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipslcontextinfo.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipsleditcontroller.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipslgainreduction.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipslhostcommands.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipslviewembedding.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipslviewscaling.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/pslauextensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/pslvst2extensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/baseiids.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/classfactoryhelpers.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fbuffer.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fbuffer.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fcommandline.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fdebug.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fdebug.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fobject.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fobject.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstreamer.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstreamer.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstring.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstring.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/updatehandler.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/updatehandler.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/thread/include/flock.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/thread/source/flock.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/conststringtable.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/conststringtable.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/coreiids.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/falignpop.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/falignpush.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fplatform.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fstrdefs.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ftypes.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/funknown.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/funknown.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/futils.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fvariant.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ibstream.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/icloneable.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ipersistent.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ipluginbase.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/iplugincompatibility.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/istringresult.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/iupdatehandler.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/smartpointer.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/typesizecheck.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ustring.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ustring.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/gui/iplugview.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/gui/iplugviewcontentscalesupport.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstattributes.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstaudioprocessor.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstautomationstate.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstchannelcontextinfo.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstcomponent.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstcontextmenu.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstdataexchange.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsteditcontroller.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstevents.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsthostapplication.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstinterappaudio.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmessage.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmidicontrollers.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmidilearn.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstnoteexpression.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstparameterchanges.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstparameterfunctionname.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstphysicalui.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstpluginterfacesupport.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstplugview.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstprefetchablesupport.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstprocesscontext.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstremapparamid.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstrepresentation.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsttestplugprovider.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstunits.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vstpshpack4.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vstspeaker.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vsttypes.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/samples/vst-utilities/moduleinfotool/source/main.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/memorystream.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/memorystream.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/pluginview.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/pluginview.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/readfile.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/readfile.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/hostclasses.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/hostclasses.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/module.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/module.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/module_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/module_mac.mm"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/module_win32.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/pluginterfacesupport.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/pluginterfacesupport.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/json.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/jsoncxx.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/moduleinfo.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/moduleinfocreator.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/moduleinfocreator.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/moduleinfoparser.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/moduleinfoparser.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/ReadMe.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/utility/optional.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/utility/stringconvert.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/utility/stringconvert.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/utility/uid.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstbus.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstbus.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponent.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponent.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponentbase.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponentbase.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vsteditcontroller.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vsteditcontroller.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstinitiids.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstparameters.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstparameters.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstpresetfile.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstpresetfile.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/JUCE_README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_ARACommon.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_ARACommon.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_ARAHosting.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_ARAHosting.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_AU_Shared.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_AudioUnitPluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_AudioUnitPluginFormat.mm"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LADSPAPluginFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LADSPAPluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LegacyAudioParameter.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2Common.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2PluginFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2PluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2PluginFormat_test.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2Resources.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2SupportLibs.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3Common.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3Headers.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3PluginFormat_test.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTCommon.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTMidiEventList.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTPluginFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTPluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioPluginInstance.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioPluginInstance.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessor.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessor.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditorHostContext.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorGraph.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorGraph.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorListener.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameter.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameterGroup.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameterGroup.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_GenericAudioProcessorEditor.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_GenericAudioProcessorEditor.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_HostedAudioProcessorParameter.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_PluginDescription.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_PluginDescription.h"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_KnownPluginList.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_KnownPluginList.h"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginDirectoryScanner.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginDirectoryScanner.h"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginListComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginListComponent.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARA_utils.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARA_utils.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARADebug.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARADocumentController.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARADocumentController.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARADocumentControllerCommon.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARAModelObjects.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARAModelObjects.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARAPlugInInstanceRoles.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARAPlugInInstanceRoles.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_AudioProcessor_ARAExtensions.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_AudioProcessor_ARAExtensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AAXClientExtensions.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AAXClientExtensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterBool.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterBool.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterChoice.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterChoice.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterFloat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterFloat.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterInt.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterInt.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorParameterWithID.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorParameterWithID.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorValueTreeState.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorValueTreeState.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_ExtensionsVisitor.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_FlagCache.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_ParameterAttachments.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_ParameterAttachments.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_PluginHostType.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_PluginHostType.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_RangedAudioParameter.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_RangedAudioParameter.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_VST2ClientExtensions.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_VST2ClientExtensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_VST3ClientExtensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.mm"
+    "../../../../JUCE/modules/juce_audio_processors/juce_audio_processors_ara.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.h"
+    "../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDBurner.h"
+    "../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDReader.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDReader.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioAppComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioAppComponent.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioDeviceSelectorComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioDeviceSelectorComponent.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnail.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnail.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailBase.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailCache.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailCache.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioVisualiserComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioVisualiserComponent.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_BluetoothMidiDevicePairingDialogue.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_KeyboardComponentBase.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_KeyboardComponentBase.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_MidiKeyboardComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_MidiKeyboardComponent.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_MPEKeyboardComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_MPEKeyboardComponent.h"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_AudioCDBurner_mac.mm"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_AudioCDBurner_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_AudioCDReader_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_AudioCDReader_mac.mm"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_AudioCDReader_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_BluetoothMidiDevicePairingDialogue_android.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_BluetoothMidiDevicePairingDialogue_ios.mm"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_BluetoothMidiDevicePairingDialogue_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_BluetoothMidiDevicePairingDialogue_mac.mm"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_BluetoothMidiDevicePairingDialogue_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/players/juce_AudioProcessorPlayer.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/players/juce_AudioProcessorPlayer.h"
+    "../../../../JUCE/modules/juce_audio_utils/players/juce_SoundPlayer.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/players/juce_SoundPlayer.h"
+    "../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.mm"
+    "../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_AbstractFifo.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_AbstractFifo.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Array.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ArrayAllocationBase.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ArrayBase.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_ArrayBase.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_DynamicObject.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_DynamicObject.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ElementComparator.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Enumerate.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Enumerate_test.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_FixedSizeFunction.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_FixedSizeFunction_test.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_HashMap.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_HashMap_test.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_LinkedListPointer.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ListenerList.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_ListenerList.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_NamedValueSet.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_NamedValueSet.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Optional.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Optional_test.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_OwnedArray.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_OwnedArray.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_PropertySet.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_PropertySet.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ReferenceCountedArray.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_ReferenceCountedArray.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ScopedValueSetter.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_SingleThreadedAbstractFifo.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_SortedSet.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Span.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_SparseSet.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_SparseSet.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Variant.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_Variant.h"
+    "../../../../JUCE/modules/juce_core/detail/juce_CallbackListenerList.h"
+    "../../../../JUCE/modules/juce_core/files/juce_AndroidDocument.h"
+    "../../../../JUCE/modules/juce_core/files/juce_common_MimeTypes.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_common_MimeTypes.h"
+    "../../../../JUCE/modules/juce_core/files/juce_DirectoryIterator.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_DirectoryIterator.h"
+    "../../../../JUCE/modules/juce_core/files/juce_File.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_File.h"
+    "../../../../JUCE/modules/juce_core/files/juce_FileFilter.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_FileFilter.h"
+    "../../../../JUCE/modules/juce_core/files/juce_FileInputStream.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_FileInputStream.h"
+    "../../../../JUCE/modules/juce_core/files/juce_FileOutputStream.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_FileOutputStream.h"
+    "../../../../JUCE/modules/juce_core/files/juce_FileSearchPath.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_FileSearchPath.h"
+    "../../../../JUCE/modules/juce_core/files/juce_MemoryMappedFile.h"
+    "../../../../JUCE/modules/juce_core/files/juce_RangedDirectoryIterator.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_RangedDirectoryIterator.h"
+    "../../../../JUCE/modules/juce_core/files/juce_TemporaryFile.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_TemporaryFile.h"
+    "../../../../JUCE/modules/juce_core/files/juce_WildcardFileFilter.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_WildcardFileFilter.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/containers/choc_Value.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/javascript/choc_javascript.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/javascript/choc_javascript_QuickJS.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/math/choc_MathHelpers.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/platform/choc_Assert.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/platform/choc_DisableAllWarnings.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/platform/choc_ReenableAllWarnings.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/text/choc_FloatToString.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/text/choc_JSON.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/text/choc_StringUtilities.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/text/choc_UTF8.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/JUCE_CHANGES.txt"
+    "../../../../JUCE/modules/juce_core/javascript/choc/LICENSE.md"
+    "../../../../JUCE/modules/juce_core/javascript/juce_Javascript.cpp"
+    "../../../../JUCE/modules/juce_core/javascript/juce_Javascript.h"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSON.cpp"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSON.h"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSONSerialisation.h"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSONSerialisation_test.cpp"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSONUtils.cpp"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSONUtils.h"
+    "../../../../JUCE/modules/juce_core/logging/juce_FileLogger.cpp"
+    "../../../../JUCE/modules/juce_core/logging/juce_FileLogger.h"
+    "../../../../JUCE/modules/juce_core/logging/juce_Logger.cpp"
+    "../../../../JUCE/modules/juce_core/logging/juce_Logger.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_BigInteger.cpp"
+    "../../../../JUCE/modules/juce_core/maths/juce_BigInteger.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_Expression.cpp"
+    "../../../../JUCE/modules/juce_core/maths/juce_Expression.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_MathsFunctions.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_MathsFunctions_test.cpp"
+    "../../../../JUCE/modules/juce_core/maths/juce_NormalisableRange.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_Random.cpp"
+    "../../../../JUCE/modules/juce_core/maths/juce_Random.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_Range.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_StatisticsAccumulator.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_AllocationHooks.cpp"
+    "../../../../JUCE/modules/juce_core/memory/juce_AllocationHooks.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_Atomic.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_ByteOrder.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_ContainerDeletePolicy.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_HeapBlock.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_HeavyweightLeakedObjectDetector.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_LeakedObjectDetector.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_Memory.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_MemoryBlock.cpp"
+    "../../../../JUCE/modules/juce_core/memory/juce_MemoryBlock.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_OptionalScopedPointer.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_ReferenceCountedObject.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_Reservoir.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_ScopedPointer.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_SharedResourcePointer.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_SharedResourcePointer_test.cpp"
+    "../../../../JUCE/modules/juce_core/memory/juce_Singleton.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_WeakReference.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_ConsoleApplication.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_ConsoleApplication.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_EnumHelpers.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_EnumHelpers_test.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_Functional.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_OptionsHelpers.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_Result.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_Result.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_RuntimePermissions.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_RuntimePermissions.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_ScopeGuard.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_ScopeGuard.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_Uuid.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_Uuid.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_WindowsRegistry.h"
+    "../../../../JUCE/modules/juce_core/native/java/README.txt"
+    "../../../../JUCE/modules/juce_core/native/juce_AndroidDocument_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_BasicNativeHeaders.h"
+    "../../../../JUCE/modules/juce_core/native/juce_CFHelpers_mac.h"
+    "../../../../JUCE/modules/juce_core/native/juce_CommonFile_linux.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_ComSmartPtr_windows.h"
+    "../../../../JUCE/modules/juce_core/native/juce_Files_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Files_linux.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Files_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_Files_windows.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_IPAddress_posix.h"
+    "../../../../JUCE/modules/juce_core/native/juce_JNIHelpers_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_JNIHelpers_android.h"
+    "../../../../JUCE/modules/juce_core/native/juce_Misc_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_NamedPipe_posix.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Network_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Network_curl.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Network_linux.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Network_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_Network_windows.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_ObjCHelpers_mac.h"
+    "../../../../JUCE/modules/juce_core/native/juce_ObjCHelpers_mac_test.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_PlatformTimer_generic.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_PlatformTimer_windows.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_PlatformTimerListener.h"
+    "../../../../JUCE/modules/juce_core/native/juce_Process_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_Registry_windows.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_RuntimePermissions_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_SharedCode_intel.h"
+    "../../../../JUCE/modules/juce_core/native/juce_SharedCode_posix.h"
+    "../../../../JUCE/modules/juce_core/native/juce_Strings_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_SystemStats_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_SystemStats_linux.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_SystemStats_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_SystemStats_wasm.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_SystemStats_windows.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_ThreadPriorities_native.h"
+    "../../../../JUCE/modules/juce_core/native/juce_Threads_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Threads_linux.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Threads_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_Threads_windows.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_IPAddress.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_IPAddress.h"
+    "../../../../JUCE/modules/juce_core/network/juce_MACAddress.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_MACAddress.h"
+    "../../../../JUCE/modules/juce_core/network/juce_NamedPipe.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_NamedPipe.h"
+    "../../../../JUCE/modules/juce_core/network/juce_Socket.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_Socket.h"
+    "../../../../JUCE/modules/juce_core/network/juce_URL.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_URL.h"
+    "../../../../JUCE/modules/juce_core/network/juce_WebInputStream.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_WebInputStream.h"
+    "../../../../JUCE/modules/juce_core/serialisation/juce_Serialisation.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_AndroidDocumentInputSource.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_BufferedInputStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_BufferedInputStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_FileInputSource.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_FileInputSource.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_InputSource.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_InputStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_InputStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_MemoryInputStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_MemoryInputStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_MemoryOutputStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_MemoryOutputStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_OutputStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_OutputStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_SubregionStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_SubregionStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_URLInputSource.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_URLInputSource.h"
+    "../../../../JUCE/modules/juce_core/system/juce_CompilerSupport.h"
+    "../../../../JUCE/modules/juce_core/system/juce_CompilerWarnings.h"
+    "../../../../JUCE/modules/juce_core/system/juce_PlatformDefs.h"
+    "../../../../JUCE/modules/juce_core/system/juce_StandardHeader.h"
+    "../../../../JUCE/modules/juce_core/system/juce_SystemStats.cpp"
+    "../../../../JUCE/modules/juce_core/system/juce_SystemStats.h"
+    "../../../../JUCE/modules/juce_core/system/juce_TargetPlatform.h"
+    "../../../../JUCE/modules/juce_core/text/juce_Base64.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_Base64.h"
+    "../../../../JUCE/modules/juce_core/text/juce_CharacterFunctions.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_CharacterFunctions.h"
+    "../../../../JUCE/modules/juce_core/text/juce_CharPointer_ASCII.h"
+    "../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF8.h"
+    "../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF16.h"
+    "../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF32.h"
+    "../../../../JUCE/modules/juce_core/text/juce_Identifier.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_Identifier.h"
+    "../../../../JUCE/modules/juce_core/text/juce_LocalisedStrings.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_LocalisedStrings.h"
+    "../../../../JUCE/modules/juce_core/text/juce_NewLine.h"
+    "../../../../JUCE/modules/juce_core/text/juce_String.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_String.h"
+    "../../../../JUCE/modules/juce_core/text/juce_StringArray.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_StringArray.h"
+    "../../../../JUCE/modules/juce_core/text/juce_StringPairArray.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_StringPairArray.h"
+    "../../../../JUCE/modules/juce_core/text/juce_StringPool.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_StringPool.h"
+    "../../../../JUCE/modules/juce_core/text/juce_StringRef.h"
+    "../../../../JUCE/modules/juce_core/text/juce_TextDiff.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_TextDiff.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ChildProcess.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_ChildProcess.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_CriticalSection.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_DynamicLibrary.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_HighResolutionTimer.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_HighResolutionTimer.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_InterProcessLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_Process.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ReadWriteLock.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_ReadWriteLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ScopedLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ScopedReadLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ScopedWriteLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_SpinLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_Thread.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_Thread.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ThreadLocalValue.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ThreadPool.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_ThreadPool.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_TimeSliceThread.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_TimeSliceThread.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_WaitableEvent.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_WaitableEvent.h"
+    "../../../../JUCE/modules/juce_core/time/juce_PerformanceCounter.cpp"
+    "../../../../JUCE/modules/juce_core/time/juce_PerformanceCounter.h"
+    "../../../../JUCE/modules/juce_core/time/juce_RelativeTime.cpp"
+    "../../../../JUCE/modules/juce_core/time/juce_RelativeTime.h"
+    "../../../../JUCE/modules/juce_core/time/juce_Time.cpp"
+    "../../../../JUCE/modules/juce_core/time/juce_Time.h"
+    "../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTest.cpp"
+    "../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTest.h"
+    "../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTestCategories.h"
+    "../../../../JUCE/modules/juce_core/xml/juce_XmlDocument.cpp"
+    "../../../../JUCE/modules/juce_core/xml/juce_XmlDocument.h"
+    "../../../../JUCE/modules/juce_core/xml/juce_XmlElement.cpp"
+    "../../../../JUCE/modules/juce_core/xml/juce_XmlElement.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/adler32.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/compress.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/crc32.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/crc32.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/deflate.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/deflate.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/infback.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inffast.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inffast.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inffixed.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inflate.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inflate.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inftrees.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inftrees.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/trees.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/trees.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/uncompr.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/zconf.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/zconf.in.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/zlib.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/zutil.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/zutil.h"
+    "../../../../JUCE/modules/juce_core/zip/juce_GZIPCompressorOutputStream.cpp"
+    "../../../../JUCE/modules/juce_core/zip/juce_GZIPCompressorOutputStream.h"
+    "../../../../JUCE/modules/juce_core/zip/juce_GZIPDecompressorInputStream.cpp"
+    "../../../../JUCE/modules/juce_core/zip/juce_GZIPDecompressorInputStream.h"
+    "../../../../JUCE/modules/juce_core/zip/juce_ZipFile.cpp"
+    "../../../../JUCE/modules/juce_core/zip/juce_ZipFile.h"
+    "../../../../JUCE/modules/juce_core/juce_core.cpp"
+    "../../../../JUCE/modules/juce_core/juce_core.mm"
+    "../../../../JUCE/modules/juce_core/juce_core_CompilationTime.cpp"
+    "../../../../JUCE/modules/juce_core/juce_core.h"
+    "../../../../JUCE/modules/juce_data_structures/app_properties/juce_ApplicationProperties.cpp"
+    "../../../../JUCE/modules/juce_data_structures/app_properties/juce_ApplicationProperties.h"
+    "../../../../JUCE/modules/juce_data_structures/app_properties/juce_PropertiesFile.cpp"
+    "../../../../JUCE/modules/juce_data_structures/app_properties/juce_PropertiesFile.h"
+    "../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoableAction.cpp"
+    "../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoableAction.h"
+    "../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoManager.cpp"
+    "../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoManager.h"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_CachedValue.cpp"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_CachedValue.h"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_Value.cpp"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_Value.h"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTree.cpp"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTree.h"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreePropertyWithDefault.h"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreePropertyWithDefault_test.cpp"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreeSynchroniser.cpp"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreeSynchroniser.h"
+    "../../../../JUCE/modules/juce_data_structures/juce_data_structures.cpp"
+    "../../../../JUCE/modules/juce_data_structures/juce_data_structures.mm"
+    "../../../../JUCE/modules/juce_data_structures/juce_data_structures.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ActionBroadcaster.cpp"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ActionBroadcaster.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ActionListener.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_AsyncUpdater.cpp"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_AsyncUpdater.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeBroadcaster.cpp"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeBroadcaster.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeListener.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_LockingAsyncUpdater.cpp"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_LockingAsyncUpdater.h"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_ChildProcessManager.cpp"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_ChildProcessManager.h"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_ConnectedChildProcess.cpp"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_ConnectedChildProcess.h"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnection.cpp"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnection.h"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnectionServer.cpp"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnectionServer.h"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_NetworkServiceDiscovery.cpp"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_NetworkServiceDiscovery.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_ApplicationBase.cpp"
+    "../../../../JUCE/modules/juce_events/messages/juce_ApplicationBase.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_CallbackMessage.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_DeletedAtShutdown.cpp"
+    "../../../../JUCE/modules/juce_events/messages/juce_DeletedAtShutdown.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_Initialisation.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_Message.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_MessageListener.cpp"
+    "../../../../JUCE/modules/juce_events/messages/juce_MessageListener.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_MessageManager.cpp"
+    "../../../../JUCE/modules/juce_events/messages/juce_MessageManager.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_MountedVolumeListChangeDetector.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_NotificationType.h"
+    "../../../../JUCE/modules/juce_events/native/juce_EventLoop_linux.h"
+    "../../../../JUCE/modules/juce_events/native/juce_EventLoopInternal_linux.h"
+    "../../../../JUCE/modules/juce_events/native/juce_HiddenMessageWindow_windows.h"
+    "../../../../JUCE/modules/juce_events/native/juce_MessageManager_ios.mm"
+    "../../../../JUCE/modules/juce_events/native/juce_MessageManager_mac.mm"
+    "../../../../JUCE/modules/juce_events/native/juce_MessageQueue_mac.h"
+    "../../../../JUCE/modules/juce_events/native/juce_Messaging_android.cpp"
+    "../../../../JUCE/modules/juce_events/native/juce_Messaging_linux.cpp"
+    "../../../../JUCE/modules/juce_events/native/juce_Messaging_windows.cpp"
+    "../../../../JUCE/modules/juce_events/native/juce_RunningInUnity.h"
+    "../../../../JUCE/modules/juce_events/native/juce_ScopedLowPowerModeDisabler.cpp"
+    "../../../../JUCE/modules/juce_events/native/juce_ScopedLowPowerModeDisabler.h"
+    "../../../../JUCE/modules/juce_events/native/juce_WinRTWrapper_windows.cpp"
+    "../../../../JUCE/modules/juce_events/native/juce_WinRTWrapper_windows.h"
+    "../../../../JUCE/modules/juce_events/timers/juce_MultiTimer.cpp"
+    "../../../../JUCE/modules/juce_events/timers/juce_MultiTimer.h"
+    "../../../../JUCE/modules/juce_events/timers/juce_TimedCallback.h"
+    "../../../../JUCE/modules/juce_events/timers/juce_Timer.cpp"
+    "../../../../JUCE/modules/juce_events/timers/juce_Timer.h"
+    "../../../../JUCE/modules/juce_events/juce_events.cpp"
+    "../../../../JUCE/modules/juce_events/juce_events.mm"
+    "../../../../JUCE/modules/juce_events/juce_events.h"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_Colour.cpp"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_Colour.h"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_ColourGradient.cpp"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_ColourGradient.h"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_Colours.cpp"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_Colours.h"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_FillType.cpp"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_FillType.h"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_PixelFormats.h"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_GraphicsContext.cpp"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_GraphicsContext.h"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsContext.h"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsPostScriptRenderer.cpp"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsPostScriptRenderer.h"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsSoftwareRenderer.cpp"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsSoftwareRenderer.h"
+    "../../../../JUCE/modules/juce_graphics/detail/juce_Ranges.cpp"
+    "../../../../JUCE/modules/juce_graphics/detail/juce_Ranges.h"
+    "../../../../JUCE/modules/juce_graphics/effects/juce_DropShadowEffect.cpp"
+    "../../../../JUCE/modules/juce_graphics/effects/juce_DropShadowEffect.h"
+    "../../../../JUCE/modules/juce_graphics/effects/juce_GlowEffect.cpp"
+    "../../../../JUCE/modules/juce_graphics/effects/juce_GlowEffect.h"
+    "../../../../JUCE/modules/juce_graphics/effects/juce_ImageEffectFilter.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/CBDT/CBDT.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/COLR/COLR.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/COLR/colrv1-closure.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/CPAL/CPAL.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/sbix/sbix.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/svg/svg.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/composite-iter.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/CompositeGlyph.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/coord-setter.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/glyf-helpers.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/glyf.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/Glyph.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/GlyphHeader.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/loca.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/path-builder.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/SimpleGlyph.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/SubsetGlyph.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/VarCompositeGlyph.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/Common/Coverage.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/Common/CoverageFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/Common/CoverageFormat2.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/Common/RangeRecord.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GDEF/GDEF.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/Anchor.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/AnchorFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/AnchorFormat2.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/AnchorFormat3.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/AnchorMatrix.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/ChainContextPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/Common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/ContextPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/CursivePos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/CursivePosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/ExtensionPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/GPOS.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/LigatureArray.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkArray.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkBasePos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkBasePosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkLigPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkLigPosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkMarkPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkMarkPosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkRecord.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PairPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PairPosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PairPosFormat2.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PairSet.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PairValueRecord.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PosLookup.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PosLookupSubTable.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/SinglePos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/SinglePosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/SinglePosFormat2.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/ValueFormat.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/AlternateSet.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/AlternateSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/AlternateSubstFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/ChainContextSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/Common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/ContextSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/ExtensionSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/GSUB.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/Ligature.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/LigatureSet.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/LigatureSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/LigatureSubstFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/MultipleSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/MultipleSubstFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/ReverseChainSingleSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/ReverseChainSingleSubstFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/Sequence.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/SingleSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/SingleSubstFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/SingleSubstFormat2.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/SubstLookup.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/SubstLookupSubTable.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/types.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/name/name.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/harfbuzz.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-ankr-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-bsln-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-feat-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-just-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-kerx-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-morx-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-opbd-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-trak-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-ltag-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-map.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-map.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-algs.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-array.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-atomic.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-bimap.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-bit-page.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-bit-set-invertible.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-bit-set.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-blob.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-blob.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-blob.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer-deserialize-json.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer-deserialize-text-glyphs.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer-deserialize-text-unicode.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer-serialize.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer-verify.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cache.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cff-interp-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cff-interp-cs-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cff-interp-dict-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cff1-interp-cs.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cff2-interp-cs.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-common.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-common.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-config.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-coretext.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-coretext.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cplusplus.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-debug.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-deprecated.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-directwrite.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-directwrite.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-dispatch.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-draw.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-draw.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-draw.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-face-builder.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-face.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-face.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-face.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-fallback-shape.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-font.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-font.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-font.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ft-colr.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ft.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ft.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-gdi.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-gdi.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-glib.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-glib.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-graphite2.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-graphite2.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-iter.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-kern.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-limits.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-machinery.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-map.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-map.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-map.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-meta.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ms-feature-ranges.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-multimap.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-mutex.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-null.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-number-parser.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-number.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-number.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-object.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-open-file.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-open-type.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff1-std-str.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff1-table.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff1-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff2-table.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff2-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cmap-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-color.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-color.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-deprecated.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-face-table-list.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-face.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-face.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-font.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-font.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-gasp-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-glyf-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-hdmx-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-head-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-hhea-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-hmtx-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-kern-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-base-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-gdef-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-gpos-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-gsub-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-gsubgpos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-jstf-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-map.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-map.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-math-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-math.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-math.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-maxp-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-meta-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-meta.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-meta.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-metrics.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-metrics.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-metrics.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-name-language-static.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-name-language.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-name-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-name.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-name.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-os2-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-os2-unicode-ranges.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-post-macroman.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-post-table-v2subset.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-post-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape-fallback.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape-fallback.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape-normalize.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape-normalize.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic-fallback.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic-joining-list.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic-pua.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic-win1256.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-default.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-hangul.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-hebrew.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-indic-machine.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-indic-table.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-indic.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-indic.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-khmer-machine.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-khmer.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-myanmar-machine.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-myanmar.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-syllabic.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-syllabic.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-thai.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-use-machine.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-use-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-use.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-vowel-constraints.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-vowel-constraints.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-stat-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-tag-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-tag.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-avar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-cvar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-fvar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-gvar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-hvar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-mvar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-vorg-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-outline.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-outline.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-paint-extents.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-paint-extents.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-paint.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-paint.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-paint.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-pool.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-priority-queue.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-sanitize.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-serialize.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-set-digest.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-set.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-set.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-set.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shape-plan.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shape-plan.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shape-plan.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shape.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shape.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shaper-impl.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shaper-list.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shaper.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shaper.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-static.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-string-array.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-style.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-style.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-accelerator.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-cff-common.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-cff-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-cff1.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-cff2.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-input.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-input.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-instancer-solver.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-instancer-solver.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-plan-member-list.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-plan.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-plan.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-repacker.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-repacker.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ucd-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ucd.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-unicode-emoji-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-unicode.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-unicode.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-unicode.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-uniscribe.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-uniscribe.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-utf.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-vector.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-version.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-wasm-api.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-wasm-api.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-wasm-api.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-wasm-shape.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_AttributedString.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_AttributedString.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_Font.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_Font.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_FontOptions.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_FontOptions.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_FunctionPointerDestructor.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_GlyphArrangement.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_GlyphArrangement.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_JustifiedText.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_LruCache.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_ShapedText.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_SimpleShapedText.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_TextLayout.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_TextLayout.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_Typeface.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_Typeface.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_TypefaceFileCache.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_TypefaceTestData.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_AffineTransform.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_AffineTransform.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_BorderSize.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_EdgeTable.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_EdgeTable.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Line.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Parallelogram.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Parallelogram_test.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Path.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Path.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_PathIterator.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_PathIterator.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_PathStrokeType.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_PathStrokeType.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Point.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Rectangle.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Rectangle_test.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_RectangleList.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/cderror.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/changes to libjpeg for JUCE.txt"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcapimin.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcapistd.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jccoefct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jccolor.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcdctmgr.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jchuff.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jchuff.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcinit.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmainct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmarker.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmaster.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcomapi.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jconfig.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcparam.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcphuff.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcprepct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcsample.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jctrans.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdapimin.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdapistd.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdatasrc.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdcoefct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdcolor.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdct.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jddctmgr.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdhuff.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdhuff.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdinput.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmainct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmarker.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmaster.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmerge.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdphuff.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdpostct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdsample.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdtrans.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jerror.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jerror.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctflt.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctfst.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctint.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctflt.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctfst.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctint.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctred.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jinclude.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemmgr.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemnobs.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemsys.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmorecfg.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jpegint.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jpeglib.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jquant1.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jquant2.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jutils.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jversion.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/transupp.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/transupp.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/libpng_readme.txt"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/png.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/png.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngconf.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngdebug.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngerror.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngget.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pnginfo.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngmem.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngpread.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngpriv.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngread.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrio.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrtran.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrutil.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngset.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngstruct.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngtrans.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwio.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwrite.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwtran.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwutil.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/juce_GIFLoader.cpp"
+    "../../../../JUCE/modules/juce_graphics/image_formats/juce_JPEGLoader.cpp"
+    "../../../../JUCE/modules/juce_graphics/image_formats/juce_PNGLoader.cpp"
+    "../../../../JUCE/modules/juce_graphics/images/juce_Image.cpp"
+    "../../../../JUCE/modules/juce_graphics/images/juce_Image.h"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageCache.cpp"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageCache.h"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageConvolutionKernel.cpp"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageConvolutionKernel.h"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageFileFormat.cpp"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageFileFormat.h"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ScaledImage.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_CoreGraphicsContext_mac.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_CoreGraphicsContext_mac.mm"
+    "../../../../JUCE/modules/juce_graphics/native/juce_CoreGraphicsHelpers_mac.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DGraphicsContext_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DGraphicsContext_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DHelpers_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DHwndContext_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DHwndContext_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DImage_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DImage_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DImageContext_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DImageContext_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DMetrics_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DMetrics_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DResources_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_DirectWriteTypeface_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_DirectX_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_EventTracing.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Fonts_android.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Fonts_freetype.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Fonts_linux.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Fonts_mac.mm"
+    "../../../../JUCE/modules/juce_graphics/native/juce_GraphicsContext_android.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_IconHelpers_android.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_IconHelpers_linux.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_IconHelpers_mac.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_IconHelpers_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_RenderingHelpers.h"
+    "../../../../JUCE/modules/juce_graphics/placement/juce_Justification.h"
+    "../../../../JUCE/modules/juce_graphics/placement/juce_RectanglePlacement.cpp"
+    "../../../../JUCE/modules/juce_graphics/placement/juce_RectanglePlacement.h"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_Unicode.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeBidi.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeBrackets.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeGenerated.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeLine.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeScript.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeUtils.cpp"
+    "../../../../JUCE/modules/juce_graphics/juce_graphics.cpp"
+    "../../../../JUCE/modules/juce_graphics/juce_graphics.mm"
+    "../../../../JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp"
+    "../../../../JUCE/modules/juce_graphics/juce_graphics.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/enums/juce_AccessibilityActions.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/enums/juce_AccessibilityEvent.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/enums/juce_AccessibilityRole.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/interfaces/juce_AccessibilityCellInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/interfaces/juce_AccessibilityTableInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/interfaces/juce_AccessibilityTextInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/interfaces/juce_AccessibilityValueInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/juce_AccessibilityHandler.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/juce_AccessibilityHandler.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/juce_AccessibilityState.h"
+    "../../../../JUCE/modules/juce_gui_basics/application/juce_Application.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/application/juce_Application.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ArrowButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ArrowButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_Button.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_Button.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_DrawableButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_DrawableButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_HyperlinkButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_HyperlinkButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ImageButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ImageButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ShapeButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ShapeButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_TextButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_TextButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToggleButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToggleButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToolbarButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToolbarButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandID.h"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandInfo.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandInfo.h"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandManager.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandManager.h"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandTarget.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandTarget.h"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_KeyPressMappingSet.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_KeyPressMappingSet.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_CachedComponentImage.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_Component.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_Component.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_ComponentListener.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_ComponentListener.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_ComponentTraverser.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_FocusTraverser.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_FocusTraverser.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_ModalComponentManager.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_ModalComponentManager.h"
+    "../../../../JUCE/modules/juce_gui_basics/desktop/juce_Desktop.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/desktop/juce_Desktop.h"
+    "../../../../JUCE/modules/juce_gui_basics/desktop/juce_Displays.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/desktop/juce_Displays.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_AccessibilityHelpers.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_AccessibilityHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_AlertWindowHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ButtonAccessibilityHandler.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ComponentHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_CustomMouseCursorInfo.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_FocusHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_FocusRestorer.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_LookAndFeelHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_MouseInputSourceImpl.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_MouseInputSourceList.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_PointerState.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ScalingHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ScopedContentSharerImpl.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ScopedContentSharerInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ScopedMessageBoxImpl.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ScopedMessageBoxInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_StandardCachedComponentImage.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ToolbarItemDragAndDropOverlayComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_TopLevelWindowManager.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ViewportHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_WindowingHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_Drawable.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_Drawable.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableComposite.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableComposite.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableImage.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableImage.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawablePath.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawablePath.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableRectangle.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableRectangle.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableShape.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableShape.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableText.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableText.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_SVGParser.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ContentSharer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ContentSharer.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsDisplayComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsDisplayComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsList.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsList.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserListener.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooser.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooser.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooserDialogBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooserDialogBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileListComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileListComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilenameComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilenameComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilePreviewComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileSearchPathListComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileSearchPathListComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileTreeComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileTreeComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ImagePreviewComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ImagePreviewComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_CaretComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_CaretComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyboardFocusTraverser.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyboardFocusTraverser.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyListener.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyListener.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyPress.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyPress.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_ModifierKeys.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_ModifierKeys.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_SystemClipboard.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_TextEditorKeyMapper.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_TextInputTarget.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_AnimatedPosition.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_AnimatedPositionBehaviours.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_BorderedComponentBoundsConstrainer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_BorderedComponentBoundsConstrainer.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentAnimator.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentAnimator.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBoundsConstrainer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBoundsConstrainer.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBuilder.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBuilder.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentMovementWatcher.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentMovementWatcher.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ConcertinaPanel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ConcertinaPanel.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexItem.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_Grid.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_Grid.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_GridItem.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_GridItem.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_GroupComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_GroupComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_MultiDocumentPanel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_MultiDocumentPanel.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableBorderComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableBorderComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableCornerComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableCornerComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableEdgeComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableEdgeComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ScrollBar.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ScrollBar.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_SidePanel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_SidePanel.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutManager.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutManager.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutResizerBar.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutResizerBar.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableObjectResizer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableObjectResizer.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedButtonBar.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedButtonBar.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_Viewport.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_Viewport.h"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel.h"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V1.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V1.h"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V2.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V2.h"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V3.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V3.h"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V4.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V4.h"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_BurgerMenuComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_BurgerMenuComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarModel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarModel.h"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_PopupMenu.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_PopupMenu.h"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_BubbleComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_BubbleComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_DropShadower.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_DropShadower.h"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_FocusOutline.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_FocusOutline.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_ComponentDragger.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_ComponentDragger.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropContainer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropContainer.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropTarget.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_FileDragAndDropTarget.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_LassoComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseCursor.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseCursor.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseEvent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseEvent.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInactivityDetector.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInactivityDetector.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInputSource.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInputSource.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseListener.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseListener.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_SelectedItemSet.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_TextDragAndDropTarget.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_TooltipClient.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilityElement_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilityElement_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilitySharedCode_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilityTextHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilityTextHelpers_test.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_ComInterfaces_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAExpandCollapseProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAGridItemProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAGridProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAHelpers_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAInvokeProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAProviderBase_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAProviders_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIARangeValueProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIASelectionProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIATextProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAToggleProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIATransformProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAValueProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAWindowProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_WindowsUIAWrapper_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_CGMetalLayerRenderer_mac.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ContentSharer_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ContentSharer_ios.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_DragAndDrop_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_DragAndDrop_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_FileChooser_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_FileChooser_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_FileChooser_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_FileChooser_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_FileChooser_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_MainMenu_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_MouseCursor_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_MultiTouchMapper.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeMessageBox_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeMessageBox_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeMessageBox_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeMessageBox_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeMessageBox_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeModalWrapperComponent_ios.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NSViewComponentPeer_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_PerScreenDisplayLinks_mac.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ScopedDPIAwarenessDisabler.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ScopedDPIAwarenessDisabler.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ScopedThreadDPIAwarenessSetter_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ScopedWindowAssociation_linux.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_UIViewComponentPeer_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_VBlank_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_Windowing_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_Windowing_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_Windowing_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_Windowing_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_Windowing_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowsHooks_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowsHooks_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowUtils_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowUtils_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowUtils_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowUtils_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowUtils_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_XSymbols_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_XSymbols_linux.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_XWindowSystem_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_XWindowSystem_linux.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_MarkerList.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_MarkerList.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinate.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinate.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinatePositioner.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinatePositioner.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeParallelogram.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeParallelogram.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePoint.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePoint.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePointPath.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePointPath.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeRectangle.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeRectangle.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_BooleanPropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_BooleanPropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_ButtonPropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_ButtonPropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_ChoicePropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_ChoicePropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_MultiChoicePropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_MultiChoicePropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyPanel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyPanel.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_SliderPropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_SliderPropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_TextPropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_TextPropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ComboBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ComboBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ImageComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ImageComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Label.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Label.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ListBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ListBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ProgressBar.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ProgressBar.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Slider.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Slider.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableHeaderComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableHeaderComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableListBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableListBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TextEditor.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TextEditor.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Toolbar.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Toolbar.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemFactory.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemPalette.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemPalette.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TreeView.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TreeView.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_AlertWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_AlertWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_CallOutBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_CallOutBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_DialogWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_DialogWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_DocumentWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_DocumentWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_MessageBoxOptions.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_MessageBoxOptions.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_NativeMessageBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_NativeMessageBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_NativeScaleFactorNotifier.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_NativeScaleFactorNotifier.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ResizableWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ResizableWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ScopedMessageBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ScopedMessageBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ThreadWithProgressWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ThreadWithProgressWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_TooltipWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_TooltipWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_TopLevelWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_TopLevelWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_VBlankAttachment.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_VBlankAttachment.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_WindowUtils.h"
+    "../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.mm"
+    "../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeDocument.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeDocument.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeEditorComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeEditorComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeTokeniser.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniser.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniser.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniserFunctions.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_LuaCodeTokeniser.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_LuaCodeTokeniser.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_XMLCodeTokeniser.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_XMLCodeTokeniser.h"
+    "../../../../JUCE/modules/juce_gui_extra/detail/juce_WebControlRelayEvents.h"
+    "../../../../JUCE/modules/juce_gui_extra/documents/juce_FileBasedDocument.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/documents/juce_FileBasedDocument.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_ActiveXControlComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_AndroidViewComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_HWNDComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_NSViewComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_UIViewComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_XEmbedComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_AnimatedAppComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_AnimatedAppComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_AppleRemote.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_BubbleMessageComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_BubbleMessageComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_ColourSelector.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_ColourSelector.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_KeyMappingEditorComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_KeyMappingEditorComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_LiveConstantEditor.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_LiveConstantEditor.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_PreferencesPanel.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_PreferencesPanel.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_PushNotifications.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_PushNotifications.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_RecentlyOpenedFilesList.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_RecentlyOpenedFilesList.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_SplashScreen.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_SplashScreen.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_SystemTrayIconComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_SystemTrayIconComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_WebBrowserComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_WebBrowserComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_WebControlParameterIndexReceiver.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_WebControlRelays.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_WebControlRelays.h"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_ActiveXComponent_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_AndroidViewComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_AppleRemote_mac.mm"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_HWNDComponent_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_NSViewComponent_mac.mm"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_NSViewFrameWatcher_mac.h"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_PushNotifications_android.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_PushNotifications_ios.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_PushNotifications_mac.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_SystemTrayIcon_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_SystemTrayIcon_mac.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_SystemTrayIcon_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_UIViewComponent_ios.mm"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_WebBrowserComponent_android.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_WebBrowserComponent_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_WebBrowserComponent_mac.mm"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_WebBrowserComponent_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_XEmbedComponent_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.mm"
+    "../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.h"
+    "../../../../JUCE/modules/juce_opengl/geometry/juce_Draggable3DOrientation.h"
+    "../../../../JUCE/modules/juce_opengl/geometry/juce_Matrix3D.h"
+    "../../../../JUCE/modules/juce_opengl/geometry/juce_Quaternion.h"
+    "../../../../JUCE/modules/juce_opengl/geometry/juce_Vector3D.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_android.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_ios.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_linux.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_mac.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_windows.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGLExtensions.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_gl.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_gl.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_gles2.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_gles2.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_khrplatform.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLContext.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLContext.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLFrameBuffer.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLFrameBuffer.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLGraphicsContext.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLGraphicsContext.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLHelpers.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLHelpers.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLImage.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLImage.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLPixelFormat.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLPixelFormat.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLRenderer.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLShaderProgram.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLShaderProgram.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLTexture.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLTexture.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_wgl.h"
+    "../../../../JUCE/modules/juce_opengl/utils/juce_OpenGLAppComponent.cpp"
+    "../../../../JUCE/modules/juce_opengl/utils/juce_OpenGLAppComponent.h"
+    "../../../../JUCE/modules/juce_opengl/juce_opengl.cpp"
+    "../../../../JUCE/modules/juce_opengl/juce_opengl.mm"
+    "../../../../JUCE/modules/juce_opengl/juce_opengl.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCAddress.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCAddress.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCArgument.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCArgument.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCBundle.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCBundle.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCMessage.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCMessage.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCReceiver.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCReceiver.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCSender.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCSender.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCTimeTag.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCTimeTag.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCTypes.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCTypes.h"
+    "../../../../JUCE/modules/juce_osc/juce_osc.cpp"
+    "../../../../JUCE/modules/juce_osc/juce_osc.h"
     "../../../JuceLibraryCode/AppConfig.h"
     "../../../JuceLibraryCode/include_juce_audio_basics.cpp"
     "../../../JuceLibraryCode/include_juce_audio_devices.cpp"
     "../../../JuceLibraryCode/include_juce_audio_formats.cpp"
+    "../../../JuceLibraryCode/include_juce_audio_plugin_client_ARA.cpp"
     "../../../JuceLibraryCode/include_juce_audio_plugin_client_Standalone.cpp"
-    "../../../JuceLibraryCode/include_juce_audio_plugin_client_utils.cpp"
     "../../../JuceLibraryCode/include_juce_audio_processors.cpp"
+    "../../../JuceLibraryCode/include_juce_audio_processors_ara.cpp"
+    "../../../JuceLibraryCode/include_juce_audio_processors_lv2_libs.cpp"
     "../../../JuceLibraryCode/include_juce_audio_utils.cpp"
     "../../../JuceLibraryCode/include_juce_core.cpp"
+    "../../../JuceLibraryCode/include_juce_core_CompilationTime.cpp"
     "../../../JuceLibraryCode/include_juce_data_structures.cpp"
     "../../../JuceLibraryCode/include_juce_events.cpp"
     "../../../JuceLibraryCode/include_juce_graphics.cpp"
+    "../../../JuceLibraryCode/include_juce_graphics_Harfbuzz.cpp"
     "../../../JuceLibraryCode/include_juce_gui_basics.cpp"
     "../../../JuceLibraryCode/include_juce_gui_extra.cpp"
     "../../../JuceLibraryCode/include_juce_opengl.cpp"
@@ -1643,1610 +2524,2493 @@ add_library( ${BINARY_NAME}
     "../../../JuceLibraryCode/JucePluginDefines.h"
 )
 
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/audio_play_head/juce_AudioPlayHead.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioChannelSet.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioChannelSet.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioDataConverters.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioDataConverters.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioProcessLoadMeasurer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioProcessLoadMeasurer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioSampleBuffer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_FloatVectorOperations.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/buffers/juce_FloatVectorOperations.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiBuffer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiBuffer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiFile.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiFile.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiKeyboardState.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiKeyboardState.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessage.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessage.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessageSequence.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessageSequence.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiRPN.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiRPN.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEInstrument.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEInstrument.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEMessages.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEMessages.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPENote.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPENote.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiser.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserBase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserVoice.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserVoice.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEUtils.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEUtils.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEValue.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEValue.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEZoneLayout.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEZoneLayout.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/native/juce_mac_CoreAudioLayouts.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_AudioSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_BufferingAudioSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_BufferingAudioSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ChannelRemappingAudioSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ChannelRemappingAudioSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_IIRFilterAudioSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_IIRFilterAudioSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_MemoryAudioSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_MemoryAudioSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_MixerAudioSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_MixerAudioSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_PositionableAudioSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ResamplingAudioSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ResamplingAudioSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ReverbAudioSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ReverbAudioSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ToneGeneratorAudioSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/sources/juce_ToneGeneratorAudioSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/synthesisers/juce_Synthesiser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/synthesisers/juce_Synthesiser.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_ADSR.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_Decibels.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_GenericInterpolator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_IIRFilter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_IIRFilter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_Interpolators.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_Interpolators.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_LagrangeInterpolator.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_Reverb.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_SmoothedValue.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_SmoothedValue.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/utilities/juce_WindowedSincInterpolator.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODevice.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODevice.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODeviceType.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODeviceType.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/audio_io/juce_SystemAudioVolume.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPacket.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPackets.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPBytestreamInputHandler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPConversion.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPConverters.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPDispatcher.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPFactory.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPIterator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPMidi1ToBytestreamTranslator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPMidi1ToMidi2DefaultTranslator.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPMidi1ToMidi2DefaultTranslator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPProtocols.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPReceiver.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPSysEx7.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPSysEx7.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPTests.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPU32InputHandler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPUtils.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPUtils.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPView.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPView.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiDevices.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiDevices.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiMessageCollector.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiMessageCollector.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamBuilder.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamCallback.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Definitions.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/LatencyTuner.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Oboe.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/ResultWithValue.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/StabilizedCallback.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Utilities.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Version.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AAudioLoader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AAudioLoader.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AudioStreamAAudio.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AudioStreamAAudio.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioClock.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioSourceCaller.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioSourceCaller.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioStreamBuilder.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/DataConversionFlowGraph.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/DataConversionFlowGraph.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FilterAudioStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FilterAudioStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockAdapter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockAdapter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockReader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockReader.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockWriter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockWriter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/LatencyTuner.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/MonotonicCounter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/OboeDebug.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/QuirksManager.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/QuirksManager.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceFloatCaller.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceFloatCaller.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI16Caller.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI16Caller.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/StabilizedCallback.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Trace.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Trace.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Utilities.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Version.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoBuffer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoBuffer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoController.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoController.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerBase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerIndirect.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerIndirect.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/HyperbolicCosineWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/IntegerRatio.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/IntegerRatio.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/KaiserWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/LinearResampler.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/LinearResampler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/MultiChannelResampler.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/MultiChannelResampler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResampler.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResampler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerMono.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerMono.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerStereo.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerStereo.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResampler.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResampler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResamplerStereo.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResamplerStereo.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ChannelCountConverter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ChannelCountConverter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ClipToRange.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ClipToRange.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/FlowGraphNode.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/FlowGraphNode.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ManyToMultiConverter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ManyToMultiConverter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoToMultiConverter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoToMultiConverter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToMonoConverter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToMonoConverter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/RampLinear.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/RampLinear.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SampleRateConverter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SampleRateConverter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkFloat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkFloat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI16.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI16.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI24.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI24.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceFloat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceFloat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI16.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI16.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI24.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI24.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioInputStreamOpenSLES.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioInputStreamOpenSLES.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioOutputStreamOpenSLES.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioOutputStreamOpenSLES.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamBuffered.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamBuffered.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamOpenSLES.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamOpenSLES.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/EngineOpenSLES.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/EngineOpenSLES.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OpenSLESUtilities.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OpenSLESUtilities.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OutputMixerOpenSLES.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OutputMixerOpenSLES.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/CMakeLists.txt" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/oboe/readme.md" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_android_Audio.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_android_HighPerformanceAudioHelpers.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_android_Midi.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_android_Oboe.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_android_OpenSL.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_ios_Audio.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_ios_Audio.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_linux_ALSA.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_linux_Bela.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_linux_JackAudio.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_linux_Midi.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_mac_CoreAudio.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_mac_CoreMidi.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_MidiDataConcatenator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_win32_ASIO.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_win32_DirectSound.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_win32_Midi.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/native/juce_win32_WASAPI.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioSourcePlayer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioSourcePlayer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioTransportSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioTransportSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/all.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitmath.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitreader.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitwriter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/cpu.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/crc.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/fixed.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/float.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/format.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/lpc.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/md5.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/memory.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/metadata.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/stream_encoder.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/stream_encoder_framing.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/window.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/protected/all.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/protected/stream_decoder.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/protected/stream_encoder.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitmath.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitreader.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitwriter.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/cpu.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/crc.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/fixed.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/float.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/format.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/lpc_flac.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/md5.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/memory.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_decoder.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_encoder.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_encoder_framing.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/window_flac.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/all.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/alloc.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/assert.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/callback.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/compat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/endswap.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/export.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/Flac Licence.txt" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/format.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/metadata.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/ordinals.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/stream_decoder.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/stream_encoder.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/flac/win_utf8_io.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/coupled/res_books_51.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/coupled/res_books_stereo.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/floor/floor_books.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/uncoupled/res_books_uncoupled.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/floor_all.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_8.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_11.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_16.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_44.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_8.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_16.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44p51.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44u.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_8.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_11.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_16.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_22.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_32.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44p51.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44u.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_X.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/analysis.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/backends.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/bitrate.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/bitrate.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/block.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codebook.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codebook.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codec_internal.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/envelope.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/envelope.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/floor0.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/floor1.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/highlevel.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/info.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup_data.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lpc.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lpc.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lsp.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lsp.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mapping0.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/masking.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mdct.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mdct.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/misc.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/misc.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/os.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/psy.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/psy.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/registry.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/registry.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/res0.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/scales.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/sharedbook.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/smallft.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/smallft.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/synthesis.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/vorbisenc.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/vorbisfile.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/window.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/window.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/README.md" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/bitwise.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/codec.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/config_types.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/crctable.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/framing.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/Ogg Vorbis Licence.txt" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/ogg.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/os_types.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/vorbisenc.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/vorbisfile.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_AiffAudioFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_AiffAudioFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_CoreAudioFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_CoreAudioFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_FlacAudioFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_FlacAudioFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_LAMEEncoderAudioFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_LAMEEncoderAudioFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_MP3AudioFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_MP3AudioFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_OggVorbisAudioFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_OggVorbisAudioFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_WavAudioFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_WavAudioFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_WindowsMediaAudioFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/codecs/juce_WindowsMediaAudioFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatManager.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatManager.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReader.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReaderSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReaderSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatWriter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatWriter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioSubsectionReader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_AudioSubsectionReader.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_BufferingAudioFormatReader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_BufferingAudioFormatReader.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/format/juce_MemoryMappedAudioFormatReader.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/sampler/juce_Sampler.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/sampler/juce_Sampler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AAX/juce_AAX_Modifier_Injector.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AAX/juce_AAX_Wrapper.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUBase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUBaseHelper.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUBuffer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUBuffer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUCarbonViewBase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUCarbonViewBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUCarbonViewControl.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUCarbonViewControl.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUCarbonViewDispatch.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUDispatch.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUDispatch.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUInputElement.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUInputElement.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUInputFormatConverter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUMIDIBase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUMIDIBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUOutputBase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUOutputBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUOutputElement.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUOutputElement.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUPlugInDispatch.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUPlugInDispatch.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUScopeElement.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUScopeElement.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUSilentTimeout.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUTimestampGenerator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/AUViewLocalizedStringKeys.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAtomic.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAtomicStack.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAudioChannelLayout.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAudioChannelLayout.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAUParameter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAUParameter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAAutoDisposer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CADebugMacros.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CADebugPrintf.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAException.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAHostTimeBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAMath.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAMutex.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAMutex.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CarbonEventHandler.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CarbonEventHandler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAReferenceCounted.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAStreamBasicDescription.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAStreamBasicDescription.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAThreadSafeList.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAVectorUnit.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAVectorUnit.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAVectorUnitTypes.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/CAXException.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/ComponentBase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/ComponentBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/MusicDeviceBase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/CoreAudioUtilityClasses/MusicDeviceBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/juce_AU_Wrapper.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/AU/juce_AUv3_Wrapper.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_DigiCode_Header.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_DigiCode1.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_DigiCode2.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_DigiCode3.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_MacUtilities.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_WinUtilities.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/RTAS/juce_RTAS_Wrapper.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/Standalone/juce_StandaloneFilterApp.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/Standalone/juce_StandaloneFilterWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/Unity/juce_Unity_Wrapper.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/Unity/juce_UnityPluginInterface.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_CarbonVisibility.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_CheckSettingMacros.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_CreatePluginFilter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_FakeMouseMoveGenerator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_IncludeModuleHeaders.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_IncludeSystemHeaders.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_PluginUtilities.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/utility/juce_WindowsHooks.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/VST/juce_VST_Wrapper.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/VST/juce_VST_Wrapper.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/VST/juce_VSTCallbackHandler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3_Wrapper.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_1.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_2.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_3.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_4.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_utils.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_RTAS_utils.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_utils.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST_utils.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormatManager.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormatManager.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/baseiids.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/classfactoryhelpers.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fbuffer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fbuffer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fdebug.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fdebug.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fobject.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fobject.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstreamer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstreamer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstring.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstring.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/updatehandler.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/updatehandler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/thread/include/flock.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/thread/source/flock.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/LICENSE.txt" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/README.md" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/conststringtable.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/conststringtable.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/coreiids.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/falignpop.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/falignpush.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fplatform.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fstrdefs.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ftypes.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/funknown.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/funknown.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/futils.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fvariant.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ibstream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/icloneable.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ipersistent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ipluginbase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/istringresult.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/iupdatehandler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/smartpointer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/typesizecheck.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ustring.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ustring.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/gui/iplugview.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/gui/iplugviewcontentscalesupport.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstattributes.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstaudioprocessor.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstautomationstate.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstchannelcontextinfo.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstcomponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstcontextmenu.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsteditcontroller.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstevents.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsthostapplication.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstinterappaudio.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmessage.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmidicontrollers.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmidilearn.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstnoteexpression.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstparameterchanges.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstphysicalui.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstpluginterfacesupport.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstplugview.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstprefetchablesupport.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstprocesscontext.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstrepresentation.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsttestplugprovider.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstunits.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vstpshpack4.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vstspeaker.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vsttypes.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/LICENSE.txt" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/README.md" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/memorystream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/memorystream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/pluginview.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/pluginview.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/hostclasses.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/hostclasses.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/pluginterfacesupport.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/pluginterfacesupport.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstbus.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstbus.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponentbase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponentbase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vsteditcontroller.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vsteditcontroller.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstinitiids.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstparameters.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstparameters.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstpresetfile.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstpresetfile.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/LICENSE.txt" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/README.md" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/LICENSE.txt" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/README.md" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_AU_Shared.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_AudioUnitPluginFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_AudioUnitPluginFormat.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_LADSPAPluginFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_LADSPAPluginFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_LegacyAudioParameter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3Common.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3Headers.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTCommon.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTMidiEventList.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTPluginFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTPluginFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioPluginInstance.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioPluginInstance.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessor.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessor.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorGraph.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorGraph.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorListener.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameterGroup.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameterGroup.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_GenericAudioProcessorEditor.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_GenericAudioProcessorEditor.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_PluginDescription.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/processors/juce_PluginDescription.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_KnownPluginList.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_KnownPluginList.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginDirectoryScanner.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginDirectoryScanner.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginListComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginListComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterBool.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterBool.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterChoice.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterChoice.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterFloat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterFloat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterInt.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterInt.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorParameterWithID.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorParameterWithID.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorValueTreeState.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorValueTreeState.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_ParameterAttachments.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_ParameterAttachments.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_PluginHostType.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_PluginHostType.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_RangedAudioParameter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/utilities/juce_RangedAudioParameter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDBurner.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDReader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDReader.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioAppComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioAppComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioDeviceSelectorComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioDeviceSelectorComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnail.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnail.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailCache.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailCache.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioVisualiserComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioVisualiserComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_BluetoothMidiDevicePairingDialogue.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_MidiKeyboardComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/gui/juce_MidiKeyboardComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/native/juce_android_BluetoothMidiDevicePairingDialogue.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/native/juce_ios_BluetoothMidiDevicePairingDialogue.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/native/juce_linux_AudioCDReader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/native/juce_linux_BluetoothMidiDevicePairingDialogue.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/native/juce_mac_AudioCDBurner.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/native/juce_mac_AudioCDReader.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/native/juce_mac_BluetoothMidiDevicePairingDialogue.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/native/juce_win_BluetoothMidiDevicePairingDialogue.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/native/juce_win32_AudioCDBurner.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/native/juce_win32_AudioCDReader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/players/juce_AudioProcessorPlayer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/players/juce_AudioProcessorPlayer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/players/juce_SoundPlayer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/players/juce_SoundPlayer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_AbstractFifo.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_AbstractFifo.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_Array.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_ArrayAllocationBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_ArrayBase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_ArrayBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_DynamicObject.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_DynamicObject.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_ElementComparator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_HashMap.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_HashMap_test.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_LinkedListPointer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_ListenerList.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_NamedValueSet.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_NamedValueSet.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_OwnedArray.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_OwnedArray.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_PropertySet.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_PropertySet.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_ReferenceCountedArray.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_ReferenceCountedArray.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_ScopedValueSetter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_SortedSet.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_SparseSet.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_SparseSet.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_Variant.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/containers/juce_Variant.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_DirectoryIterator.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_DirectoryIterator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_File.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_File.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_FileFilter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_FileFilter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_FileInputStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_FileInputStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_FileOutputStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_FileOutputStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_FileSearchPath.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_FileSearchPath.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_MemoryMappedFile.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_RangedDirectoryIterator.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_RangedDirectoryIterator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_TemporaryFile.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_TemporaryFile.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_WildcardFileFilter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/files/juce_WildcardFileFilter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/javascript/juce_Javascript.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/javascript/juce_Javascript.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/javascript/juce_JSON.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/javascript/juce_JSON.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/logging/juce_FileLogger.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/logging/juce_FileLogger.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/logging/juce_Logger.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/logging/juce_Logger.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/maths/juce_BigInteger.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/maths/juce_BigInteger.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/maths/juce_Expression.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/maths/juce_Expression.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/maths/juce_MathsFunctions.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/maths/juce_NormalisableRange.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/maths/juce_Random.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/maths/juce_Random.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/maths/juce_Range.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/maths/juce_StatisticsAccumulator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_AllocationHooks.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_AllocationHooks.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_Atomic.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_ByteOrder.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_ContainerDeletePolicy.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_HeapBlock.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_HeavyweightLeakedObjectDetector.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_LeakedObjectDetector.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_Memory.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_MemoryBlock.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_MemoryBlock.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_OptionalScopedPointer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_ReferenceCountedObject.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_ScopedPointer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_SharedResourcePointer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_Singleton.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/memory/juce_WeakReference.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/misc/juce_ConsoleApplication.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/misc/juce_ConsoleApplication.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/misc/juce_Result.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/misc/juce_Result.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/misc/juce_RuntimePermissions.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/misc/juce_RuntimePermissions.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/misc/juce_Uuid.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/misc/juce_Uuid.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/misc/juce_WindowsRegistry.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/java/README.txt" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_android_Files.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_android_JNIHelpers.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_android_JNIHelpers.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_android_Misc.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_android_Network.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_android_RuntimePermissions.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_android_SystemStats.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_android_Threads.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_BasicNativeHeaders.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_curl_Network.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_linux_CommonFile.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_linux_Files.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_linux_Network.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_linux_SystemStats.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_linux_Threads.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_mac_ClangBugWorkaround.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_mac_Files.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_mac_Network.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_mac_Strings.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_mac_SystemStats.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_mac_Threads.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_osx_ObjCHelpers.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_posix_IPAddress.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_posix_NamedPipe.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_posix_SharedCode.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_wasm_SystemStats.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_win32_ComSmartPtr.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_win32_Files.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_win32_Network.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_win32_Registry.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_win32_SystemStats.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/native/juce_win32_Threads.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_IPAddress.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_IPAddress.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_MACAddress.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_MACAddress.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_NamedPipe.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_NamedPipe.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_Socket.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_Socket.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_URL.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_URL.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_WebInputStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/network/juce_WebInputStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_BufferedInputStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_BufferedInputStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_FileInputSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_FileInputSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_InputSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_InputStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_InputStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_MemoryInputStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_MemoryInputStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_MemoryOutputStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_MemoryOutputStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_OutputStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_OutputStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_SubregionStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_SubregionStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_URLInputSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/streams/juce_URLInputSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/system/juce_CompilerSupport.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/system/juce_CompilerWarnings.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/system/juce_PlatformDefs.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/system/juce_StandardHeader.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/system/juce_SystemStats.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/system/juce_SystemStats.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/system/juce_TargetPlatform.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_Base64.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_Base64.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_CharacterFunctions.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_CharacterFunctions.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_CharPointer_ASCII.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF8.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF16.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF32.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_Identifier.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_Identifier.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_LocalisedStrings.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_LocalisedStrings.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_NewLine.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_String.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_String.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_StringArray.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_StringArray.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_StringPairArray.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_StringPairArray.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_StringPool.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_StringPool.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_StringRef.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_TextDiff.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/text/juce_TextDiff.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_ChildProcess.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_ChildProcess.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_CriticalSection.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_DynamicLibrary.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_HighResolutionTimer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_HighResolutionTimer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_InterProcessLock.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_Process.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_ReadWriteLock.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_ReadWriteLock.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_ScopedLock.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_ScopedReadLock.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_ScopedWriteLock.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_SpinLock.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_Thread.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_Thread.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_ThreadLocalValue.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_ThreadPool.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_ThreadPool.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_TimeSliceThread.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_TimeSliceThread.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_WaitableEvent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/threads/juce_WaitableEvent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/time/juce_PerformanceCounter.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/time/juce_PerformanceCounter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/time/juce_RelativeTime.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/time/juce_RelativeTime.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/time/juce_Time.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/time/juce_Time.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTest.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTest.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTestCategories.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/xml/juce_XmlDocument.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/xml/juce_XmlDocument.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/xml/juce_XmlElement.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/xml/juce_XmlElement.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/adler32.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/compress.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/crc32.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/crc32.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/deflate.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/deflate.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/infback.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/inffast.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/inffast.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/inffixed.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/inflate.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/inflate.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/inftrees.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/inftrees.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/trees.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/trees.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/uncompr.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/zconf.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/zconf.in.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/zlib.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/zutil.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/zlib/zutil.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/juce_GZIPCompressorOutputStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/juce_GZIPCompressorOutputStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/juce_GZIPDecompressorInputStream.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/juce_GZIPDecompressorInputStream.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/juce_ZipFile.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/zip/juce_ZipFile.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/juce_core.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/juce_core.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_core/juce_core.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/app_properties/juce_ApplicationProperties.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/app_properties/juce_ApplicationProperties.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/app_properties/juce_PropertiesFile.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/app_properties/juce_PropertiesFile.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoableAction.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoManager.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoManager.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/values/juce_CachedValue.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/values/juce_CachedValue.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/values/juce_Value.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/values/juce_Value.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueTree.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueTree.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreeSynchroniser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreeSynchroniser.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueWithDefault.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/values/juce_ValueWithDefault.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/juce_data_structures.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/juce_data_structures.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_data_structures/juce_data_structures.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/broadcasters/juce_ActionBroadcaster.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/broadcasters/juce_ActionBroadcaster.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/broadcasters/juce_ActionListener.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/broadcasters/juce_AsyncUpdater.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/broadcasters/juce_AsyncUpdater.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeBroadcaster.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeBroadcaster.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeListener.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/interprocess/juce_ConnectedChildProcess.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/interprocess/juce_ConnectedChildProcess.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnection.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnection.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnectionServer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnectionServer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/interprocess/juce_NetworkServiceDiscovery.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/interprocess/juce_NetworkServiceDiscovery.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_ApplicationBase.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_ApplicationBase.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_CallbackMessage.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_DeletedAtShutdown.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_DeletedAtShutdown.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_Initialisation.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_Message.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_MessageListener.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_MessageListener.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_MessageManager.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_MessageManager.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_MountedVolumeListChangeDetector.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/messages/juce_NotificationType.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/native/juce_android_Messaging.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/native/juce_ios_MessageManager.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/native/juce_linux_EventLoop.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/native/juce_linux_Messaging.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/native/juce_mac_MessageManager.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/native/juce_osx_MessageQueue.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/native/juce_win32_HiddenMessageWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/native/juce_win32_Messaging.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/native/juce_win32_WinRTWrapper.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/native/juce_win32_WinRTWrapper.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/timers/juce_MultiTimer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/timers/juce_MultiTimer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/timers/juce_Timer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/timers/juce_Timer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/juce_events.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/juce_events.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_events/juce_events.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/colour/juce_Colour.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/colour/juce_Colour.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/colour/juce_ColourGradient.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/colour/juce_ColourGradient.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/colour/juce_Colours.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/colour/juce_Colours.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/colour/juce_FillType.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/colour/juce_FillType.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/colour/juce_PixelFormats.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/contexts/juce_GraphicsContext.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/contexts/juce_GraphicsContext.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsContext.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsPostScriptRenderer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsPostScriptRenderer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsSoftwareRenderer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsSoftwareRenderer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/effects/juce_DropShadowEffect.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/effects/juce_DropShadowEffect.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/effects/juce_GlowEffect.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/effects/juce_GlowEffect.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/effects/juce_ImageEffectFilter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_AttributedString.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_AttributedString.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_CustomTypeface.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_CustomTypeface.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_Font.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_Font.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_GlyphArrangement.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_GlyphArrangement.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_TextLayout.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_TextLayout.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_Typeface.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/fonts/juce_Typeface.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_AffineTransform.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_AffineTransform.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_BorderSize.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_EdgeTable.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_EdgeTable.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_Line.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_Parallelogram.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_Path.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_Path.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_PathIterator.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_PathIterator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_PathStrokeType.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_PathStrokeType.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_Point.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_Rectangle.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/geometry/juce_RectangleList.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/cderror.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/changes to libjpeg for JUCE.txt" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcapimin.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcapistd.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jccoefct.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jccolor.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcdctmgr.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jchuff.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jchuff.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcinit.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmainct.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmarker.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmaster.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcomapi.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jconfig.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcparam.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcphuff.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcprepct.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcsample.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jctrans.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdapimin.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdapistd.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdatasrc.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdcoefct.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdcolor.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdct.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jddctmgr.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdhuff.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdhuff.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdinput.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmainct.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmarker.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmaster.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmerge.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdphuff.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdpostct.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdsample.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdtrans.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jerror.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jerror.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctflt.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctfst.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctint.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctflt.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctfst.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctint.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctred.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jinclude.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemmgr.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemnobs.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemsys.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmorecfg.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jpegint.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jpeglib.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jquant1.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jquant2.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jutils.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jversion.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/transupp.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/jpglib/transupp.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/libpng_readme.txt" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/png.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/png.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngconf.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngdebug.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngerror.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngget.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pnginfo.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngmem.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngpread.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngpriv.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngread.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrio.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrtran.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrutil.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngset.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngstruct.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngtrans.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwio.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwrite.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwtran.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwutil.c" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/juce_GIFLoader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/juce_JPEGLoader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/image_formats/juce_PNGLoader.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/images/juce_Image.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/images/juce_Image.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/images/juce_ImageCache.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/images/juce_ImageCache.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/images/juce_ImageConvolutionKernel.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/images/juce_ImageConvolutionKernel.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/images/juce_ImageFileFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/images/juce_ImageFileFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_android_Fonts.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_android_GraphicsContext.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_android_IconHelpers.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_freetype_Fonts.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_linux_Fonts.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_linux_IconHelpers.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_mac_CoreGraphicsContext.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_mac_CoreGraphicsContext.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_mac_CoreGraphicsHelpers.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_mac_Fonts.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_mac_IconHelpers.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_RenderingHelpers.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_win32_Direct2DGraphicsContext.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_win32_Direct2DGraphicsContext.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_win32_DirectWriteTypeface.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_win32_DirectWriteTypeLayout.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_win32_Fonts.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/native/juce_win32_IconHelpers.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/placement/juce_Justification.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/placement/juce_RectanglePlacement.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/placement/juce_RectanglePlacement.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/juce_graphics.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/juce_graphics.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_graphics/juce_graphics.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/application/juce_Application.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/application/juce_Application.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ArrowButton.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ArrowButton.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_Button.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_Button.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_DrawableButton.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_DrawableButton.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_HyperlinkButton.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_HyperlinkButton.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ImageButton.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ImageButton.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ShapeButton.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ShapeButton.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_TextButton.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_TextButton.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToggleButton.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToggleButton.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToolbarButton.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToolbarButton.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandID.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandInfo.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandInfo.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandManager.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandManager.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandTarget.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandTarget.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/commands/juce_KeyPressMappingSet.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/commands/juce_KeyPressMappingSet.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/components/juce_CachedComponentImage.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/components/juce_Component.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/components/juce_Component.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/components/juce_ComponentListener.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/components/juce_ComponentListener.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/components/juce_ModalComponentManager.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/components/juce_ModalComponentManager.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/desktop/juce_Desktop.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/desktop/juce_Desktop.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/desktop/juce_Displays.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/desktop/juce_Displays.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_Drawable.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_Drawable.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableComposite.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableComposite.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableImage.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableImage.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawablePath.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawablePath.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableRectangle.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableRectangle.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableShape.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableShape.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableText.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableText.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/drawables/juce_SVGParser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ContentSharer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ContentSharer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsDisplayComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsDisplayComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsList.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsList.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserListener.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooser.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooserDialogBox.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooserDialogBox.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileListComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileListComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilenameComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilenameComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilePreviewComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileSearchPathListComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileSearchPathListComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileTreeComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileTreeComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ImagePreviewComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ImagePreviewComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_CaretComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_CaretComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyboardFocusTraverser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyboardFocusTraverser.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyListener.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyListener.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyPress.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyPress.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_ModifierKeys.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_ModifierKeys.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_SystemClipboard.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_TextEditorKeyMapper.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/keyboard/juce_TextInputTarget.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_AnimatedPosition.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_AnimatedPositionBehaviours.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentAnimator.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentAnimator.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBoundsConstrainer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBoundsConstrainer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBuilder.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBuilder.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentMovementWatcher.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentMovementWatcher.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ConcertinaPanel.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ConcertinaPanel.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexBox.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexBox.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexItem.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_Grid.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_Grid.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_GridItem.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_GridItem.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_GroupComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_GroupComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_MultiDocumentPanel.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_MultiDocumentPanel.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableBorderComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableBorderComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableCornerComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableCornerComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableEdgeComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableEdgeComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ScrollBar.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_ScrollBar.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_SidePanel.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_SidePanel.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutManager.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutManager.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutResizerBar.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutResizerBar.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableObjectResizer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableObjectResizer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedButtonBar.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedButtonBar.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_Viewport.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/layout/juce_Viewport.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V1.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V1.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V2.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V2.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V3.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V3.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V4.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V4.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/menus/juce_BurgerMenuComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/menus/juce_BurgerMenuComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarModel.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarModel.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/menus/juce_PopupMenu.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/menus/juce_PopupMenu.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/misc/juce_BubbleComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/misc/juce_BubbleComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/misc/juce_DropShadower.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/misc/juce_DropShadower.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/misc/juce_JUCESplashScreen.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/misc/juce_JUCESplashScreen.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_ComponentDragger.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_ComponentDragger.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropContainer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropContainer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropTarget.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_FileDragAndDropTarget.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_LassoComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseCursor.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseCursor.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseEvent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseEvent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInactivityDetector.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInactivityDetector.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInputSource.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInputSource.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseListener.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseListener.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_SelectedItemSet.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_TextDragAndDropTarget.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/mouse/juce_TooltipClient.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/x11/juce_linux_X11_DragAndDrop.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/x11/juce_linux_X11_Symbols.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/x11/juce_linux_X11_Symbols.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/x11/juce_linux_XWindowSystem.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/x11/juce_linux_XWindowSystem.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_android_ContentSharer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_android_FileChooser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_android_Windowing.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_common_MimeTypes.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_ios_ContentSharer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_ios_FileChooser.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_ios_UIViewComponentPeer.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_ios_Windowing.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_linux_FileChooser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_linux_Windowing.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_mac_FileChooser.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_mac_MainMenu.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_mac_MouseCursor.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_mac_NSViewComponentPeer.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_mac_Windowing.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_MultiTouchMapper.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_win32_DragAndDrop.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_win32_FileChooser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_win32_ScopedThreadDPIAwarenessSetter.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/native/juce_win32_Windowing.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_MarkerList.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_MarkerList.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinate.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinate.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinatePositioner.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinatePositioner.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeParallelogram.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeParallelogram.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePoint.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePoint.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePointPath.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePointPath.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeRectangle.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeRectangle.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_BooleanPropertyComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_BooleanPropertyComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_ButtonPropertyComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_ButtonPropertyComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_ChoicePropertyComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_ChoicePropertyComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_MultiChoicePropertyComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_MultiChoicePropertyComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyPanel.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyPanel.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_SliderPropertyComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_SliderPropertyComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_TextPropertyComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/properties/juce_TextPropertyComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ComboBox.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ComboBox.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ImageComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ImageComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Label.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Label.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ListBox.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ListBox.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ProgressBar.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ProgressBar.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Slider.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Slider.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableHeaderComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableHeaderComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableListBox.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableListBox.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TextEditor.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TextEditor.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Toolbar.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_Toolbar.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemFactory.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemPalette.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemPalette.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TreeView.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/widgets/juce_TreeView.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_AlertWindow.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_AlertWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_CallOutBox.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_CallOutBox.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_DialogWindow.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_DialogWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_DocumentWindow.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_DocumentWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_NativeMessageBox.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ResizableWindow.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ResizableWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ThreadWithProgressWindow.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_ThreadWithProgressWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_TooltipWindow.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_TooltipWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_TopLevelWindow.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/windows/juce_TopLevelWindow.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeDocument.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeDocument.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeEditorComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeEditorComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeTokeniser.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniser.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniserFunctions.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_LuaCodeTokeniser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_LuaCodeTokeniser.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_XMLCodeTokeniser.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/code_editor/juce_XMLCodeTokeniser.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/documents/juce_FileBasedDocument.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/documents/juce_FileBasedDocument.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_ActiveXControlComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_AndroidViewComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_HWNDComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_NSViewComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_ScopedDPIAwarenessDisabler.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_UIViewComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/embedding/juce_XEmbedComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_AnimatedAppComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_AnimatedAppComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_AppleRemote.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_BubbleMessageComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_BubbleMessageComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_ColourSelector.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_ColourSelector.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_KeyMappingEditorComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_KeyMappingEditorComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_LiveConstantEditor.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_LiveConstantEditor.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_PreferencesPanel.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_PreferencesPanel.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_PushNotifications.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_PushNotifications.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_RecentlyOpenedFilesList.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_RecentlyOpenedFilesList.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_SplashScreen.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_SplashScreen.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_SystemTrayIconComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_SystemTrayIconComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/misc/juce_WebBrowserComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_android_PushNotifications.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_android_WebBrowserComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_AndroidViewComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_ios_PushNotifications.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_ios_UIViewComponent.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_linux_X11_SystemTrayIcon.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_linux_X11_WebBrowserComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_linux_XEmbedComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_AppleRemote.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_CarbonViewWrapperComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_NSViewComponent.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_PushNotifications.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_SystemTrayIcon.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_mac_WebBrowserComponent.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_win32_ActiveXComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_win32_HWNDComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_win32_SystemTrayIcon.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/native/juce_win32_WebBrowserComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/geometry/juce_Draggable3DOrientation.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/geometry/juce_Matrix3D.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/geometry/juce_Quaternion.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/geometry/juce_Vector3D.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/native/juce_MissingGLDefinitions.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_android.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_ios.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_linux_X11.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_osx.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_win32.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/native/juce_OpenGLExtensions.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLContext.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLContext.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLFrameBuffer.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLFrameBuffer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLGraphicsContext.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLGraphicsContext.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLHelpers.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLHelpers.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLImage.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLImage.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLPixelFormat.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLPixelFormat.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLRenderer.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLShaderProgram.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLShaderProgram.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLTexture.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLTexture.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/utils/juce_OpenGLAppComponent.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/utils/juce_OpenGLAppComponent.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/juce_opengl.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/juce_opengl.mm" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_opengl/juce_opengl.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCAddress.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCAddress.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCArgument.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCArgument.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCBundle.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCBundle.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCMessage.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCMessage.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCReceiver.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCReceiver.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCSender.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCSender.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCTimeTag.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCTimeTag.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCTypes.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/osc/juce_OSCTypes.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/juce_osc.cpp" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../../../../JUCE/modules/juce_osc/juce_osc.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../JuceLibraryCode/AppConfig.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../JuceLibraryCode/JuceHeader.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-set_source_files_properties("../../../JuceLibraryCode/JucePluginDefines.h" PROPERTIES HEADER_FILE_ONLY TRUE)
-
-target_compile_options( ${BINARY_NAME} PRIVATE "-fsigned-char" "-I" "/usr/local/include/" "-DNVOICES=NUM_VOICES" "-DFAUSTFLOAT=float" )
+set_source_files_properties(
+    "../../../EchoMatrixCustomEditor.h"
+    "../../../../JUCE/modules/juce_audio_basics/audio_play_head/juce_AudioPlayHead.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/audio_play_head/juce_AudioPlayHead.h"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioChannelSet.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioChannelSet.h"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioDataConverters.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioDataConverters.h"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioProcessLoadMeasurer.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioProcessLoadMeasurer.h"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_AudioSampleBuffer.h"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_FloatVectorOperations.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/buffers/juce_FloatVectorOperations.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMP.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMP_test.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPacket.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPackets.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPBytesOnGroup.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPConversion.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPConverters.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPDeviceInfo.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPDispatcher.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPFactory.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPIterator.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPIterator.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPMidi1ToBytestreamTranslator.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPMidi1ToMidi2DefaultTranslator.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPMidi1ToMidi2DefaultTranslator.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPProtocols.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPReceiver.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPSysEx7.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPSysEx7.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPUtils.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPUtils.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPView.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/ump/juce_UMPView.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiBuffer.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiBuffer.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiDataConcatenator.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiFile.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiFile.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiKeyboardState.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiKeyboardState.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessage.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessage.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessageSequence.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiMessageSequence.h"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiRPN.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/midi/juce_MidiRPN.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEInstrument.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEInstrument.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEMessages.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEMessages.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPENote.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPENote.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiser.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiser.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserBase.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserBase.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserVoice.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPESynthesiserVoice.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEUtils.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEUtils.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEValue.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEValue.h"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEZoneLayout.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/mpe/juce_MPEZoneLayout.h"
+    "../../../../JUCE/modules/juce_audio_basics/native/juce_AudioWorkgroup_mac.h"
+    "../../../../JUCE/modules/juce_audio_basics/native/juce_CoreAudioLayouts_mac.h"
+    "../../../../JUCE/modules/juce_audio_basics/native/juce_CoreAudioTimeConversions_mac.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_AudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_BufferingAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_BufferingAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ChannelRemappingAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ChannelRemappingAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_IIRFilterAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_IIRFilterAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_MemoryAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_MemoryAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_MixerAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_MixerAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_PositionableAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_PositionableAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ResamplingAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ResamplingAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ReverbAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ReverbAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ToneGeneratorAudioSource.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/sources/juce_ToneGeneratorAudioSource.h"
+    "../../../../JUCE/modules/juce_audio_basics/synthesisers/juce_Synthesiser.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/synthesisers/juce_Synthesiser.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_ADSR.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_ADSR_test.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_AudioWorkgroup.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_AudioWorkgroup.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_Decibels.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_GenericInterpolator.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_IIRFilter.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_IIRFilter.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_Interpolators.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_Interpolators.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_LagrangeInterpolator.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_Reverb.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_SmoothedValue.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_SmoothedValue.h"
+    "../../../../JUCE/modules/juce_audio_basics/utilities/juce_WindowedSincInterpolator.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.cpp"
+    "../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.mm"
+    "../../../../JUCE/modules/juce_audio_basics/juce_audio_basics.h"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.h"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODevice.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODevice.h"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODeviceType.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_AudioIODeviceType.h"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_SampleRateHelpers.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/audio_io/juce_SystemAudioVolume.h"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPBytestreamInputHandler.h"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/ump/juce_UMPU32InputHandler.h"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiDevices.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiDevices.h"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiMessageCollector.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/midi_io/juce_MidiMessageCollector.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStream.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamBase.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamBuilder.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamCallback.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Definitions.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/FifoBuffer.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/FifoControllerBase.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/FullDuplexStream.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/LatencyTuner.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Oboe.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/OboeExtensions.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/ResultWithValue.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/StabilizedCallback.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Utilities.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/include/oboe/Version.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AAudioExtensions.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AAudioLoader.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AAudioLoader.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AudioStreamAAudio.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/aaudio/AudioStreamAAudio.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AdpfWrapper.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AdpfWrapper.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioClock.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioSourceCaller.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioSourceCaller.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioStream.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/AudioStreamBuilder.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/DataConversionFlowGraph.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/DataConversionFlowGraph.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FilterAudioStream.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FilterAudioStream.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockAdapter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockAdapter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockReader.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockReader.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockWriter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/FixedBlockWriter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/LatencyTuner.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/MonotonicCounter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/OboeDebug.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/OboeExtensions.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/QuirksManager.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/QuirksManager.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/README.md"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceFloatCaller.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceFloatCaller.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI16Caller.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI16Caller.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI24Caller.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI24Caller.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI32Caller.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/SourceI32Caller.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/StabilizedCallback.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Trace.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Trace.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Utilities.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/common/Version.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoBuffer.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoController.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoController.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerBase.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerIndirect.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/fifo/FifoControllerIndirect.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/HyperbolicCosineWindow.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/IntegerRatio.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/IntegerRatio.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/KaiserWindow.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/LinearResampler.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/LinearResampler.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/MultiChannelResampler.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/MultiChannelResampler.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResampler.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResampler.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerMono.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerMono.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerStereo.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/PolyphaseResamplerStereo.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/README.md"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/ResamplerDefinitions.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResampler.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResampler.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResamplerStereo.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/resampler/SincResamplerStereo.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ChannelCountConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ChannelCountConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ClipToRange.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ClipToRange.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/FlowGraphNode.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/FlowGraphNode.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/FlowgraphUtilities.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/Limiter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/Limiter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ManyToMultiConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/ManyToMultiConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoBlend.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoBlend.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoToMultiConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MonoToMultiConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToManyConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToManyConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToMonoConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/MultiToMonoConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/RampLinear.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/RampLinear.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SampleRateConverter.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SampleRateConverter.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkFloat.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkFloat.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI16.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI16.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI24.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI24.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI32.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SinkI32.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceFloat.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceFloat.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI16.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI16.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI24.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI24.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI32.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/flowgraph/SourceI32.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioInputStreamOpenSLES.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioInputStreamOpenSLES.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioOutputStreamOpenSLES.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioOutputStreamOpenSLES.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamBuffered.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamBuffered.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamOpenSLES.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/AudioStreamOpenSLES.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/EngineOpenSLES.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/EngineOpenSLES.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OpenSLESUtilities.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OpenSLESUtilities.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OutputMixerOpenSLES.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/src/opensles/OutputMixerOpenSLES.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/CMakeLists.txt"
+    "../../../../JUCE/modules/juce_audio_devices/native/oboe/README.md"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_ALSA_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_ASIO_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Audio_android.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Audio_ios.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Audio_ios.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Bela_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_CoreAudio_mac.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_CoreMidi_mac.mm"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_DirectSound_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_HighPerformanceAudioHelpers_android.h"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_JackAudio_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Midi_android.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Midi_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Midi_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_Oboe_android.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_OpenSL_android.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/native/juce_WASAPI_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioSourcePlayer.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioSourcePlayer.h"
+    "../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioTransportSource.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/sources/juce_AudioTransportSource.h"
+    "../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.cpp"
+    "../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.mm"
+    "../../../../JUCE/modules/juce_audio_devices/juce_audio_devices.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/deduplication/bitreader_read_rice_signed_block.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/deduplication/lpc_compute_autocorrelation_intrin.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/deduplication/lpc_compute_autocorrelation_intrin_neon.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitmath.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitreader.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/bitwriter.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/cpu.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/crc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/fixed.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/float.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/format.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/lpc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/md5.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/memory.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/stream_encoder.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/stream_encoder_framing.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/private/window.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/protected/stream_decoder.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/include/protected/stream_encoder.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitmath.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitreader.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/bitwriter.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/cpu.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/crc.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/fixed.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/float.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/format.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/lpc_flac.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/lpc_intrin_neon.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/md5.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/memory.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_decoder.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_encoder.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/stream_encoder_framing.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/libFLAC/window_flac.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/all.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/alloc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/assert.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/callback.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/compat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/endswap.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/export.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/Flac Licence.txt"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/format.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/JUCE_CHANGES.txt"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/metadata.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/ordinals.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/private.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/stream_decoder.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/flac/stream_encoder.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/coupled/res_books_51.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/coupled/res_books_stereo.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/floor/floor_books.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/books/uncoupled/res_books_uncoupled.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/floor_all.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_8.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_11.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_16.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/psych_44.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_8.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_16.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44p51.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/residue_44u.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_8.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_11.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_16.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_22.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_32.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44p51.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_44u.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/modes/setup_X.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/analysis.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/backends.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/bitrate.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/bitrate.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/block.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codebook.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codebook.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/codec_internal.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/envelope.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/envelope.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/floor0.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/floor1.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/highlevel.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/info.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lookup_data.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lpc.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lpc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lsp.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lsp.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mapping0.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/masking.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mdct.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/mdct.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/misc.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/misc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/os.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/psy.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/psy.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/registry.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/registry.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/res0.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/scales.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/sharedbook.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/smallft.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/smallft.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/synthesis.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/vorbisenc.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/vorbisfile.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/window.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/window.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/README.md"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/bitwise.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/codec.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/config_types.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/crctable.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/framing.c"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/Ogg Vorbis Licence.txt"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/ogg.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/os_types.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/vorbisenc.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/oggvorbis/vorbisfile.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_AiffAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_AiffAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_CoreAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_CoreAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_FlacAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_FlacAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_LAMEEncoderAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_LAMEEncoderAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_MP3AudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_MP3AudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_OggVorbisAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_OggVorbisAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_WavAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_WavAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_WindowsMediaAudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/codecs/juce_WindowsMediaAudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_ARAAudioReaders.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_ARAAudioReaders.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormat.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatManager.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatManager.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReader.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReader.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReaderSource.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatReaderSource.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatWriter.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioFormatWriter.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioSubsectionReader.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_AudioSubsectionReader.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_BufferingAudioFormatReader.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_BufferingAudioFormatReader.h"
+    "../../../../JUCE/modules/juce_audio_formats/format/juce_MemoryMappedAudioFormatReader.h"
+    "../../../../JUCE/modules/juce_audio_formats/sampler/juce_Sampler.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/sampler/juce_Sampler.h"
+    "../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.cpp"
+    "../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.mm"
+    "../../../../JUCE/modules/juce_audio_formats/juce_audio_formats.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfassert.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfbaseapi.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfbasetypes.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfcheckm.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfextras.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/ACFPtr.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfresult.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfuids.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/acfunknown.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/CACFClassFactory.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/CACFClassFactory.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/CACFUnknown.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/ConstACFPtr.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/defineacfuid.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/ACF/initacfuid.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Assert.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Atomic.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Callbacks.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CArrayDataBuffer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CAtomicQueue.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CAutoreleasePool.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CBinaryDisplayDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CBinaryTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CChunkDataParser.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CDecibelDisplayDelegateDecorator.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CEffectDirectData.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CEffectGUI.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CEffectParameters.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CHostProcessor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CHostServices.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CLinearTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CLogTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CMutex.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CNumberDisplayDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CommonConversions.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CPacketDispatcher.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CParameter.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CParameterManager.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CPercentDisplayDelegateDecorator.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CPieceWiseLinearTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CRangeTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CSessionDocumentClient.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CStateDisplayDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CStateTaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CString.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CStringDataBuffer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CStringDisplayDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CTaskAgent.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CUnitDisplayDelegateDecorator.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_CUnitPrefixDisplayDelegateDecorator.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_EndianSwap.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Enums.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_EnvironmentUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Errors.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Exception.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Exports.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_GUITypes.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFAutomationDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFCollection.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFComponentDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFController.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFDataBuffer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFDescriptionHost.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFEffectDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFEffectDirectData.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFEffectGUI.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFEffectParameters.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFFeatureInfo.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFHostProcessor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFHostProcessorDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFHostServices.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFPageTable.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFPageTableController.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFPrivateDataAccess.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFPropertyMap.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFSessionDocument.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFSessionDocumentClient.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFTask.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFTaskAgent.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFTransport.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFTransportControl.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IACFViewContainer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IAutomationDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ICollection.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IComponentDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IContainer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IController.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDataBuffer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDataBufferWrapper.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDescriptionHost.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDisplayDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDisplayDelegateDecorator.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IDma.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IEffectDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IEffectDirectData.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IEffectGUI.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IEffectParameters.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IFeatureInfo.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IHostProcessor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IHostProcessorDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IHostServices.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IMIDINode.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Init.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IPageTable.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IParameter.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IPointerQueue.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IPrivateDataAccess.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IPropertyMap.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ISessionDocument.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ISessionDocumentClient.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IString.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ITaperDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ITask.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ITaskAgent.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_ITransport.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_IViewContainer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_MIDIUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_PageTableUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_PopStructAlignment.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_PostStructAlignmentHelper.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_PreStructAlignmentHelper.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Properties.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Push2ByteStructAlignment.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Push4ByteStructAlignment.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Push8ByteStructAlignment.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_SessionDocumentTypes.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_SliderConversions.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_StringUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_StringUtilities.hpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_TransportTypes.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_UIDs.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_UtilsNative.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VAutomationDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VCollection.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VComponentDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VController.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VDataBufferWrapper.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VDescriptionHost.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VEffectDescriptor.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_Version.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VFeatureInfo.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VHostProcessorDelegate.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VHostServices.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VPageTable.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VPrivateDataAccess.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VPropertyMap.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VSessionDocument.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VTask.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VTransport.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Interfaces/AAX_VViewContainer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CACFUnknown.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CAutoreleasePool.Win.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CChunkDataParser.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CEffectDirectData.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CEffectGUI.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CEffectParameters.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CHostProcessor.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CHostServices.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CMutex.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CommonConversions.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CPacketDispatcher.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CParameter.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CParameterManager.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CString.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_CUIDs.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_IEffectDirectData.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_IEffectGUI.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_IEffectParameters.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_IHostProcessor.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_Init.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_Properties.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_SliderConversions.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VAutomationDelegate.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VCollection.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VComponentDescriptor.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VController.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VDescriptionHost.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VEffectDescriptor.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VFeatureInfo.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VHostProcessorDelegate.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VHostServices.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VPageTable.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VPrivateDataAccess.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VPropertyMap.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VTransport.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/Libs/AAXLibrary/source/AAX_VViewContainer.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/SDK/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AAX/juce_AAX_Modifier_Injector.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBuffer.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBuffer.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBufferAllocator.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AudioUnitSDK.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUEffectBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUEffectBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUInputElement.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUInputElement.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUMIDIBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUMIDIBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUMIDIEffectBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUMIDIEffectBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUMIDIUtility.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUOutputElement.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUOutputElement.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUPlugInDispatch.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUPlugInDispatch.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUScopeElement.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUScopeElement.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUSilentTimeout.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUUtility.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/ComponentBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/ComponentBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/JUCE CHANGES.txt"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/MusicDeviceBase.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/MusicDeviceBase.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_CheckSettingMacros.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_CreatePluginFilter.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_IncludeModuleHeaders.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_IncludeSystemHeaders.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_LinuxMessageThread.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_PluginUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/detail/juce_VSTWindowUtilities.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/LV2/juce_LV2ManifestHelper.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/Standalone/juce_StandaloneFilterWindow.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/Unity/juce_UnityPluginInterface.h"
+    "../../../../JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm"
+    "../../../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client.h"
+    "../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormatManager.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format/juce_AudioPluginFormatManager.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/lilv/lilv.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/lilv/lilvmm.hpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/zix/common.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/zix/tree.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/zix/tree.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/collections.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/filesystem.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/filesystem.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/instance.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/lib.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/lilv_internal.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/node.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/plugin.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/pluginclass.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/port.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/query.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/scalepoint.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/state.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/ui.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/util.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/world.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom-test-utils.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom-test.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/forge-overflow-test.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/forge.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/util.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/buf-size/buf-size.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/attributes.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/lv2.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/lv2_util.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/data-access/data-access.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/dynmanifest/dynmanifest.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/event/event-helpers.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/event/event.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/instance-access/instance-access.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/log/log.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/log/logger.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/midi/midi.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/morph/morph.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/options/options.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/parameters/parameters.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/patch/patch.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/port-groups/port-groups.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/port-props/port-props.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/presets/presets.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/resize-port/resize-port.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/state/state.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/time/time.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/ui/ui.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/units/units.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/uri-map/uri-map.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/urid/urid.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/worker/worker.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/serd/serd.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/attributes.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/base64.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/base64.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/byte_sink.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/byte_source.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/byte_source.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/env.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/n3.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/node.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/node.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/reader.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/reader.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/serd_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/serd_internal.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/serdi.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/stack.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/string.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/string_utils.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/system.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/system.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/uri.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/uri_utils.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/src/writer.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/sord/sord.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/sord/sordmm.hpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/btree.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/btree.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/common.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/digest.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/digest.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/hash.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/hash.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_internal.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_test.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_validate.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sordi.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sordmm_test.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/src/syntax.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sratom/sratom/sratom.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sratom/src/sratom.c"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/juce_lv2_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord_config.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipslcontextinfo.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipsleditcontroller.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipslgainreduction.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipslhostcommands.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipslviewembedding.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/ipslviewscaling.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/pslauextensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/pslextensions/pslvst2extensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/baseiids.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/classfactoryhelpers.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fbuffer.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fbuffer.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fcommandline.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fdebug.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fdebug.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fobject.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fobject.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstreamer.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstreamer.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstring.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/fstring.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/updatehandler.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/source/updatehandler.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/thread/include/flock.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/thread/source/flock.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/conststringtable.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/conststringtable.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/coreiids.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/falignpop.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/falignpush.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fplatform.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fstrdefs.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ftypes.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/funknown.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/funknown.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/futils.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/fvariant.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ibstream.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/icloneable.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ipersistent.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ipluginbase.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/iplugincompatibility.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/istringresult.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/iupdatehandler.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/smartpointer.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/typesizecheck.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ustring.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/base/ustring.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/gui/iplugview.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/gui/iplugviewcontentscalesupport.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstattributes.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstaudioprocessor.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstautomationstate.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstchannelcontextinfo.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstcomponent.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstcontextmenu.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstdataexchange.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsteditcontroller.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstevents.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsthostapplication.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstinterappaudio.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmessage.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmidicontrollers.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstmidilearn.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstnoteexpression.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstparameterchanges.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstparameterfunctionname.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstphysicalui.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstpluginterfacesupport.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstplugview.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstprefetchablesupport.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstprocesscontext.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstremapparamid.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstrepresentation.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsttestplugprovider.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivstunits.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vstpshpack4.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vstspeaker.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/vsttypes.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/samples/vst-utilities/moduleinfotool/source/main.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/memorystream.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/memorystream.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/pluginview.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/pluginview.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/readfile.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/readfile.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/hostclasses.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/hostclasses.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/module.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/module.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/module_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/module_mac.mm"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/module_win32.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/pluginterfacesupport.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/hosting/pluginterfacesupport.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/json.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/jsoncxx.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/moduleinfo.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/moduleinfocreator.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/moduleinfocreator.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/moduleinfoparser.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/moduleinfoparser.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/ReadMe.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/utility/optional.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/utility/stringconvert.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/utility/stringconvert.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/utility/uid.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstbus.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstbus.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponent.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponent.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponentbase.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstcomponentbase.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vsteditcontroller.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vsteditcontroller.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstinitiids.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstparameters.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstparameters.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstpresetfile.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/vst/vstpresetfile.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/JUCE_README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/LICENSE.txt"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/VST3_SDK/README.md"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_ARACommon.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_ARACommon.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_ARAHosting.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_ARAHosting.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_AU_Shared.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_AudioUnitPluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_AudioUnitPluginFormat.mm"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LADSPAPluginFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LADSPAPluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LegacyAudioParameter.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2Common.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2PluginFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2PluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2PluginFormat_test.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2Resources.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_LV2SupportLibs.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3Common.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3Headers.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VST3PluginFormat_test.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTCommon.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTMidiEventList.h"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTPluginFormat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/format_types/juce_VSTPluginFormat.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioPluginInstance.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioPluginInstance.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessor.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessor.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorEditorHostContext.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorGraph.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorGraph.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorListener.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameter.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameterGroup.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_AudioProcessorParameterGroup.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_GenericAudioProcessorEditor.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_GenericAudioProcessorEditor.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_HostedAudioProcessorParameter.h"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_PluginDescription.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/processors/juce_PluginDescription.h"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_KnownPluginList.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_KnownPluginList.h"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginDirectoryScanner.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginDirectoryScanner.h"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginListComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/scanning/juce_PluginListComponent.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARA_utils.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARA_utils.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARADebug.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARADocumentController.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARADocumentController.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARADocumentControllerCommon.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARAModelObjects.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARAModelObjects.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARAPlugInInstanceRoles.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_ARAPlugInInstanceRoles.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_AudioProcessor_ARAExtensions.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/ARA/juce_AudioProcessor_ARAExtensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AAXClientExtensions.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AAXClientExtensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterBool.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterBool.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterChoice.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterChoice.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterFloat.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterFloat.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterInt.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioParameterInt.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorParameterWithID.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorParameterWithID.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorValueTreeState.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_AudioProcessorValueTreeState.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_ExtensionsVisitor.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_FlagCache.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_ParameterAttachments.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_ParameterAttachments.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_PluginHostType.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_PluginHostType.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_RangedAudioParameter.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_RangedAudioParameter.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_VST2ClientExtensions.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_VST2ClientExtensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/utilities/juce_VST3ClientExtensions.h"
+    "../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.mm"
+    "../../../../JUCE/modules/juce_audio_processors/juce_audio_processors_ara.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp"
+    "../../../../JUCE/modules/juce_audio_processors/juce_audio_processors.h"
+    "../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDBurner.h"
+    "../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDReader.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/audio_cd/juce_AudioCDReader.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioAppComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioAppComponent.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioDeviceSelectorComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioDeviceSelectorComponent.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnail.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnail.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailBase.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailCache.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioThumbnailCache.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioVisualiserComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_AudioVisualiserComponent.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_BluetoothMidiDevicePairingDialogue.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_KeyboardComponentBase.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_KeyboardComponentBase.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_MidiKeyboardComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_MidiKeyboardComponent.h"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_MPEKeyboardComponent.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/gui/juce_MPEKeyboardComponent.h"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_AudioCDBurner_mac.mm"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_AudioCDBurner_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_AudioCDReader_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_AudioCDReader_mac.mm"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_AudioCDReader_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_BluetoothMidiDevicePairingDialogue_android.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_BluetoothMidiDevicePairingDialogue_ios.mm"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_BluetoothMidiDevicePairingDialogue_linux.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_BluetoothMidiDevicePairingDialogue_mac.mm"
+    "../../../../JUCE/modules/juce_audio_utils/native/juce_BluetoothMidiDevicePairingDialogue_windows.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/players/juce_AudioProcessorPlayer.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/players/juce_AudioProcessorPlayer.h"
+    "../../../../JUCE/modules/juce_audio_utils/players/juce_SoundPlayer.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/players/juce_SoundPlayer.h"
+    "../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.cpp"
+    "../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.mm"
+    "../../../../JUCE/modules/juce_audio_utils/juce_audio_utils.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_AbstractFifo.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_AbstractFifo.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Array.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ArrayAllocationBase.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ArrayBase.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_ArrayBase.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_DynamicObject.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_DynamicObject.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ElementComparator.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Enumerate.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Enumerate_test.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_FixedSizeFunction.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_FixedSizeFunction_test.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_HashMap.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_HashMap_test.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_LinkedListPointer.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ListenerList.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_ListenerList.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_NamedValueSet.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_NamedValueSet.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Optional.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Optional_test.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_OwnedArray.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_OwnedArray.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_PropertySet.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_PropertySet.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ReferenceCountedArray.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_ReferenceCountedArray.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_ScopedValueSetter.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_SingleThreadedAbstractFifo.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_SortedSet.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Span.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_SparseSet.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_SparseSet.h"
+    "../../../../JUCE/modules/juce_core/containers/juce_Variant.cpp"
+    "../../../../JUCE/modules/juce_core/containers/juce_Variant.h"
+    "../../../../JUCE/modules/juce_core/detail/juce_CallbackListenerList.h"
+    "../../../../JUCE/modules/juce_core/files/juce_AndroidDocument.h"
+    "../../../../JUCE/modules/juce_core/files/juce_common_MimeTypes.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_common_MimeTypes.h"
+    "../../../../JUCE/modules/juce_core/files/juce_DirectoryIterator.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_DirectoryIterator.h"
+    "../../../../JUCE/modules/juce_core/files/juce_File.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_File.h"
+    "../../../../JUCE/modules/juce_core/files/juce_FileFilter.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_FileFilter.h"
+    "../../../../JUCE/modules/juce_core/files/juce_FileInputStream.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_FileInputStream.h"
+    "../../../../JUCE/modules/juce_core/files/juce_FileOutputStream.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_FileOutputStream.h"
+    "../../../../JUCE/modules/juce_core/files/juce_FileSearchPath.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_FileSearchPath.h"
+    "../../../../JUCE/modules/juce_core/files/juce_MemoryMappedFile.h"
+    "../../../../JUCE/modules/juce_core/files/juce_RangedDirectoryIterator.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_RangedDirectoryIterator.h"
+    "../../../../JUCE/modules/juce_core/files/juce_TemporaryFile.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_TemporaryFile.h"
+    "../../../../JUCE/modules/juce_core/files/juce_WildcardFileFilter.cpp"
+    "../../../../JUCE/modules/juce_core/files/juce_WildcardFileFilter.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/containers/choc_Value.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/javascript/choc_javascript.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/javascript/choc_javascript_QuickJS.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/math/choc_MathHelpers.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/platform/choc_Assert.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/platform/choc_DisableAllWarnings.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/platform/choc_ReenableAllWarnings.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/text/choc_FloatToString.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/text/choc_JSON.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/text/choc_StringUtilities.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/text/choc_UTF8.h"
+    "../../../../JUCE/modules/juce_core/javascript/choc/JUCE_CHANGES.txt"
+    "../../../../JUCE/modules/juce_core/javascript/choc/LICENSE.md"
+    "../../../../JUCE/modules/juce_core/javascript/juce_Javascript.cpp"
+    "../../../../JUCE/modules/juce_core/javascript/juce_Javascript.h"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSON.cpp"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSON.h"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSONSerialisation.h"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSONSerialisation_test.cpp"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSONUtils.cpp"
+    "../../../../JUCE/modules/juce_core/javascript/juce_JSONUtils.h"
+    "../../../../JUCE/modules/juce_core/logging/juce_FileLogger.cpp"
+    "../../../../JUCE/modules/juce_core/logging/juce_FileLogger.h"
+    "../../../../JUCE/modules/juce_core/logging/juce_Logger.cpp"
+    "../../../../JUCE/modules/juce_core/logging/juce_Logger.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_BigInteger.cpp"
+    "../../../../JUCE/modules/juce_core/maths/juce_BigInteger.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_Expression.cpp"
+    "../../../../JUCE/modules/juce_core/maths/juce_Expression.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_MathsFunctions.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_MathsFunctions_test.cpp"
+    "../../../../JUCE/modules/juce_core/maths/juce_NormalisableRange.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_Random.cpp"
+    "../../../../JUCE/modules/juce_core/maths/juce_Random.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_Range.h"
+    "../../../../JUCE/modules/juce_core/maths/juce_StatisticsAccumulator.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_AllocationHooks.cpp"
+    "../../../../JUCE/modules/juce_core/memory/juce_AllocationHooks.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_Atomic.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_ByteOrder.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_ContainerDeletePolicy.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_HeapBlock.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_HeavyweightLeakedObjectDetector.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_LeakedObjectDetector.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_Memory.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_MemoryBlock.cpp"
+    "../../../../JUCE/modules/juce_core/memory/juce_MemoryBlock.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_OptionalScopedPointer.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_ReferenceCountedObject.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_Reservoir.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_ScopedPointer.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_SharedResourcePointer.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_SharedResourcePointer_test.cpp"
+    "../../../../JUCE/modules/juce_core/memory/juce_Singleton.h"
+    "../../../../JUCE/modules/juce_core/memory/juce_WeakReference.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_ConsoleApplication.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_ConsoleApplication.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_EnumHelpers.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_EnumHelpers_test.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_Functional.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_OptionsHelpers.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_Result.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_Result.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_RuntimePermissions.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_RuntimePermissions.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_ScopeGuard.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_ScopeGuard.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_Uuid.cpp"
+    "../../../../JUCE/modules/juce_core/misc/juce_Uuid.h"
+    "../../../../JUCE/modules/juce_core/misc/juce_WindowsRegistry.h"
+    "../../../../JUCE/modules/juce_core/native/java/README.txt"
+    "../../../../JUCE/modules/juce_core/native/juce_AndroidDocument_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_BasicNativeHeaders.h"
+    "../../../../JUCE/modules/juce_core/native/juce_CFHelpers_mac.h"
+    "../../../../JUCE/modules/juce_core/native/juce_CommonFile_linux.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_ComSmartPtr_windows.h"
+    "../../../../JUCE/modules/juce_core/native/juce_Files_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Files_linux.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Files_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_Files_windows.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_IPAddress_posix.h"
+    "../../../../JUCE/modules/juce_core/native/juce_JNIHelpers_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_JNIHelpers_android.h"
+    "../../../../JUCE/modules/juce_core/native/juce_Misc_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_NamedPipe_posix.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Network_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Network_curl.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Network_linux.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Network_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_Network_windows.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_ObjCHelpers_mac.h"
+    "../../../../JUCE/modules/juce_core/native/juce_ObjCHelpers_mac_test.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_PlatformTimer_generic.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_PlatformTimer_windows.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_PlatformTimerListener.h"
+    "../../../../JUCE/modules/juce_core/native/juce_Process_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_Registry_windows.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_RuntimePermissions_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_SharedCode_intel.h"
+    "../../../../JUCE/modules/juce_core/native/juce_SharedCode_posix.h"
+    "../../../../JUCE/modules/juce_core/native/juce_Strings_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_SystemStats_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_SystemStats_linux.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_SystemStats_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_SystemStats_wasm.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_SystemStats_windows.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_ThreadPriorities_native.h"
+    "../../../../JUCE/modules/juce_core/native/juce_Threads_android.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Threads_linux.cpp"
+    "../../../../JUCE/modules/juce_core/native/juce_Threads_mac.mm"
+    "../../../../JUCE/modules/juce_core/native/juce_Threads_windows.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_IPAddress.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_IPAddress.h"
+    "../../../../JUCE/modules/juce_core/network/juce_MACAddress.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_MACAddress.h"
+    "../../../../JUCE/modules/juce_core/network/juce_NamedPipe.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_NamedPipe.h"
+    "../../../../JUCE/modules/juce_core/network/juce_Socket.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_Socket.h"
+    "../../../../JUCE/modules/juce_core/network/juce_URL.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_URL.h"
+    "../../../../JUCE/modules/juce_core/network/juce_WebInputStream.cpp"
+    "../../../../JUCE/modules/juce_core/network/juce_WebInputStream.h"
+    "../../../../JUCE/modules/juce_core/serialisation/juce_Serialisation.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_AndroidDocumentInputSource.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_BufferedInputStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_BufferedInputStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_FileInputSource.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_FileInputSource.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_InputSource.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_InputStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_InputStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_MemoryInputStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_MemoryInputStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_MemoryOutputStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_MemoryOutputStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_OutputStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_OutputStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_SubregionStream.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_SubregionStream.h"
+    "../../../../JUCE/modules/juce_core/streams/juce_URLInputSource.cpp"
+    "../../../../JUCE/modules/juce_core/streams/juce_URLInputSource.h"
+    "../../../../JUCE/modules/juce_core/system/juce_CompilerSupport.h"
+    "../../../../JUCE/modules/juce_core/system/juce_CompilerWarnings.h"
+    "../../../../JUCE/modules/juce_core/system/juce_PlatformDefs.h"
+    "../../../../JUCE/modules/juce_core/system/juce_StandardHeader.h"
+    "../../../../JUCE/modules/juce_core/system/juce_SystemStats.cpp"
+    "../../../../JUCE/modules/juce_core/system/juce_SystemStats.h"
+    "../../../../JUCE/modules/juce_core/system/juce_TargetPlatform.h"
+    "../../../../JUCE/modules/juce_core/text/juce_Base64.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_Base64.h"
+    "../../../../JUCE/modules/juce_core/text/juce_CharacterFunctions.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_CharacterFunctions.h"
+    "../../../../JUCE/modules/juce_core/text/juce_CharPointer_ASCII.h"
+    "../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF8.h"
+    "../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF16.h"
+    "../../../../JUCE/modules/juce_core/text/juce_CharPointer_UTF32.h"
+    "../../../../JUCE/modules/juce_core/text/juce_Identifier.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_Identifier.h"
+    "../../../../JUCE/modules/juce_core/text/juce_LocalisedStrings.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_LocalisedStrings.h"
+    "../../../../JUCE/modules/juce_core/text/juce_NewLine.h"
+    "../../../../JUCE/modules/juce_core/text/juce_String.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_String.h"
+    "../../../../JUCE/modules/juce_core/text/juce_StringArray.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_StringArray.h"
+    "../../../../JUCE/modules/juce_core/text/juce_StringPairArray.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_StringPairArray.h"
+    "../../../../JUCE/modules/juce_core/text/juce_StringPool.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_StringPool.h"
+    "../../../../JUCE/modules/juce_core/text/juce_StringRef.h"
+    "../../../../JUCE/modules/juce_core/text/juce_TextDiff.cpp"
+    "../../../../JUCE/modules/juce_core/text/juce_TextDiff.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ChildProcess.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_ChildProcess.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_CriticalSection.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_DynamicLibrary.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_HighResolutionTimer.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_HighResolutionTimer.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_InterProcessLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_Process.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ReadWriteLock.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_ReadWriteLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ScopedLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ScopedReadLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ScopedWriteLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_SpinLock.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_Thread.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_Thread.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ThreadLocalValue.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_ThreadPool.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_ThreadPool.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_TimeSliceThread.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_TimeSliceThread.h"
+    "../../../../JUCE/modules/juce_core/threads/juce_WaitableEvent.cpp"
+    "../../../../JUCE/modules/juce_core/threads/juce_WaitableEvent.h"
+    "../../../../JUCE/modules/juce_core/time/juce_PerformanceCounter.cpp"
+    "../../../../JUCE/modules/juce_core/time/juce_PerformanceCounter.h"
+    "../../../../JUCE/modules/juce_core/time/juce_RelativeTime.cpp"
+    "../../../../JUCE/modules/juce_core/time/juce_RelativeTime.h"
+    "../../../../JUCE/modules/juce_core/time/juce_Time.cpp"
+    "../../../../JUCE/modules/juce_core/time/juce_Time.h"
+    "../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTest.cpp"
+    "../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTest.h"
+    "../../../../JUCE/modules/juce_core/unit_tests/juce_UnitTestCategories.h"
+    "../../../../JUCE/modules/juce_core/xml/juce_XmlDocument.cpp"
+    "../../../../JUCE/modules/juce_core/xml/juce_XmlDocument.h"
+    "../../../../JUCE/modules/juce_core/xml/juce_XmlElement.cpp"
+    "../../../../JUCE/modules/juce_core/xml/juce_XmlElement.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/adler32.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/compress.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/crc32.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/crc32.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/deflate.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/deflate.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/infback.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inffast.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inffast.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inffixed.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inflate.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inflate.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inftrees.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/inftrees.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/trees.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/trees.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/uncompr.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/zconf.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/zconf.in.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/zlib.h"
+    "../../../../JUCE/modules/juce_core/zip/zlib/zutil.c"
+    "../../../../JUCE/modules/juce_core/zip/zlib/zutil.h"
+    "../../../../JUCE/modules/juce_core/zip/juce_GZIPCompressorOutputStream.cpp"
+    "../../../../JUCE/modules/juce_core/zip/juce_GZIPCompressorOutputStream.h"
+    "../../../../JUCE/modules/juce_core/zip/juce_GZIPDecompressorInputStream.cpp"
+    "../../../../JUCE/modules/juce_core/zip/juce_GZIPDecompressorInputStream.h"
+    "../../../../JUCE/modules/juce_core/zip/juce_ZipFile.cpp"
+    "../../../../JUCE/modules/juce_core/zip/juce_ZipFile.h"
+    "../../../../JUCE/modules/juce_core/juce_core.cpp"
+    "../../../../JUCE/modules/juce_core/juce_core.mm"
+    "../../../../JUCE/modules/juce_core/juce_core_CompilationTime.cpp"
+    "../../../../JUCE/modules/juce_core/juce_core.h"
+    "../../../../JUCE/modules/juce_data_structures/app_properties/juce_ApplicationProperties.cpp"
+    "../../../../JUCE/modules/juce_data_structures/app_properties/juce_ApplicationProperties.h"
+    "../../../../JUCE/modules/juce_data_structures/app_properties/juce_PropertiesFile.cpp"
+    "../../../../JUCE/modules/juce_data_structures/app_properties/juce_PropertiesFile.h"
+    "../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoableAction.cpp"
+    "../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoableAction.h"
+    "../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoManager.cpp"
+    "../../../../JUCE/modules/juce_data_structures/undomanager/juce_UndoManager.h"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_CachedValue.cpp"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_CachedValue.h"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_Value.cpp"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_Value.h"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTree.cpp"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTree.h"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreePropertyWithDefault.h"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreePropertyWithDefault_test.cpp"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreeSynchroniser.cpp"
+    "../../../../JUCE/modules/juce_data_structures/values/juce_ValueTreeSynchroniser.h"
+    "../../../../JUCE/modules/juce_data_structures/juce_data_structures.cpp"
+    "../../../../JUCE/modules/juce_data_structures/juce_data_structures.mm"
+    "../../../../JUCE/modules/juce_data_structures/juce_data_structures.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ActionBroadcaster.cpp"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ActionBroadcaster.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ActionListener.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_AsyncUpdater.cpp"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_AsyncUpdater.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeBroadcaster.cpp"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeBroadcaster.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_ChangeListener.h"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_LockingAsyncUpdater.cpp"
+    "../../../../JUCE/modules/juce_events/broadcasters/juce_LockingAsyncUpdater.h"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_ChildProcessManager.cpp"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_ChildProcessManager.h"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_ConnectedChildProcess.cpp"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_ConnectedChildProcess.h"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnection.cpp"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnection.h"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnectionServer.cpp"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_InterprocessConnectionServer.h"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_NetworkServiceDiscovery.cpp"
+    "../../../../JUCE/modules/juce_events/interprocess/juce_NetworkServiceDiscovery.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_ApplicationBase.cpp"
+    "../../../../JUCE/modules/juce_events/messages/juce_ApplicationBase.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_CallbackMessage.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_DeletedAtShutdown.cpp"
+    "../../../../JUCE/modules/juce_events/messages/juce_DeletedAtShutdown.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_Initialisation.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_Message.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_MessageListener.cpp"
+    "../../../../JUCE/modules/juce_events/messages/juce_MessageListener.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_MessageManager.cpp"
+    "../../../../JUCE/modules/juce_events/messages/juce_MessageManager.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_MountedVolumeListChangeDetector.h"
+    "../../../../JUCE/modules/juce_events/messages/juce_NotificationType.h"
+    "../../../../JUCE/modules/juce_events/native/juce_EventLoop_linux.h"
+    "../../../../JUCE/modules/juce_events/native/juce_EventLoopInternal_linux.h"
+    "../../../../JUCE/modules/juce_events/native/juce_HiddenMessageWindow_windows.h"
+    "../../../../JUCE/modules/juce_events/native/juce_MessageManager_ios.mm"
+    "../../../../JUCE/modules/juce_events/native/juce_MessageManager_mac.mm"
+    "../../../../JUCE/modules/juce_events/native/juce_MessageQueue_mac.h"
+    "../../../../JUCE/modules/juce_events/native/juce_Messaging_android.cpp"
+    "../../../../JUCE/modules/juce_events/native/juce_Messaging_linux.cpp"
+    "../../../../JUCE/modules/juce_events/native/juce_Messaging_windows.cpp"
+    "../../../../JUCE/modules/juce_events/native/juce_RunningInUnity.h"
+    "../../../../JUCE/modules/juce_events/native/juce_ScopedLowPowerModeDisabler.cpp"
+    "../../../../JUCE/modules/juce_events/native/juce_ScopedLowPowerModeDisabler.h"
+    "../../../../JUCE/modules/juce_events/native/juce_WinRTWrapper_windows.cpp"
+    "../../../../JUCE/modules/juce_events/native/juce_WinRTWrapper_windows.h"
+    "../../../../JUCE/modules/juce_events/timers/juce_MultiTimer.cpp"
+    "../../../../JUCE/modules/juce_events/timers/juce_MultiTimer.h"
+    "../../../../JUCE/modules/juce_events/timers/juce_TimedCallback.h"
+    "../../../../JUCE/modules/juce_events/timers/juce_Timer.cpp"
+    "../../../../JUCE/modules/juce_events/timers/juce_Timer.h"
+    "../../../../JUCE/modules/juce_events/juce_events.cpp"
+    "../../../../JUCE/modules/juce_events/juce_events.mm"
+    "../../../../JUCE/modules/juce_events/juce_events.h"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_Colour.cpp"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_Colour.h"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_ColourGradient.cpp"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_ColourGradient.h"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_Colours.cpp"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_Colours.h"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_FillType.cpp"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_FillType.h"
+    "../../../../JUCE/modules/juce_graphics/colour/juce_PixelFormats.h"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_GraphicsContext.cpp"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_GraphicsContext.h"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsContext.h"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsPostScriptRenderer.cpp"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsPostScriptRenderer.h"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsSoftwareRenderer.cpp"
+    "../../../../JUCE/modules/juce_graphics/contexts/juce_LowLevelGraphicsSoftwareRenderer.h"
+    "../../../../JUCE/modules/juce_graphics/detail/juce_Ranges.cpp"
+    "../../../../JUCE/modules/juce_graphics/detail/juce_Ranges.h"
+    "../../../../JUCE/modules/juce_graphics/effects/juce_DropShadowEffect.cpp"
+    "../../../../JUCE/modules/juce_graphics/effects/juce_DropShadowEffect.h"
+    "../../../../JUCE/modules/juce_graphics/effects/juce_GlowEffect.cpp"
+    "../../../../JUCE/modules/juce_graphics/effects/juce_GlowEffect.h"
+    "../../../../JUCE/modules/juce_graphics/effects/juce_ImageEffectFilter.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/CBDT/CBDT.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/COLR/COLR.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/COLR/colrv1-closure.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/CPAL/CPAL.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/sbix/sbix.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Color/svg/svg.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/composite-iter.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/CompositeGlyph.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/coord-setter.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/glyf-helpers.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/glyf.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/Glyph.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/GlyphHeader.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/loca.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/path-builder.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/SimpleGlyph.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/SubsetGlyph.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/glyf/VarCompositeGlyph.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/Common/Coverage.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/Common/CoverageFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/Common/CoverageFormat2.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/Common/RangeRecord.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GDEF/GDEF.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/Anchor.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/AnchorFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/AnchorFormat2.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/AnchorFormat3.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/AnchorMatrix.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/ChainContextPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/Common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/ContextPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/CursivePos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/CursivePosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/ExtensionPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/GPOS.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/LigatureArray.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkArray.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkBasePos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkBasePosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkLigPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkLigPosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkMarkPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkMarkPosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/MarkRecord.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PairPos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PairPosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PairPosFormat2.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PairSet.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PairValueRecord.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PosLookup.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/PosLookupSubTable.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/SinglePos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/SinglePosFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/SinglePosFormat2.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GPOS/ValueFormat.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/AlternateSet.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/AlternateSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/AlternateSubstFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/ChainContextSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/Common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/ContextSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/ExtensionSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/GSUB.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/Ligature.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/LigatureSet.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/LigatureSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/LigatureSubstFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/MultipleSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/MultipleSubstFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/ReverseChainSingleSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/ReverseChainSingleSubstFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/Sequence.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/SingleSubst.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/SingleSubstFormat1.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/SingleSubstFormat2.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/SubstLookup.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/GSUB/SubstLookupSubTable.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/Layout/types.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/OT/name/name.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/harfbuzz.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-ankr-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-bsln-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-feat-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-just-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-kerx-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-morx-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-opbd-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout-trak-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-layout.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-ltag-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-map.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat-map.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-aat.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-algs.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-array.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-atomic.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-bimap.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-bit-page.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-bit-set-invertible.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-bit-set.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-blob.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-blob.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-blob.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer-deserialize-json.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer-deserialize-text-glyphs.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer-deserialize-text-unicode.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer-serialize.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer-verify.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-buffer.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cache.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cff-interp-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cff-interp-cs-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cff-interp-dict-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cff1-interp-cs.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cff2-interp-cs.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-common.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-common.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-config.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-coretext.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-coretext.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-cplusplus.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-debug.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-deprecated.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-directwrite.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-directwrite.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-dispatch.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-draw.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-draw.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-draw.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-face-builder.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-face.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-face.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-face.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-fallback-shape.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-font.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-font.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-font.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ft-colr.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ft.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ft.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-gdi.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-gdi.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-glib.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-glib.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-graphite2.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-graphite2.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-iter.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-kern.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-limits.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-machinery.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-map.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-map.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-map.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-meta.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ms-feature-ranges.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-multimap.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-mutex.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-null.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-number-parser.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-number.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-number.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-object.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-open-file.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-open-type.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff1-std-str.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff1-table.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff1-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff2-table.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cff2-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-cmap-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-color.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-color.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-deprecated.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-face-table-list.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-face.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-face.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-font.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-font.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-gasp-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-glyf-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-hdmx-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-head-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-hhea-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-hmtx-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-kern-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-base-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-gdef-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-gpos-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-gsub-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-gsubgpos.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout-jstf-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-layout.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-map.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-map.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-math-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-math.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-math.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-maxp-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-meta-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-meta.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-meta.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-metrics.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-metrics.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-metrics.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-name-language-static.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-name-language.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-name-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-name.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-name.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-os2-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-os2-unicode-ranges.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-post-macroman.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-post-table-v2subset.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-post-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape-fallback.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape-fallback.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape-normalize.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape-normalize.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shape.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic-fallback.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic-joining-list.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic-pua.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic-win1256.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-arabic.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-default.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-hangul.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-hebrew.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-indic-machine.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-indic-table.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-indic.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-indic.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-khmer-machine.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-khmer.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-myanmar-machine.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-myanmar.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-syllabic.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-syllabic.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-thai.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-use-machine.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-use-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-use.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-vowel-constraints.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper-vowel-constraints.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-shaper.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-stat-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-tag-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-tag.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-avar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-cvar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-fvar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-gvar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-hvar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var-mvar-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-var.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot-vorg-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ot.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-outline.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-outline.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-paint-extents.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-paint-extents.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-paint.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-paint.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-paint.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-pool.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-priority-queue.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-sanitize.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-serialize.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-set-digest.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-set.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-set.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-set.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shape-plan.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shape-plan.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shape-plan.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shape.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shape.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shaper-impl.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shaper-list.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shaper.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-shaper.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-static.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-string-array.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-style.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-style.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-accelerator.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-cff-common.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-cff-common.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-cff1.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-cff2.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-input.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-input.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-instancer-solver.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-instancer-solver.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-plan-member-list.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-plan.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-plan.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-repacker.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset-repacker.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-subset.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ucd-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-ucd.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-unicode-emoji-table.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-unicode.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-unicode.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-unicode.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-uniscribe.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-uniscribe.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-utf.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-vector.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-version.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-wasm-api.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-wasm-api.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-wasm-api.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb-wasm-shape.cc"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/harfbuzz/hb.hh"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_AttributedString.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_AttributedString.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_Font.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_Font.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_FontOptions.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_FontOptions.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_FunctionPointerDestructor.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_GlyphArrangement.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_GlyphArrangement.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_JustifiedText.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_LruCache.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_ShapedText.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_SimpleShapedText.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_TextLayout.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_TextLayout.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_Typeface.cpp"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_Typeface.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_TypefaceFileCache.h"
+    "../../../../JUCE/modules/juce_graphics/fonts/juce_TypefaceTestData.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_AffineTransform.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_AffineTransform.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_BorderSize.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_EdgeTable.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_EdgeTable.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Line.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Parallelogram.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Parallelogram_test.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Path.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Path.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_PathIterator.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_PathIterator.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_PathStrokeType.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_PathStrokeType.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Point.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Rectangle.h"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_Rectangle_test.cpp"
+    "../../../../JUCE/modules/juce_graphics/geometry/juce_RectangleList.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/cderror.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/changes to libjpeg for JUCE.txt"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcapimin.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcapistd.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jccoefct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jccolor.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcdctmgr.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jchuff.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jchuff.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcinit.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmainct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmarker.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcmaster.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcomapi.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jconfig.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcparam.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcphuff.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcprepct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jcsample.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jctrans.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdapimin.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdapistd.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdatasrc.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdcoefct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdcolor.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdct.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jddctmgr.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdhuff.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdhuff.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdinput.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmainct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmarker.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmaster.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdmerge.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdphuff.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdpostct.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdsample.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jdtrans.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jerror.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jerror.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctflt.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctfst.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jfdctint.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctflt.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctfst.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctint.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jidctred.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jinclude.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemmgr.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemnobs.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmemsys.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jmorecfg.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jpegint.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jpeglib.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jquant1.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jquant2.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jutils.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/jversion.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/transupp.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/jpglib/transupp.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/libpng_readme.txt"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/png.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/png.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngconf.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngdebug.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngerror.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngget.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pnginfo.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngmem.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngpread.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngpriv.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngread.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrio.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrtran.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngrutil.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngset.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngstruct.h"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngtrans.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwio.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwrite.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwtran.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/pnglib/pngwutil.c"
+    "../../../../JUCE/modules/juce_graphics/image_formats/juce_GIFLoader.cpp"
+    "../../../../JUCE/modules/juce_graphics/image_formats/juce_JPEGLoader.cpp"
+    "../../../../JUCE/modules/juce_graphics/image_formats/juce_PNGLoader.cpp"
+    "../../../../JUCE/modules/juce_graphics/images/juce_Image.cpp"
+    "../../../../JUCE/modules/juce_graphics/images/juce_Image.h"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageCache.cpp"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageCache.h"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageConvolutionKernel.cpp"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageConvolutionKernel.h"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageFileFormat.cpp"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ImageFileFormat.h"
+    "../../../../JUCE/modules/juce_graphics/images/juce_ScaledImage.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_CoreGraphicsContext_mac.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_CoreGraphicsContext_mac.mm"
+    "../../../../JUCE/modules/juce_graphics/native/juce_CoreGraphicsHelpers_mac.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DGraphicsContext_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DGraphicsContext_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DHelpers_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DHwndContext_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DHwndContext_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DImage_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DImage_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DImageContext_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DImageContext_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DMetrics_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DMetrics_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Direct2DResources_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_DirectWriteTypeface_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_DirectX_windows.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_EventTracing.h"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Fonts_android.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Fonts_freetype.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Fonts_linux.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_Fonts_mac.mm"
+    "../../../../JUCE/modules/juce_graphics/native/juce_GraphicsContext_android.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_IconHelpers_android.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_IconHelpers_linux.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_IconHelpers_mac.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_IconHelpers_windows.cpp"
+    "../../../../JUCE/modules/juce_graphics/native/juce_RenderingHelpers.h"
+    "../../../../JUCE/modules/juce_graphics/placement/juce_Justification.h"
+    "../../../../JUCE/modules/juce_graphics/placement/juce_RectanglePlacement.cpp"
+    "../../../../JUCE/modules/juce_graphics/placement/juce_RectanglePlacement.h"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_Unicode.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeBidi.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeBrackets.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeGenerated.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeLine.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeScript.cpp"
+    "../../../../JUCE/modules/juce_graphics/unicode/juce_UnicodeUtils.cpp"
+    "../../../../JUCE/modules/juce_graphics/juce_graphics.cpp"
+    "../../../../JUCE/modules/juce_graphics/juce_graphics.mm"
+    "../../../../JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp"
+    "../../../../JUCE/modules/juce_graphics/juce_graphics.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/enums/juce_AccessibilityActions.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/enums/juce_AccessibilityEvent.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/enums/juce_AccessibilityRole.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/interfaces/juce_AccessibilityCellInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/interfaces/juce_AccessibilityTableInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/interfaces/juce_AccessibilityTextInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/interfaces/juce_AccessibilityValueInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/juce_AccessibilityHandler.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/juce_AccessibilityHandler.h"
+    "../../../../JUCE/modules/juce_gui_basics/accessibility/juce_AccessibilityState.h"
+    "../../../../JUCE/modules/juce_gui_basics/application/juce_Application.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/application/juce_Application.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ArrowButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ArrowButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_Button.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_Button.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_DrawableButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_DrawableButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_HyperlinkButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_HyperlinkButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ImageButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ImageButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ShapeButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ShapeButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_TextButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_TextButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToggleButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToggleButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToolbarButton.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/buttons/juce_ToolbarButton.h"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandID.h"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandInfo.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandInfo.h"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandManager.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandManager.h"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandTarget.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_ApplicationCommandTarget.h"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_KeyPressMappingSet.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/commands/juce_KeyPressMappingSet.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_CachedComponentImage.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_Component.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_Component.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_ComponentListener.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_ComponentListener.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_ComponentTraverser.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_FocusTraverser.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_FocusTraverser.h"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_ModalComponentManager.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/components/juce_ModalComponentManager.h"
+    "../../../../JUCE/modules/juce_gui_basics/desktop/juce_Desktop.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/desktop/juce_Desktop.h"
+    "../../../../JUCE/modules/juce_gui_basics/desktop/juce_Displays.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/desktop/juce_Displays.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_AccessibilityHelpers.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_AccessibilityHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_AlertWindowHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ButtonAccessibilityHandler.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ComponentHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_CustomMouseCursorInfo.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_FocusHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_FocusRestorer.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_LookAndFeelHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_MouseInputSourceImpl.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_MouseInputSourceList.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_PointerState.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ScalingHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ScopedContentSharerImpl.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ScopedContentSharerInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ScopedMessageBoxImpl.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ScopedMessageBoxInterface.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_StandardCachedComponentImage.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ToolbarItemDragAndDropOverlayComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_TopLevelWindowManager.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_ViewportHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/detail/juce_WindowingHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_Drawable.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_Drawable.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableComposite.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableComposite.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableImage.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableImage.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawablePath.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawablePath.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableRectangle.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableRectangle.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableShape.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableShape.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableText.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_DrawableText.h"
+    "../../../../JUCE/modules/juce_gui_basics/drawables/juce_SVGParser.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ContentSharer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ContentSharer.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsDisplayComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsDisplayComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsList.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_DirectoryContentsList.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileBrowserListener.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooser.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooser.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooserDialogBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileChooserDialogBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileListComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileListComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilenameComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilenameComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FilePreviewComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileSearchPathListComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileSearchPathListComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileTreeComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_FileTreeComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ImagePreviewComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/filebrowser/juce_ImagePreviewComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_CaretComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_CaretComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyboardFocusTraverser.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyboardFocusTraverser.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyListener.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyListener.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyPress.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_KeyPress.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_ModifierKeys.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_ModifierKeys.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_SystemClipboard.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_TextEditorKeyMapper.h"
+    "../../../../JUCE/modules/juce_gui_basics/keyboard/juce_TextInputTarget.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_AnimatedPosition.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_AnimatedPositionBehaviours.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_BorderedComponentBoundsConstrainer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_BorderedComponentBoundsConstrainer.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentAnimator.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentAnimator.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBoundsConstrainer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBoundsConstrainer.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBuilder.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentBuilder.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentMovementWatcher.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ComponentMovementWatcher.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ConcertinaPanel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ConcertinaPanel.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_FlexItem.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_Grid.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_Grid.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_GridItem.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_GridItem.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_GroupComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_GroupComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_MultiDocumentPanel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_MultiDocumentPanel.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableBorderComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableBorderComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableCornerComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableCornerComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableEdgeComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ResizableEdgeComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ScrollBar.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_ScrollBar.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_SidePanel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_SidePanel.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutManager.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutManager.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutResizerBar.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableLayoutResizerBar.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableObjectResizer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_StretchableObjectResizer.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedButtonBar.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedButtonBar.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_TabbedComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_Viewport.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/layout/juce_Viewport.h"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel.h"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V1.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V1.h"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V2.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V2.h"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V3.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V3.h"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V4.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/lookandfeel/juce_LookAndFeel_V4.h"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_BurgerMenuComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_BurgerMenuComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarModel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_MenuBarModel.h"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_PopupMenu.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/menus/juce_PopupMenu.h"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_BubbleComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_BubbleComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_DropShadower.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_DropShadower.h"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_FocusOutline.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/misc/juce_FocusOutline.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_ComponentDragger.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_ComponentDragger.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropContainer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropContainer.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_DragAndDropTarget.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_FileDragAndDropTarget.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_LassoComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseCursor.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseCursor.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseEvent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseEvent.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInactivityDetector.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInactivityDetector.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInputSource.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseInputSource.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseListener.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_MouseListener.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_SelectedItemSet.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_TextDragAndDropTarget.h"
+    "../../../../JUCE/modules/juce_gui_basics/mouse/juce_TooltipClient.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilityElement_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilityElement_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilitySharedCode_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilityTextHelpers.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilityTextHelpers_test.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_ComInterfaces_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAExpandCollapseProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAGridItemProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAGridProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAHelpers_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAInvokeProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAProviderBase_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAProviders_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIARangeValueProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIASelectionProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIATextProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAToggleProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIATransformProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAValueProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_UIAWindowProvider_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/accessibility/juce_WindowsUIAWrapper_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_CGMetalLayerRenderer_mac.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ContentSharer_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ContentSharer_ios.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_DragAndDrop_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_DragAndDrop_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_FileChooser_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_FileChooser_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_FileChooser_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_FileChooser_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_FileChooser_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_MainMenu_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_MouseCursor_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_MultiTouchMapper.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeMessageBox_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeMessageBox_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeMessageBox_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeMessageBox_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeMessageBox_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NativeModalWrapperComponent_ios.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_NSViewComponentPeer_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_PerScreenDisplayLinks_mac.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ScopedDPIAwarenessDisabler.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ScopedDPIAwarenessDisabler.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ScopedThreadDPIAwarenessSetter_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_ScopedWindowAssociation_linux.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_UIViewComponentPeer_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_VBlank_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_Windowing_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_Windowing_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_Windowing_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_Windowing_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_Windowing_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowsHooks_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowsHooks_windows.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowUtils_android.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowUtils_ios.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowUtils_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowUtils_mac.mm"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_WindowUtils_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_XSymbols_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_XSymbols_linux.h"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_XWindowSystem_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/native/juce_XWindowSystem_linux.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_MarkerList.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_MarkerList.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinate.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinate.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinatePositioner.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeCoordinatePositioner.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeParallelogram.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeParallelogram.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePoint.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePoint.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePointPath.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativePointPath.h"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeRectangle.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/positioning/juce_RelativeRectangle.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_BooleanPropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_BooleanPropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_ButtonPropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_ButtonPropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_ChoicePropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_ChoicePropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_MultiChoicePropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_MultiChoicePropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyPanel.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_PropertyPanel.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_SliderPropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_SliderPropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_TextPropertyComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/properties/juce_TextPropertyComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ComboBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ComboBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ImageComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ImageComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Label.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Label.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ListBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ListBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ProgressBar.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ProgressBar.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Slider.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Slider.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableHeaderComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableHeaderComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableListBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TableListBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TextEditor.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TextEditor.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Toolbar.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_Toolbar.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemComponent.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemFactory.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemPalette.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_ToolbarItemPalette.h"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TreeView.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/widgets/juce_TreeView.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_AlertWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_AlertWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_CallOutBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_CallOutBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_DialogWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_DialogWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_DocumentWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_DocumentWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_MessageBoxOptions.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_MessageBoxOptions.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_NativeMessageBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_NativeMessageBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_NativeScaleFactorNotifier.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_NativeScaleFactorNotifier.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ResizableWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ResizableWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ScopedMessageBox.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ScopedMessageBox.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ThreadWithProgressWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_ThreadWithProgressWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_TooltipWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_TooltipWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_TopLevelWindow.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_TopLevelWindow.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_VBlankAttachment.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_VBlankAttachment.h"
+    "../../../../JUCE/modules/juce_gui_basics/windows/juce_WindowUtils.h"
+    "../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.cpp"
+    "../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.mm"
+    "../../../../JUCE/modules/juce_gui_basics/juce_gui_basics.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeDocument.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeDocument.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeEditorComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeEditorComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CodeTokeniser.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniser.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniser.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_CPlusPlusCodeTokeniserFunctions.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_LuaCodeTokeniser.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_LuaCodeTokeniser.h"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_XMLCodeTokeniser.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/code_editor/juce_XMLCodeTokeniser.h"
+    "../../../../JUCE/modules/juce_gui_extra/detail/juce_WebControlRelayEvents.h"
+    "../../../../JUCE/modules/juce_gui_extra/documents/juce_FileBasedDocument.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/documents/juce_FileBasedDocument.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_ActiveXControlComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_AndroidViewComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_HWNDComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_NSViewComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_UIViewComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/embedding/juce_XEmbedComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_AnimatedAppComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_AnimatedAppComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_AppleRemote.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_BubbleMessageComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_BubbleMessageComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_ColourSelector.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_ColourSelector.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_KeyMappingEditorComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_KeyMappingEditorComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_LiveConstantEditor.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_LiveConstantEditor.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_PreferencesPanel.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_PreferencesPanel.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_PushNotifications.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_PushNotifications.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_RecentlyOpenedFilesList.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_RecentlyOpenedFilesList.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_SplashScreen.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_SplashScreen.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_SystemTrayIconComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_SystemTrayIconComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_WebBrowserComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_WebBrowserComponent.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_WebControlParameterIndexReceiver.h"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_WebControlRelays.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/misc/juce_WebControlRelays.h"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_ActiveXComponent_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_AndroidViewComponent.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_AppleRemote_mac.mm"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_HWNDComponent_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_NSViewComponent_mac.mm"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_NSViewFrameWatcher_mac.h"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_PushNotifications_android.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_PushNotifications_ios.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_PushNotifications_mac.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_SystemTrayIcon_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_SystemTrayIcon_mac.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_SystemTrayIcon_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_UIViewComponent_ios.mm"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_WebBrowserComponent_android.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_WebBrowserComponent_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_WebBrowserComponent_mac.mm"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_WebBrowserComponent_windows.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/native/juce_XEmbedComponent_linux.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.cpp"
+    "../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.mm"
+    "../../../../JUCE/modules/juce_gui_extra/juce_gui_extra.h"
+    "../../../../JUCE/modules/juce_opengl/geometry/juce_Draggable3DOrientation.h"
+    "../../../../JUCE/modules/juce_opengl/geometry/juce_Matrix3D.h"
+    "../../../../JUCE/modules/juce_opengl/geometry/juce_Quaternion.h"
+    "../../../../JUCE/modules/juce_opengl/geometry/juce_Vector3D.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_android.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_ios.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_linux.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_mac.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGL_windows.h"
+    "../../../../JUCE/modules/juce_opengl/native/juce_OpenGLExtensions.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_gl.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_gl.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_gles2.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_gles2.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_khrplatform.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLContext.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLContext.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLFrameBuffer.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLFrameBuffer.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLGraphicsContext.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLGraphicsContext.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLHelpers.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLHelpers.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLImage.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLImage.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLPixelFormat.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLPixelFormat.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLRenderer.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLShaderProgram.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLShaderProgram.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLTexture.cpp"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_OpenGLTexture.h"
+    "../../../../JUCE/modules/juce_opengl/opengl/juce_wgl.h"
+    "../../../../JUCE/modules/juce_opengl/utils/juce_OpenGLAppComponent.cpp"
+    "../../../../JUCE/modules/juce_opengl/utils/juce_OpenGLAppComponent.h"
+    "../../../../JUCE/modules/juce_opengl/juce_opengl.cpp"
+    "../../../../JUCE/modules/juce_opengl/juce_opengl.mm"
+    "../../../../JUCE/modules/juce_opengl/juce_opengl.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCAddress.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCAddress.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCArgument.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCArgument.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCBundle.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCBundle.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCMessage.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCMessage.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCReceiver.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCReceiver.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCSender.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCSender.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCTimeTag.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCTimeTag.h"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCTypes.cpp"
+    "../../../../JUCE/modules/juce_osc/osc/juce_OSCTypes.h"
+    "../../../../JUCE/modules/juce_osc/juce_osc.cpp"
+    "../../../../JUCE/modules/juce_osc/juce_osc.h"
+    "../../../JuceLibraryCode/AppConfig.h"
+    "../../../JuceLibraryCode/JuceHeader.h"
+    "../../../JuceLibraryCode/JucePluginDefines.h"
+    PROPERTIES HEADER_FILE_ONLY TRUE)
 
 if( JUCE_BUILD_CONFIGURATION MATCHES "DEBUG" )
-    target_compile_options( ${BINARY_NAME} PRIVATE)
+    target_compile_options( ${BINARY_NAME} PRIVATE "-fsigned-char" [[-I]] [[/usr/local/include/]] [[-DNVOICES=NUM_VOICES]] [[-DFAUSTFLOAT=float]] )
 endif()
 
 if( JUCE_BUILD_CONFIGURATION MATCHES "RELEASE" )
-    target_compile_options( ${BINARY_NAME} PRIVATE)
+    target_compile_options( ${BINARY_NAME} PRIVATE "-fsigned-char" [[-I]] [[/usr/local/include/]] [[-DNVOICES=NUM_VOICES]] [[-DFAUSTFLOAT=float]] )
 endif()
 
 find_library(log "log")
 find_library(android "android")
-find_library(glesv2 "GLESv2")
+find_library(glesv3 "GLESv3")
 find_library(egl "EGL")
 
 target_link_libraries( ${BINARY_NAME}
 
     ${log}
     ${android}
-    ${glesv2}
+    ${glesv3}
     ${egl}
     "cpufeatures"
     "oboe"

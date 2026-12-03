@@ -5,7 +5,7 @@
 #include ".\CodeDependencies.iss"
 
 #define MyAppName "EchoMatrix"
-#define MyAppVersion "1.0"
+#define MyAppVersion "2.0"
 #define MyAppPublisher "InprovOid"
 #define MyAppURL "https://improvoid.github.io/"
 #define MyAppExeName "echomatrix.vst3"
@@ -26,7 +26,7 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 ; Uncomment the following line to run in non administrative install mode (install for current user only.)
 ;PrivilegesRequired=lowest
-OutputDir=C:\Projects_Audio\GIT\EchoMatrix\EchoMatrix\Install
+OutputDir=..\..\Install
 OutputBaseFilename=EchoMatrixSetup
 Compression=lzma
 SolidCompression=yes
@@ -39,7 +39,7 @@ ArchitecturesInstallIn64BitMode=x64
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
-Source: "C:\Projects_Audio\GIT\EchoMatrix\EchoMatrix\Builds\VisualStudio2019\x64\Release\VST3\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\VisualStudio2019\x64\Release\VST3\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Icons]
