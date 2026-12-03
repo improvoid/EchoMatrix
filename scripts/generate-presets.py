@@ -33,7 +33,9 @@ PRESET_ROOT = ROOT / "presets"
 HEADER_PATH = ROOT / "EchoMatrix" / "EchoMatrixFactoryPresets.h"
 PARAMETERS_CSV = ROOT / "docs" / "parameters.csv"
 
-CATEGORIES = ("Delay", "Chorus", "Rhythmic", "SpecialFX")
+CATEGORIES = ("Delay", "Chorus", "Rhythmic", "SpecialFX", "All Eight")
+EXPECTED_PER_CATEGORY = 25
+EXPECTED_TOTAL = EXPECTED_PER_CATEGORY * len(CATEGORIES)
 DELAY_UNITS = 6
 MATRIX_SIZE = 8
 EPS = 0.0005
@@ -795,12 +797,243 @@ def build_special_fx() -> list[Preset]:
     return presets
 
 
+def build_all_eight() -> list[Preset]:
+    presets: list[Preset] = []
+
+    def add(
+        name: str,
+        specs: list[tuple[int, float, float, float, float]],
+        inputs: list[tuple[int, str, float]],
+        outputs: list[tuple[int, str, float]],
+        feedback: list[tuple[int, int, float]],
+        dry: float,
+        output: float,
+        sync: dict[int, int] | None = None,
+    ) -> None:
+        presets.append(
+            make_multi(name, "All Eight", specs, inputs, outputs, feedback, dry, dry, output, sync)
+        )
+
+    parallel_inputs = [(unit, "L" if unit % 2 == 0 else "R", 0.45) for unit in range(6)]
+    parallel_outputs = [(unit, "L" if unit % 2 == 0 else "R", 0.18) for unit in range(6)]
+    self_feedback = [(unit, unit, 0.25) for unit in range(6)]
+
+    add(
+        "Six Tap Stereo",
+        [(0, 125, 0.05, 0.0, 0.5), (1, 250, 0.05, 0.0, 0.5),
+         (2, 375, 0.05, 0.0, 0.5), (3, 500, 0.05, 0.0, 0.5),
+         (4, 750, 0.05, 0.0, 0.5), (5, 1000, 0.05, 0.0, 0.5)],
+        parallel_inputs, parallel_outputs, self_feedback, 0.40, 0.95)
+    add(
+        "Six Tap Wide",
+        [(0, 180, 0.05, 0.0, 0.5), (1, 320, 0.05, 0.0, 0.5),
+         (2, 470, 0.05, 0.0, 0.5), (3, 680, 0.05, 0.0, 0.5),
+         (4, 920, 0.05, 0.0, 0.5), (5, 1250, 0.05, 0.0, 0.5)],
+        parallel_inputs, [(u, s, 0.19) for u, s, _g in parallel_outputs],
+        [(u, u, 0.28) for u in range(6)], 0.38, 0.95)
+    add(
+        "Six Tap Short",
+        [(0, 35, 0.05, 0.0, 0.5), (1, 55, 0.05, 0.0, 0.5),
+         (2, 80, 0.05, 0.0, 0.5), (3, 110, 0.05, 0.0, 0.5),
+         (4, 150, 0.05, 0.0, 0.5), (5, 220, 0.05, 0.0, 0.5)],
+        parallel_inputs, [(u, s, 0.20) for u, s, _g in parallel_outputs],
+        [(u, u, 0.10) for u in range(6)], 0.35, 0.98)
+    add(
+        "Six Tap Long",
+        [(0, 600, 0.05, 0.0, 0.5), (1, 800, 0.05, 0.0, 0.5),
+         (2, 1000, 0.05, 0.0, 0.5), (3, 1250, 0.05, 0.0, 0.5),
+         (4, 1500, 0.05, 0.0, 0.5), (5, 1800, 0.05, 0.0, 0.5)],
+        parallel_inputs, parallel_outputs,
+        [(u, u, 0.35) for u in range(6)], 0.30, 0.92)
+
+    chorus_specs = [
+        (0, 8, 0.25, 0.12, 0.5), (1, 11, 0.32, 0.12, 0.5),
+        (2, 14, 0.41, 0.12, 0.5), (3, 18, 0.52, 0.12, 0.5),
+        (4, 23, 0.63, 0.12, 0.5), (5, 29, 0.74, 0.12, 0.5),
+    ]
+    add("Six Voice Chorus", chorus_specs,
+        [(u, "L" if u % 2 == 0 else "R", 0.40) for u in range(6)],
+        parallel_outputs, [(u, u, 0.05) for u in range(6)], 0.45, 0.95)
+
+    slow_chorus = [
+        (0, 12, 0.07, 0.10, 0.5), (1, 16, 0.09, 0.10, 0.5),
+        (2, 20, 0.11, 0.10, 0.5), (3, 25, 0.13, 0.10, 0.5),
+        (4, 31, 0.15, 0.10, 0.5), (5, 38, 0.17, 0.10, 0.5),
+    ]
+    add("Six Voice Slow Chorus", slow_chorus,
+        [(u, "L" if u % 2 == 0 else "R", 0.40) for u in range(6)],
+        parallel_outputs, [(u, u, 0.05) for u in range(6)], 0.45, 0.95)
+
+    fast_chorus = [
+        (0, 6, 1.8, 0.14, 0.5), (1, 8, 2.1, 0.14, 0.5),
+        (2, 10, 2.4, 0.14, 0.5), (3, 13, 2.7, 0.14, 0.5),
+        (4, 17, 3.0, 0.14, 0.5), (5, 22, 3.3, 0.14, 0.5),
+    ]
+    add("Six Voice Fast Chorus", fast_chorus,
+        [(u, "L" if u % 2 == 0 else "R", 0.40) for u in range(6)],
+        parallel_outputs, [(u, u, 0.05) for u in range(6)], 0.45, 0.95)
+
+    cascade_specs = [
+        (0, 100, 0.05, 0.0, 0.5), (1, 150, 0.05, 0.0, 0.5),
+        (2, 225, 0.05, 0.0, 0.5), (3, 340, 0.05, 0.0, 0.5),
+        (4, 510, 0.05, 0.0, 0.5), (5, 765, 0.05, 0.0, 0.5),
+    ]
+    cascade_feedback = [(0, 1, 0.30), (1, 2, 0.30), (2, 3, 0.30),
+                        (3, 4, 0.30), (4, 5, 0.30), (5, 0, 0.30)]
+    add("Six Stage Cascade", cascade_specs,
+        [(0, "L", 0.70), (1, "R", 0.70)], parallel_outputs, cascade_feedback, 0.40, 0.95)
+
+    reverse_specs = [
+        (0, 110, 0.05, 0.0, 0.5), (1, 170, 0.05, 0.0, 0.5),
+        (2, 260, 0.05, 0.0, 0.5), (3, 390, 0.05, 0.0, 0.5),
+        (4, 580, 0.05, 0.0, 0.5), (5, 860, 0.05, 0.0, 0.5),
+    ]
+    reverse_feedback = [(5, 4, 0.30), (4, 3, 0.30), (3, 2, 0.30),
+                        (2, 1, 0.30), (1, 0, 0.30), (0, 5, 0.30)]
+    add("Six Stage Reverse", reverse_specs,
+        [(5, "L", 0.70), (4, "R", 0.70)], parallel_outputs, reverse_feedback, 0.40, 0.95)
+
+    ring_feedback = [(0, 1, 0.20), (1, 2, 0.20), (2, 3, 0.20),
+                     (3, 4, 0.20), (4, 5, 0.20), (5, 0, 0.20)]
+    add(
+        "Six Tap Ring",
+        [(0, 140, 0.05, 0.0, 0.5), (1, 210, 0.05, 0.0, 0.5),
+         (2, 310, 0.05, 0.0, 0.5), (3, 450, 0.05, 0.0, 0.5),
+         (4, 640, 0.05, 0.0, 0.5), (5, 900, 0.05, 0.0, 0.5)],
+        [(0, "L", 0.50), (1, "R", 0.50), (2, "L", 0.20),
+         (3, "R", 0.20), (4, "L", 0.10), (5, "R", 0.10)],
+        parallel_outputs, ring_feedback, 0.40, 0.95)
+
+    cross_feedback = [(0, 3, 0.20), (1, 2, 0.20), (2, 4, 0.20),
+                      (3, 5, 0.20), (4, 1, 0.20), (5, 0, 0.20)] + \
+                     [(u, u, 0.10) for u in range(6)]
+    add(
+        "Six Tap Cross Web",
+        [(0, 220, 0.05, 0.0, 0.5), (1, 330, 0.05, 0.0, 0.5),
+         (2, 450, 0.05, 0.0, 0.5), (3, 600, 0.05, 0.0, 0.5),
+         (4, 800, 0.05, 0.0, 0.5), (5, 1050, 0.05, 0.0, 0.5)],
+        [(0, "L", 0.45), (1, "R", 0.45), (2, "L", 0.25),
+         (3, "R", 0.25), (4, "L", 0.10), (5, "R", 0.10)],
+        parallel_outputs, cross_feedback, 0.40, 0.95)
+
+    pingpong_feedback = [(0, 1, 0.20), (1, 0, 0.20), (2, 3, 0.20),
+                         (3, 2, 0.20), (4, 5, 0.20), (5, 4, 0.20)] + \
+                        [(u, u, 0.15) for u in range(6)]
+    add(
+        "Six Tap Ping-Pong",
+        [(0, 125, 0.05, 0.0, 0.5), (1, 250, 0.05, 0.0, 0.5),
+         (2, 375, 0.05, 0.0, 0.5), (3, 500, 0.05, 0.0, 0.5),
+         (4, 750, 0.05, 0.0, 0.5), (5, 1000, 0.05, 0.0, 0.5)],
+        parallel_inputs, parallel_outputs, pingpong_feedback, 0.40, 0.95)
+
+    add(
+        "Six Tap Drift",
+        [(0, 200, 0.12, 0.02, 0.5), (1, 300, 0.15, 0.02, 0.5),
+         (2, 450, 0.18, 0.02, 0.5), (3, 650, 0.21, 0.02, 0.5),
+         (4, 900, 0.24, 0.02, 0.5), (5, 1200, 0.27, 0.02, 0.5)],
+        parallel_inputs, parallel_outputs,
+        [(u, u, 0.28) for u in range(6)], 0.35, 0.93)
+    add(
+        "Six Tap Warp",
+        [(0, 120, 0.30, 0.20, 0.5), (1, 180, 0.40, 0.20, 0.5),
+         (2, 260, 0.50, 0.20, 0.5), (3, 360, 0.60, 0.20, 0.5),
+         (4, 500, 0.70, 0.20, 0.5), (5, 700, 0.80, 0.20, 0.5)],
+        parallel_inputs, parallel_outputs,
+        [(u, u, 0.20) for u in range(6)], 0.35, 0.92)
+    add(
+        "Six Tap Doppler",
+        [(0, 180, 0.08, 0.30, 0.5), (1, 240, 0.10, 0.30, 0.5),
+         (2, 320, 0.12, 0.30, 0.5), (3, 420, 0.14, 0.30, 0.5),
+         (4, 560, 0.16, 0.30, 0.5), (5, 740, 0.18, 0.30, 0.5)],
+        parallel_inputs, parallel_outputs,
+        [(u, u, 0.20) for u in range(6)], 0.35, 0.92)
+
+    add(
+        "Six Tap Comb",
+        [(0, 7, 0.50, 0.05, 0.5), (1, 11, 0.60, 0.05, 0.5),
+         (2, 17, 0.70, 0.05, 0.5), (3, 23, 0.80, 0.05, 0.5),
+         (4, 31, 0.90, 0.05, 0.5), (5, 41, 1.00, 0.05, 0.5)],
+        [(u, "L" if u % 2 == 0 else "R", 0.35) for u in range(6)],
+        parallel_outputs, [(u, u, 0.35) for u in range(6)], 0.35, 0.92)
+    add(
+        "Six Tap Metal",
+        [(0, 9, 0.80, 0.12, 0.5), (1, 13, 1.00, 0.12, 0.5),
+         (2, 19, 1.20, 0.12, 0.5), (3, 29, 1.40, 0.12, 0.5),
+         (4, 43, 1.60, 0.12, 0.5), (5, 61, 1.80, 0.12, 0.5)],
+        [(u, "L" if u % 2 == 0 else "R", 0.30) for u in range(6)],
+        parallel_outputs, [(u, u, 0.45) for u in range(6)], 0.30, 0.88)
+
+    add(
+        "Six Tap Ambient",
+        [(0, 700, 0.04, 0.03, 0.5), (1, 900, 0.05, 0.03, 0.5),
+         (2, 1100, 0.06, 0.03, 0.5), (3, 1300, 0.07, 0.03, 0.5),
+         (4, 1500, 0.08, 0.03, 0.5), (5, 1800, 0.10, 0.03, 0.5)],
+        [(u, "L" if u % 2 == 0 else "R", 0.30) for u in range(6)],
+        parallel_outputs, [(u, u, 0.45) for u in range(6)], 0.25, 0.85)
+    add(
+        "Six Tap Infinite",
+        [(0, 500, 0.03, 0.05, 0.5), (1, 700, 0.04, 0.05, 0.5),
+         (2, 900, 0.05, 0.05, 0.5), (3, 1200, 0.06, 0.05, 0.5),
+         (4, 1500, 0.07, 0.05, 0.5), (5, 1800, 0.08, 0.05, 0.5)],
+        [(u, "L" if u % 2 == 0 else "R", 0.25) for u in range(6)],
+        parallel_outputs, [(u, u, 0.55) for u in range(6)], 0.20, 0.82)
+
+    web_feedback = [(u, (u + 1) % 6, 0.15) for u in range(6)] + \
+                   [(u, u, 0.35) for u in range(6)]
+    add(
+        "Six Tap Feedback Web",
+        [(0, 250, 0.05, 0.0, 0.5), (1, 350, 0.05, 0.0, 0.5),
+         (2, 450, 0.05, 0.0, 0.5), (3, 600, 0.05, 0.0, 0.5),
+         (4, 800, 0.05, 0.0, 0.5), (5, 1000, 0.05, 0.0, 0.5)],
+        [(u, "L" if u % 2 == 0 else "R", 0.30) for u in range(6)],
+        parallel_outputs, web_feedback, 0.30, 0.88)
+
+    sync_16ths = {0: 2, 1: 4, 2: 5, 3: 7, 4: 8, 5: 10}
+    add(
+        "Six Tap 16ths",
+        [(u, nominal_ms(div), 0.05, 0.0, 0.5) for u, div in sync_16ths.items()],
+        parallel_inputs, parallel_outputs,
+        [(u, u, 0.10) for u in range(6)], 0.40, 0.95, sync_16ths)
+
+    sync_triplets = {0: 1, 1: 3, 2: 6, 3: 9, 4: 11, 5: 13}
+    add(
+        "Six Tap Triplets",
+        [(u, nominal_ms(div), 0.05, 0.0, 0.5) for u, div in sync_triplets.items()],
+        parallel_inputs, parallel_outputs,
+        [(u, u, 0.10) for u in range(6)], 0.40, 0.95, sync_triplets)
+
+    sync_poly = {0: 2, 1: 3, 2: 5, 3: 6, 4: 8, 5: 10}
+    add(
+        "Six Tap Polyrhythm",
+        [(u, nominal_ms(div), 0.05, 0.0, 0.5) for u, div in sync_poly.items()],
+        parallel_inputs, parallel_outputs,
+        [(u, u, 0.12) for u in range(6)], 0.38, 0.93, sync_poly)
+
+    sync_dotted = {0: 4, 1: 7, 2: 10, 3: 12, 4: 13, 5: 11}
+    add(
+        "Six Tap Dotted",
+        [(u, nominal_ms(div), 0.05, 0.0, 0.5) for u, div in sync_dotted.items()],
+        parallel_inputs, parallel_outputs,
+        [(u, u, 0.12) for u in range(6)], 0.38, 0.93, sync_dotted)
+
+    add(
+        "Six Tap Event Horizon",
+        [(0, 200, 0.04, 0.04, 0.5), (1, 400, 0.05, 0.04, 0.5),
+         (2, 800, 0.06, 0.04, 0.5), (3, 1200, 0.07, 0.04, 0.5),
+         (4, 1600, 0.08, 0.04, 0.5), (5, 1900, 0.09, 0.04, 0.5)],
+        [(u, "L" if u % 2 == 0 else "R", 0.30) for u in range(6)],
+        parallel_outputs, [(u, u, 0.50) for u in range(6)], 0.20, 0.80)
+
+    return presets
+
+
 def build_catalog() -> list[Preset]:
     presets: list[Preset] = []
     presets.extend(build_delays())
     presets.extend(build_choruses())
     presets.extend(build_rhythmics())
     presets.extend(build_special_fx())
+    presets.extend(build_all_eight())
 
     seen: set[str] = set()
     for preset in presets:
@@ -932,19 +1165,48 @@ def validate_preset(
         if not any(delay.sync_division is not None for delay in preset.delays):
             errors.append("Rhythmic preset has no tempo sync")
 
+    if preset.category == "All Eight":
+        if len(active_units) != 6:
+            errors.append(f"All Eight preset uses {len(active_units)} delays, expected all 6")
+
+        from_input = [False] * MATRIX_SIZE
+        to_output = [False] * MATRIX_SIZE
+        from_input[6] = from_input[7] = True
+        to_output[6] = to_output[7] = True
+
+        for _ in range(MATRIX_SIZE):
+            for source in range(MATRIX_SIZE):
+                for destination in range(MATRIX_SIZE):
+                    if matrix[source][destination] <= EPS:
+                        continue
+                    if from_input[source]:
+                        from_input[destination] = True
+                    if to_output[destination]:
+                        to_output[source] = True
+
+        for unit in range(6):
+            if not from_input[unit]:
+                errors.append(f"delay U{unit} is not reachable from an input")
+            if not to_output[unit]:
+                errors.append(f"delay U{unit} cannot reach an output")
+            if sum(matrix[unit]) <= EPS:
+                errors.append(f"delay U{unit} has no outgoing routing")
+            if sum(matrix[source][unit] for source in range(MATRIX_SIZE)) <= EPS:
+                errors.append(f"delay U{unit} has no incoming routing")
+
     return errors
 
 
 def validate_catalog(presets: list[Preset], ranges: dict[str, tuple[float, float, float]]) -> None:
     errors: list[str] = []
 
-    if len(presets) != 100:
-        errors.append(f"expected 100 presets, found {len(presets)}")
+    if len(presets) != EXPECTED_TOTAL:
+        errors.append(f"expected {EXPECTED_TOTAL} presets, found {len(presets)}")
 
     for category in CATEGORIES:
         count = sum(1 for preset in presets if preset.category == category)
-        if count != 25:
-            errors.append(f"{category}: expected 25 presets, found {count}")
+        if count != EXPECTED_PER_CATEGORY:
+            errors.append(f"{category}: expected {EXPECTED_PER_CATEGORY} presets, found {count}")
 
     for preset in presets:
         if preset.category not in CATEGORIES:

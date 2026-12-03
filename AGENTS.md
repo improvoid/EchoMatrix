@@ -45,8 +45,8 @@ Current feature set:
 - **89 host parameters**: 1 output gain, 24 delay controls, 64 matrix gains,
 - custom JUCE editor with a 2.5D rotatable delay cloud, inspector, and 8 × 8
   matrix grid,
-- 100 built-in factory presets in Delay, Chorus, Rhythmic, and SpecialFX
-  categories, plus category-aware XML user presets,
+- 125 built-in factory presets in Delay, Chorus, Rhythmic, SpecialFX, and
+  All Eight categories, plus category-aware XML user presets,
 - structural templates with four apply modes,
 - delay copy/paste, duplicate, add-tap, matrix row/column tools, undo history
   with up to 32 snapshots,
@@ -68,7 +68,7 @@ binary.
 | `EchoMatrix.dsp` | **Source of truth for the DSP.** Small because delays and matrix are generated with `par(...)` recursion. |
 | `EchoMatrix/FaustPluginProcessor.cpp` | 16.5K-line generated C++ (Faust + JUCE wrapper) with manual patches and the custom-editor/sync hooks. One translation unit. |
 | `EchoMatrix/EchoMatrixCustomEditor.h` | 4.5K-line header included by the generated file. All custom UI, presets, templates, randomizer, sync UI. |
-| `EchoMatrix/EchoMatrixFactoryPresets.h` | Generated embedded XML catalog of the 100 factory presets. Do not hand-edit. |
+| `EchoMatrix/EchoMatrixFactoryPresets.h` | Generated embedded XML catalog of the 125 factory presets. Do not hand-edit. |
 | `presets/` | Readable source XML for the factory catalog, one folder per category. |
 | `scripts/generate-presets.py` | Validates the catalog and regenerates the XML and embedded header. |
 | `EchoMatrix/EchoMatrixSync.h` | JUCE-free tempo-sync state, division table, and host-state encoding. |
@@ -219,7 +219,7 @@ Editor behavior:
 - U6/U7 are displayed as **L/R** everywhere in the custom UI, but their
   underlying parameter paths remain `U6`/`U7`.
 - The preset bar has a category filter. The preset list is filtered and grouped
-  with section headings; 100 factory presets plus user presets are available.
+  with section headings; 125 factory presets plus user presets are available.
 - The factory catalog is parsed from embedded XML; user presets are saved under
   a category subfolder and scanned recursively.
 
@@ -533,7 +533,7 @@ High-value follow-ups:
 
 - `getTailLengthSeconds()` still returns 0; override it or declare
   `tail_sec` with a newer Faust. Long feedback tails can be cut by hosts.
-- No host program list (`getNumPrograms()` is 1); the 100 factory presets are
+- No host program list (`getNumPrograms()` is 1); the 125 factory presets are
   available only through the custom preset bar.
 - No limiter, DC blocker, feedback damping, or saturation. Highly resonant
   patches can overload.
@@ -564,7 +564,7 @@ High-value follow-ups:
 - Working tree contains uncommitted changes: version bump, portable build
   scripts (`scripts/build.ps1`, `common.ps1`, `setup-juce.ps1`), regenerated
   JUCE 8 project files, docs updates, a 10% larger default cloud view, and the
-  new 100-preset factory catalog (`presets/`,
+  new 125-preset factory catalog (`presets/`,
   `EchoMatrix/EchoMatrixFactoryPresets.h`, `scripts/generate-presets.py`).
 - The Release VST3 was rebuilt after the preset/category changes, copied to
   `%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3`, and validated with

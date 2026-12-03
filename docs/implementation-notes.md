@@ -107,8 +107,8 @@ Top bar:
 
 Factory presets:
 
-- 100 built-in presets, 25 each in **Delay**, **Chorus**, **Rhythmic**, and
-  **SpecialFX**,
+- 125 built-in presets, 25 each in **Delay**, **Chorus**, **Rhythmic**,
+  **SpecialFX**, and **All Eight**,
 - all strict true-stereo: both input channels used, both output channels fed,
   at least two non-identical delay settings, and non-identical left/right output
   routing,
@@ -397,12 +397,16 @@ The standalone build was launched and visually checked:
 
 ### Factory preset catalog
 
-- `scripts/generate-presets.py --check` validates 100 presets: 25 per category,
+- `scripts/generate-presets.py --check` validates 125 presets: 25 per category,
   string IDs/ranges, audibility, feedback/headroom limits, strict stereo
   asymmetry, active-delay uniqueness, and sync indices.
 - The standalone editor opens with `All` selected and the preset menu grouped by
   `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`, and `Uncategorised`.
 - Selecting the `Chorus` category shows exactly the 25 Chorus presets plus Init.
+- Selecting `All Eight` shows exactly the 25 All Eight presets plus Init; loading
+  `Six Tap Stereo` reports “Loaded factory preset”.
+- The validator rejects All Eight presets that do not use every delay in an
+  audible path.
 - Loading `1/8 Ping-Pong` reports “Loaded factory preset”, selects the synced
   delay, and shows `1/8 = 250.0 ms` at 120 BPM.
 - Saving with `Chorus` selected writes
@@ -415,7 +419,7 @@ The standalone build was launched and visually checked:
 ## 4. Known limitations / follow-ups
 
 - Preset **Delete** is immediate; there is no confirmation dialog.
-- The 100 factory presets are embedded in the plugin; there is no host program
+- The 125 factory presets are embedded in the plugin; there is no host program
   list (`getNumPrograms()` is still 1).
 - A pre-category user preset in the root preset folder remains
   `Uncategorised` until moved into a category folder or given a `category`
@@ -458,8 +462,8 @@ The standalone build was launched and visually checked:
 | File | Change |
 | --- | --- |
 | `EchoMatrix/EchoMatrixCustomEditor.h` | New custom editor, cloud, inspector, matrix grid, preset manager; category filter, XML parser, strict-stereo catalog loading. |
-| `EchoMatrix/EchoMatrixFactoryPresets.h` | Generated embedded XML for the 100 factory presets. |
-| `presets/` | 100 source preset XML files, 25 per category. |
+| `EchoMatrix/EchoMatrixFactoryPresets.h` | Generated embedded XML for the 125 factory presets. |
+| `presets/` | 125 source preset XML files, 25 per category. |
 | `scripts/generate-presets.py` | Catalog authoring, validation, and embedded-header generation. |
 | `docs/presets.md` | Catalog, schema, storage, stereo contract, and generation workflow. |
 | `EchoMatrix/FaustPluginProcessor.cpp` | Include the custom header; `createEditor()` returns the custom editor. |

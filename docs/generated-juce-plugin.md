@@ -262,7 +262,7 @@ What this gives you:
 - **No versioning, no count, no validation.** The stream is just path/value
   pairs. If the set of paths changes, old states silently ignore unknown paths
   and leave new paths at their current/default values.
-- **The custom editor adds an in-plugin preset manager.** It embeds 100 factory
+- **The custom editor adds an in-plugin preset manager.** It embeds 125 factory
   presets in `EchoMatrixFactoryPresets.h`, saves/loads XML preset files under
   `%APPDATA%\EchoMatrix\Presets\<Category>`, and filters the preset list by
   category.

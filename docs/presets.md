@@ -1,7 +1,7 @@
 # Presets and the factory catalog
 
-**Status:** implemented. The plugin ships with **100 factory presets**, 25 in
-each of four categories, all strict true-stereo. User presets are stored by
+**Status:** implemented. The plugin ships with **125 factory presets**, 25 in
+each of five categories, all strict true-stereo. User presets are stored by
 category under `%APPDATA%\EchoMatrix\Presets`.
 
 ## 1. Categories
@@ -12,10 +12,11 @@ category under `%APPDATA%\EchoMatrix\Presets`.
 | **Chorus** | Short modulated delays: slow/wide, fast/rotary, deep/vibrato, multi-voice ensemble, flanged/comb textures. |
 | **Rhythmic** | Host-tempo-synced patterns: straight, dotted, triplet, polyrhythm, multi-tap, staccato. |
 | **SpecialFX** | Long feedback networks, metallic combs, doppler motion, chaotic-but-bounded textures, spatial movement. |
+| **All Eight** | Structural patches that use all six delays in an audible path, with both stereo inputs and outputs active. |
 
 `Uncategorised` is an internal fallback for legacy user presets that have no
 `category` attribute and are not inside a category folder. It is not one of the
-four catalog categories.
+five catalog categories.
 
 ## 2. Storage
 
@@ -34,6 +35,7 @@ presets/Delay/*.echomatrix.xml
 presets/Chorus/*.echomatrix.xml
 presets/Rhythmic/*.echomatrix.xml
 presets/SpecialFX/*.echomatrix.xml
+presets/All Eight/*.echomatrix.xml
 ```
 
 Factory presets are read-only and always available; they do not depend on
@@ -49,6 +51,7 @@ New user presets are saved into a category folder:
 %APPDATA%\EchoMatrix\Presets\Chorus\*.echomatrix.xml
 %APPDATA%\EchoMatrix\Presets\Rhythmic\*.echomatrix.xml
 %APPDATA%\EchoMatrix\Presets\SpecialFX\*.echomatrix.xml
+%APPDATA%\EchoMatrix\Presets\All Eight\*.echomatrix.xml
 ```
 
 On Windows this is typically:
@@ -67,7 +70,7 @@ Templates remain separate:
 ```
 
 The factory presets are **not** automatically added to the Templates menu; the
-template menu keeps a small curated set so it does not grow to 100 entries.
+template menu keeps a small curated set so it does not grow to 125 entries.
 
 ## 3. XML schema
 
@@ -80,7 +83,7 @@ template menu keeps a small curated set so it does not grow to 100 entries.
 </EchoMatrixPreset>
 ```
 
-- `category` is one of `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`.
+- `category` is one of `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`, `All Eight`.
 - `version` is written as `2`; version 1 files load unchanged.
 - Factory XML may be sparse because loading resets the DSP UI first.
 - User presets written by the plugin contain all 89 parameter values.
@@ -95,7 +98,7 @@ folder name, then falls back to `Uncategorised`.
 The top bar has:
 
 ```text
-Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/Uncategorised] | Preset list | name | Save ...
+Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/All Eight/Uncategorised] | Preset list | name | Save ...
 ```
 
 - The preset list is filtered by category.
@@ -122,6 +125,8 @@ Every catalog preset must pass all of these checks:
 8. Every destination column has a gain sum at or below 1.0.
 9. All parameter values are inside their documented ranges.
 10. Rhythmic presets carry at least one tempo-sync state.
+11. **All Eight** presets use all six delays, each reachable from an input,
+    able to reach an output, and carrying nonzero incoming and outgoing routing.
 
 A single centered mono delay routed equally to both outputs is therefore not a
 valid catalog preset. Names containing “Mono” are avoided.
@@ -166,6 +171,15 @@ Ghost Taps, Infinite Cloud, Infinite Regression, Metal Comb, Orbit, Phase Web,
 Pulse Field, Resonant Web, Rubber Room, Slow Motion, Stereo Mirage, Stereo
 Tunnel, Stereo Wormhole, Warped Echo.
 
+### All Eight (25)
+
+Six Stage Cascade, Six Stage Reverse, Six Tap 16ths, Six Tap Ambient, Six Tap
+Comb, Six Tap Cross Web, Six Tap Doppler, Six Tap Dotted, Six Tap Drift, Six Tap
+Event Horizon, Six Tap Feedback Web, Six Tap Infinite, Six Tap Long, Six Tap
+Metal, Six Tap Ping-Pong, Six Tap Polyrhythm, Six Tap Ring, Six Tap Short, Six
+Tap Stereo, Six Tap Triplets, Six Tap Warp, Six Tap Wide, Six Voice Chorus, Six
+Voice Fast Chorus, Six Voice Slow Chorus.
+
 ## 7. Generating and validating
 
 The authoring tool is:
@@ -190,9 +204,10 @@ python scripts/generate-presets.py --embed-only
 ```
 
 The validator reads `docs/parameters.csv` for IDs, ranges, and defaults. It
-checks the 100/25-per-category counts, parameter ranges, audibility, feedback
-stability, headroom, stereo asymmetry, active-delay uniqueness, and sync
-indices. A failure prints per-preset diagnostics and exits non-zero.
+checks the 125 presets with 25 per category, parameter ranges, audibility,
+feedback stability, headroom, stereo asymmetry, active-delay uniqueness, sync
+indices, and the All Eight “all six delays in an audible path” rule. A failure
+prints per-preset diagnostics and exits non-zero.
 
 Do not hand-edit `EchoMatrixFactoryPresets.h`; it is generated. Edit the XML
 files and run `--embed-only`, or edit the recipe definitions in the Python
@@ -219,12 +234,13 @@ If adding a new category, update:
 
 ## 9. Testing checklist
 
-- All 100 presets load from the category-filtered list.
+- All 125 presets load from the category-filtered list.
 - `Init` remains available.
 - A legacy root-level user preset appears under `Uncategorised`.
 - Saving with a selected category writes to the matching subfolder and sets
   `category` in the XML.
 - Rhythmic presets show the expected sync division and BPM-derived delay time.
+- All Eight presets use all six delays and remain audible from both inputs.
 - Both output channels are active and the image is audibly stereo.
 - No preset is silent, runaway, or unexpectedly loud.
 - Host session save/reload still restores values and sync.

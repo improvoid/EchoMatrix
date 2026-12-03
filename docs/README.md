@@ -12,8 +12,8 @@ points back into these documents.
 **Status:** the custom editor, preset manager, patch templates, delay
 copy/paste and add-tap tools, constrained random patch generator, per-delay
 host-tempo sync, and Release VST3 are implemented and built. The factory
-catalog now contains 100 strict-stereo presets across Delay, Chorus, Rhythmic,
-and SpecialFX. See [`presets.md`](presets.md) for the catalog and
+catalog now contains 125 strict-stereo presets across Delay, Chorus, Rhythmic,
+SpecialFX, and All Eight. See [`presets.md`](presets.md) for the catalog and
 [`implementation-notes.md`](implementation-notes.md) for what shipped, the
 build fixes, and the pluginval results.
 
@@ -42,7 +42,7 @@ are generated algorithmically with `par(...)` and recursion.
 | `EchoMatrix.dsp` | The complete DSP source. This is the source of truth for the algorithm. |
 | `EchoMatrix/FaustPluginProcessor.cpp` | Generated C++ (Faust 2.32.16) plus the JUCE plugin wrapper. Contains the DSP, generic JUCE UI, host parameters, state save/restore, and the include/hook for the custom editor. |
 | `EchoMatrix/EchoMatrixCustomEditor.h` | Custom editor: 3D cloud, inspector, 8 × 8 matrix grid, preset manager, templates, copy/paste, add-tap, random patch generator, tempo sync UI. |
-| `EchoMatrix/EchoMatrixFactoryPresets.h` | Generated embedded catalog of 100 factory preset XML documents. |
+| `EchoMatrix/EchoMatrixFactoryPresets.h` | Generated embedded catalog of 125 factory preset XML documents. |
 | `presets/` | Readable source XML for the factory catalog, one folder per category. |
 | `scripts/generate-presets.py` | Validates the catalog and regenerates the XML/embedded header. |
 | `EchoMatrix/EchoMatrixSync.h` | Shared tempo-sync state and note-division math used by the processor and editor. |
