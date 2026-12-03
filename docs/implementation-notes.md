@@ -108,7 +108,7 @@ Top bar:
 Factory presets:
 
 - 125 built-in presets, 25 each in **Delay**, **Chorus**, **Rhythmic**,
-  **SpecialFX**, and **All Eight**,
+  **SpecialFX**, and **All Six**,
 - all strict true-stereo: both input channels used, both output channels fed,
   at least two non-identical delay settings, and non-identical left/right output
   routing,
@@ -374,7 +374,7 @@ The standalone build was launched and visually checked:
 - Matrix tab shows the 8 × 8 grid with the expected values.
 - Output gain knob reflects the default 0.9.
 - **Templates** opens with Replace Patch, Keep Times, Keep Modulation, and
-  Merge Routing submenus; all eight built-ins are listed.
+  Merge Routing submenus; All Six built-ins are listed.
 - **4-Tap Rhythmic** (Replace Patch) activates U0..U3 with the expected taps,
   self-loop rings, and output routing.
 - **Random > New Random Patch** produces a sparse, active cloud with a
@@ -403,9 +403,9 @@ The standalone build was launched and visually checked:
 - The standalone editor opens with `All` selected and the preset menu grouped by
   `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`, and `Uncategorised`.
 - Selecting the `Chorus` category shows exactly the 25 Chorus presets plus Init.
-- Selecting `All Eight` shows exactly the 25 All Eight presets plus Init; loading
+- Selecting `All Six` shows exactly the 25 All Six presets plus Init; loading
   `Six Tap Stereo` reports “Loaded factory preset”.
-- The validator rejects All Eight presets that do not use every delay in an
+- The validator rejects All Six presets that do not use every delay in an
   audible path.
 - Loading `1/8 Ping-Pong` reports “Loaded factory preset”, selects the synced
   delay, and shows `1/8 = 250.0 ms` at 120 BPM.

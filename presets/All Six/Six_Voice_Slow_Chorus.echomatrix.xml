@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Voice Slow Chorus" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Voice Slow Chorus" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="12" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="16" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="20" />

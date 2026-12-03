@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Cross Web" version="2" category="All Eight">
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="220" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="330" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="450" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U3" value="600" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U4" value="800" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U5" value="1050" />
+<EchoMatrixPreset name="Six Tap Stereo" version="2" category="All Six">
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="125" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="250" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="375" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U3" value="500" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U4" value="750" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U5" value="1000" />
   <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U0" value="0" />
   <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U1" value="0" />
   <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U2" value="0" />
@@ -25,30 +25,24 @@
   <PARAM id="/EchoMatrix/Delays/ModWave/MW_U4" value="0.5" />
   <PARAM id="/EchoMatrix/Delays/ModWave/MW_U5" value="0.5" />
   <PARAM id="/EchoMatrix/Delays/Output_Gain" value="0.95" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U0" value="0.1" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U3" value="0.2" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U0" value="0.25" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U6" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U1" value="0.1" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U2" value="0.2" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U1" value="0.25" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U7" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_2_Out/U2_to_U2" value="0.1" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_2_Out/U2_to_U4" value="0.2" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_2_Out/U2_to_U2" value="0.25" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_2_Out/U2_to_U6" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_3_Out/U3_to_U3" value="0.1" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_3_Out/U3_to_U5" value="0.2" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_3_Out/U3_to_U3" value="0.25" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_3_Out/U3_to_U7" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_4_Out/U4_to_U1" value="0.2" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_4_Out/U4_to_U4" value="0.1" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_4_Out/U4_to_U4" value="0.25" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_4_Out/U4_to_U6" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_5_Out/U5_to_U0" value="0.2" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_5_Out/U5_to_U5" value="0.1" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_5_Out/U5_to_U5" value="0.25" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_5_Out/U5_to_U7" value="0.18" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U0" value="0.45" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U2" value="0.25" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U4" value="0.1" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U2" value="0.45" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U4" value="0.45" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U6" value="0.4" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U1" value="0.45" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U3" value="0.25" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U5" value="0.1" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U3" value="0.45" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U5" value="0.45" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.4" />
 </EchoMatrixPreset>

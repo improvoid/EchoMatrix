@@ -72,7 +72,7 @@ namespace EchoMatrixIds
 /** Preset categories shared by the factory catalog, user files, and the UI. */
 namespace EchoMatrixPresets
 {
-    enum class Category { delay = 0, chorus, rhythmic, specialFx, allEight, uncategorised };
+    enum class Category { delay = 0, chorus, rhythmic, specialFx, allSix, uncategorised };
 
     inline const char* name (Category category)
     {
@@ -82,7 +82,7 @@ namespace EchoMatrixPresets
             case Category::chorus:        return "Chorus";
             case Category::rhythmic:      return "Rhythmic";
             case Category::specialFx:     return "SpecialFX";
-            case Category::allEight:      return "All Eight";
+            case Category::allSix:        return "All Six";
             case Category::uncategorised: return "Uncategorised";
         }
 
@@ -102,7 +102,7 @@ namespace EchoMatrixPresets
             case Category::chorus:        return 1;
             case Category::rhythmic:      return 2;
             case Category::specialFx:     return 3;
-            case Category::allEight:      return 4;
+            case Category::allSix:        return 4;
             case Category::uncategorised: return 5;
         }
 
@@ -119,8 +119,8 @@ namespace EchoMatrixPresets
         if (text.equalsIgnoreCase ("SpecialFX"))      return Category::specialFx;
         if (text.equalsIgnoreCase ("Special FX"))     return Category::specialFx;
         if (text.equalsIgnoreCase ("Special Effects")) return Category::specialFx;
-        if (text.equalsIgnoreCase ("All Eight"))      return Category::allEight;
-        if (text.equalsIgnoreCase ("AllEight"))       return Category::allEight;
+        if (text.equalsIgnoreCase ("All Six"))        return Category::allSix;
+        if (text.equalsIgnoreCase ("AllSix"))         return Category::allSix;
         if (text.equalsIgnoreCase ("Uncategorised"))  return Category::uncategorised;
         if (text.equalsIgnoreCase ("Uncategorized"))  return Category::uncategorised;
 
@@ -1676,7 +1676,7 @@ public:
         categoryBox.addItem ("Chorus", 3);
         categoryBox.addItem ("Rhythmic", 4);
         categoryBox.addItem ("SpecialFX", 5);
-        categoryBox.addItem ("All Eight", 6);
+        categoryBox.addItem ("All Six", 6);
         categoryBox.addItem ("Uncategorised", 7);
         categoryBox.setSelectedId (1, juce::dontSendNotification);
         categoryBox.onChange = [this] { refreshPresetList (-1); };
@@ -4354,7 +4354,7 @@ private:
         menu.addItem (2, "Save to Chorus");
         menu.addItem (3, "Save to Rhythmic");
         menu.addItem (4, "Save to SpecialFX");
-        menu.addItem (5, "Save to All Eight");
+        menu.addItem (5, "Save to All Six");
 
         juce::Component::SafePointer<EchoMatrixCustomEditor> safe (this);
         menu.showMenuAsync (

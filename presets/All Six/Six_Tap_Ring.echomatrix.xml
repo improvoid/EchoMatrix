@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Triplets" version="2" category="All Eight">
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="83.3333" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="166.6667" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="333.3333" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U3" value="666.6667" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U4" value="1000" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U5" value="2000" />
+<EchoMatrixPreset name="Six Tap Ring" version="2" category="All Six">
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="140" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="210" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="310" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U3" value="450" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U4" value="640" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U5" value="900" />
   <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U0" value="0" />
   <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U1" value="0" />
   <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U2" value="0" />
@@ -25,30 +25,24 @@
   <PARAM id="/EchoMatrix/Delays/ModWave/MW_U4" value="0.5" />
   <PARAM id="/EchoMatrix/Delays/ModWave/MW_U5" value="0.5" />
   <PARAM id="/EchoMatrix/Delays/Output_Gain" value="0.95" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U0" value="0.1" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U1" value="0.2" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_0_Out/U0_to_U6" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U1" value="0.1" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U2" value="0.2" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_1_Out/U1_to_U7" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_2_Out/U2_to_U2" value="0.1" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_2_Out/U2_to_U3" value="0.2" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_2_Out/U2_to_U6" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_3_Out/U3_to_U3" value="0.1" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_3_Out/U3_to_U4" value="0.2" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_3_Out/U3_to_U7" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_4_Out/U4_to_U4" value="0.1" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_4_Out/U4_to_U5" value="0.2" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_4_Out/U4_to_U6" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_5_Out/U5_to_U5" value="0.1" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_5_Out/U5_to_U0" value="0.2" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_5_Out/U5_to_U7" value="0.18" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U0" value="0.45" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U2" value="0.45" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U4" value="0.45" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U0" value="0.5" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U2" value="0.2" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U4" value="0.1" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_6_Out/U6_to_U6" value="0.4" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U1" value="0.45" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U3" value="0.45" />
-  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U5" value="0.45" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U1" value="0.5" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U3" value="0.2" />
+  <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U5" value="0.1" />
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.4" />
-  <SYNC unit="0" enabled="1" division="1" />
-  <SYNC unit="1" enabled="1" division="3" />
-  <SYNC unit="2" enabled="1" division="6" />
-  <SYNC unit="3" enabled="1" division="9" />
-  <SYNC unit="4" enabled="1" division="11" />
-  <SYNC unit="5" enabled="1" division="13" />
 </EchoMatrixPreset>

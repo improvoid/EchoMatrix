@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Event Horizon" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Event Horizon" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="200" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="400" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="800" />

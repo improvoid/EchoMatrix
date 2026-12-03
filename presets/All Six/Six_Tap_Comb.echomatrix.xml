@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Comb" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Comb" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="7" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="11" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="17" />

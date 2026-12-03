@@ -13,7 +13,7 @@ points back into these documents.
 copy/paste and add-tap tools, constrained random patch generator, per-delay
 host-tempo sync, and Release VST3 are implemented and built. The factory
 catalog now contains 125 strict-stereo presets across Delay, Chorus, Rhythmic,
-SpecialFX, and All Eight. See [`presets.md`](presets.md) for the catalog and
+SpecialFX, and All Six. See [`presets.md`](presets.md) for the catalog and
 [`implementation-notes.md`](implementation-notes.md) for what shipped, the
 build fixes, and the pluginval results.
 

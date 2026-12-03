@@ -1,23 +1,23 @@
 <?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Voice Chorus" version="2" category="All Eight">
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="8" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="11" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="14" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U3" value="18" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U4" value="23" />
-  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U5" value="29" />
-  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U0" value="0.12" />
-  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U1" value="0.12" />
-  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U2" value="0.12" />
-  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U3" value="0.12" />
-  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U4" value="0.12" />
-  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U5" value="0.12" />
-  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U0" value="0.25" />
-  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U1" value="0.32" />
-  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U2" value="0.41" />
-  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U3" value="0.52" />
-  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U4" value="0.63" />
-  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U5" value="0.74" />
+<EchoMatrixPreset name="Six Voice Fast Chorus" version="2" category="All Six">
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="6" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="8" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="10" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U3" value="13" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U4" value="17" />
+  <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U5" value="22" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U0" value="0.14" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U1" value="0.14" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U2" value="0.14" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U3" value="0.14" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U4" value="0.14" />
+  <PARAM id="/EchoMatrix/Delays/ModDepth/MD_U5" value="0.14" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U0" value="1.8" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U1" value="2.1" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U2" value="2.4" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U3" value="2.7" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U4" value="3" />
+  <PARAM id="/EchoMatrix/Delays/ModFreq/MF_U5" value="3.3" />
   <PARAM id="/EchoMatrix/Delays/ModWave/MW_U0" value="0.5" />
   <PARAM id="/EchoMatrix/Delays/ModWave/MW_U1" value="0.5" />
   <PARAM id="/EchoMatrix/Delays/ModWave/MW_U2" value="0.5" />

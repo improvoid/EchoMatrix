@@ -46,7 +46,7 @@ Current feature set:
 - custom JUCE editor with a 2.5D rotatable delay cloud, inspector, and 8 × 8
   matrix grid,
 - 125 built-in factory presets in Delay, Chorus, Rhythmic, SpecialFX, and
-  All Eight categories, plus category-aware XML user presets,
+  All Six categories, plus category-aware XML user presets,
 - structural templates with four apply modes,
 - delay copy/paste, duplicate, add-tap, matrix row/column tools, undo history
   with up to 32 snapshots,

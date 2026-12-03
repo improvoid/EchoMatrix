@@ -2638,7 +2638,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.3" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Stage Cascade" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Stage Cascade" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="100" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="150" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="225" />
@@ -2682,7 +2682,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.4" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Stage Reverse" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Stage Reverse" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="110" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="170" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="260" />
@@ -2726,7 +2726,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.4" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap 16ths" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap 16ths" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="125" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="187.5" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="250" />
@@ -2780,7 +2780,7 @@ namespace EchoMatrixFactoryPresets
   <SYNC unit="5" enabled="1" division="10" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Ambient" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Ambient" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="700" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="900" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="1100" />
@@ -2828,7 +2828,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.25" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Comb" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Comb" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="7" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="11" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="17" />
@@ -2876,7 +2876,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.35" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Cross Web" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Cross Web" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="220" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="330" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="450" />
@@ -2930,7 +2930,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.4" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Doppler" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Doppler" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="180" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="240" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="320" />
@@ -2978,7 +2978,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.35" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Dotted" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Dotted" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="187.5" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="375" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="750" />
@@ -3032,7 +3032,7 @@ namespace EchoMatrixFactoryPresets
   <SYNC unit="5" enabled="1" division="11" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Drift" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Drift" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="200" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="300" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="450" />
@@ -3080,7 +3080,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.35" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Event Horizon" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Event Horizon" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="200" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="400" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="800" />
@@ -3128,7 +3128,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.2" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Feedback Web" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Feedback Web" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="250" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="350" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="450" />
@@ -3182,7 +3182,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.3" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Infinite" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Infinite" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="500" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="700" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="900" />
@@ -3230,7 +3230,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.2" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Long" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Long" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="600" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="800" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="1000" />
@@ -3278,7 +3278,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.3" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Metal" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Metal" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="9" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="13" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="19" />
@@ -3326,7 +3326,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.3" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Ping-Pong" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Ping-Pong" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="125" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="250" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="375" />
@@ -3380,7 +3380,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.4" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Polyrhythm" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Polyrhythm" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="125" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="166.6667" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="250" />
@@ -3434,7 +3434,7 @@ namespace EchoMatrixFactoryPresets
   <SYNC unit="5" enabled="1" division="10" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Ring" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Ring" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="140" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="210" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="310" />
@@ -3482,7 +3482,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.4" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Short" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Short" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="35" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="55" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="80" />
@@ -3530,7 +3530,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.35" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Stereo" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Stereo" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="125" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="250" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="375" />
@@ -3578,7 +3578,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.4" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Triplets" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Triplets" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="83.3333" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="166.6667" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="333.3333" />
@@ -3632,7 +3632,7 @@ namespace EchoMatrixFactoryPresets
   <SYNC unit="5" enabled="1" division="13" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Warp" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Warp" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="120" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="180" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="260" />
@@ -3680,7 +3680,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.35" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Tap Wide" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Tap Wide" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="180" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="320" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="470" />
@@ -3728,7 +3728,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.38" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Voice Chorus" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Voice Chorus" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="8" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="11" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="14" />
@@ -3776,7 +3776,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.45" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Voice Fast Chorus" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Voice Fast Chorus" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="6" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="8" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="10" />
@@ -3824,7 +3824,7 @@ namespace EchoMatrixFactoryPresets
   <PARAM id="/EchoMatrix/MatrixMixer/Unit_7_Out/U7_to_U7" value="0.45" />
 </EchoMatrixPreset>)EMPRESET",
         R"EMPRESET(<?xml version='1.0' encoding='utf-8'?>
-<EchoMatrixPreset name="Six Voice Slow Chorus" version="2" category="All Eight">
+<EchoMatrixPreset name="Six Voice Slow Chorus" version="2" category="All Six">
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U0" value="12" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U1" value="16" />
   <PARAM id="/EchoMatrix/Delays/Delay_Time/DT_U2" value="20" />

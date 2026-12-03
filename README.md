@@ -29,7 +29,7 @@ and provides:
 - a rotatable 3D delay cloud and an 8 × 8 matrix grid,
 - a docked inspector for delay, modulation, connection, and output-gain editing,
 - an XML preset manager with 125 factory presets across Delay, Chorus, Rhythmic,
-  SpecialFX, and All Eight categories, plus category-filtered user presets,
+  SpecialFX, and All Six categories, plus category-filtered user presets,
 - structural templates with replace, keep-times, keep-modulation, and
   merge-routing modes,
 - delay copy/paste, duplicate, and add-tap tools,

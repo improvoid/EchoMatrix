@@ -33,7 +33,7 @@ PRESET_ROOT = ROOT / "presets"
 HEADER_PATH = ROOT / "EchoMatrix" / "EchoMatrixFactoryPresets.h"
 PARAMETERS_CSV = ROOT / "docs" / "parameters.csv"
 
-CATEGORIES = ("Delay", "Chorus", "Rhythmic", "SpecialFX", "All Eight")
+CATEGORIES = ("Delay", "Chorus", "Rhythmic", "SpecialFX", "All Six")
 EXPECTED_PER_CATEGORY = 25
 EXPECTED_TOTAL = EXPECTED_PER_CATEGORY * len(CATEGORIES)
 DELAY_UNITS = 6
@@ -797,7 +797,7 @@ def build_special_fx() -> list[Preset]:
     return presets
 
 
-def build_all_eight() -> list[Preset]:
+def build_all_six() -> list[Preset]:
     presets: list[Preset] = []
 
     def add(
@@ -811,7 +811,7 @@ def build_all_eight() -> list[Preset]:
         sync: dict[int, int] | None = None,
     ) -> None:
         presets.append(
-            make_multi(name, "All Eight", specs, inputs, outputs, feedback, dry, dry, output, sync)
+            make_multi(name, "All Six", specs, inputs, outputs, feedback, dry, dry, output, sync)
         )
 
     parallel_inputs = [(unit, "L" if unit % 2 == 0 else "R", 0.45) for unit in range(6)]
@@ -1033,7 +1033,7 @@ def build_catalog() -> list[Preset]:
     presets.extend(build_choruses())
     presets.extend(build_rhythmics())
     presets.extend(build_special_fx())
-    presets.extend(build_all_eight())
+    presets.extend(build_all_six())
 
     seen: set[str] = set()
     for preset in presets:
@@ -1165,9 +1165,9 @@ def validate_preset(
         if not any(delay.sync_division is not None for delay in preset.delays):
             errors.append("Rhythmic preset has no tempo sync")
 
-    if preset.category == "All Eight":
+    if preset.category == "All Six":
         if len(active_units) != 6:
-            errors.append(f"All Eight preset uses {len(active_units)} delays, expected all 6")
+            errors.append(f"All Six preset uses {len(active_units)} delays, expected all 6")
 
         from_input = [False] * MATRIX_SIZE
         to_output = [False] * MATRIX_SIZE
