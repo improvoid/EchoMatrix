@@ -56,8 +56,8 @@ Current feature set:
 
 Status: the custom editor and Release VST3 are implemented and built. pluginval
 1.0.4 at strictness 10 reports SUCCESS on the current JUCE 8 Release build and
-on the installed system copy. The installer has not been rebuilt for the latest
-binary.
+on the installed system copy. The Windows installer (`EchoMatrix/Install/
+EchoMatrixSetup.exe`, 2.0) was rebuilt from the current Release VST3.
 
 ---
 
@@ -589,7 +589,8 @@ High-value follow-ups:
 - `EchoMatrixCustomEditor.h` calls `updateAllZones()` for all parameters after
   each edit; fine at this scale but a possible optimization.
 - JUCE playhead access uses a deprecated API.
-- The installer has not been rebuilt; macOS/signing/notarization remain open.
+- macOS packaging/signing/notarization remain open; the Windows installer is
+  current as of 2026-12-04.
 - The generated file is old Faust architecture; migration to current
   `faust2juce` is a project, not a drop-in.
 
@@ -607,6 +608,10 @@ High-value follow-ups:
   `%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3`, and validated with
   pluginval 1.0.4 at strictness 10: SUCCESS. The installed DLL hash matches the
   Release build.
+- The Windows installer was rebuilt on 2026-12-04 from the current Release
+  VST3 into `EchoMatrix/Install/EchoMatrixSetup.exe` with Inno Setup 6.7.3
+  (`EchoMatrixSetupDeps.iss`); pluginval 1.0.4 strictness 10 still reports
+  SUCCESS on the packaged bundle.
 - The public website was updated to EchoMatrix 2.0 with 125 presets and the
   All Six category. Website repo: `improvoid/improvoid.GitHub.io`, latest commit
   `1ebd87a Rename All Eight category to All Six`; live at

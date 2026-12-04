@@ -36,7 +36,7 @@ ArchitecturesInstallIn64BitMode=x64
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
-Source: "..\VisualStudio2019\x64\Release\VST3\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\VisualStudio2019\x64\Release\VST3\{#MyAppExeName}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Icons]

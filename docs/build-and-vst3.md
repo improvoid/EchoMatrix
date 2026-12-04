@@ -247,7 +247,15 @@ The VST3 target has:
   `EchoMatrix/Install/AudioPluginHost.exe` (or your host), set the VST3
   project as startup, and build Debug.
 - The installer is built with Inno Setup; sources are under
-  `EchoMatrix/Builds/InnoSetup/`.
+  `EchoMatrix/Builds/InnoSetup/`. Build it after a Release build with:
+  ```powershell
+  & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" `
+    .\EchoMatrix\Builds\InnoSetup\EchoMatrixSetupDeps.iss
+  ```
+  This writes `EchoMatrix/Install/EchoMatrixSetup.exe`. The `[Files]` entry
+  uses a wildcard with `recursesubdirs createallsubdirs` so the whole
+  `echomatrix.vst3` bundle is packaged; a bare directory `Source` is rejected
+  by current Inno Setup versions.
 
 #### One-command test environment
 
