@@ -14988,7 +14988,7 @@ class mydsp : public dsp {
 		ui_interface->declare(0, "1", "");
 		ui_interface->openVerticalBox("Delays");
 		ui_interface->declare(&fHslider88, "1", "");
-		ui_interface->addHorizontalSlider("Output Gain", &fHslider88, 0.899999976f, 0.0f, 1.5f, 0.00999999978f);
+		ui_interface->addHorizontalSlider("Output Gain", &fHslider88, 0.899999976f, 0.0f, 2.0f, 0.00999999978f);
 		ui_interface->declare(0, "2", "");
 		ui_interface->openHorizontalBox("Delay Time");
 		ui_interface->declare(&fHslider8, "scale", "exp");
@@ -15644,7 +15644,7 @@ class mydsp : public dsp {
 	#define FAUST_ACTIVES 89
 	#define FAUST_PASSIVES 0
 
-	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[1]Delays/Output Gain", fHslider88, 0.90000000000000002f, 0.0f, 1.5f, 0.01f);
+	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[1]Delays/Output Gain", fHslider88, 0.90000000000000002f, 0.0f, 2.0f, 0.01f);
 	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[1]Delays/[2]Delay Time/DT U0", fHslider8, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f);
 	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[1]Delays/[2]Delay Time/DT U1", fHslider20, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f);
 	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[1]Delays/[2]Delay Time/DT U2", fHslider32, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f);
@@ -15735,7 +15735,7 @@ class mydsp : public dsp {
 	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[2]MatrixMixer/Unit 7 Out/U7 to U7", fHslider87, 0.0f, 0.0f, 1.0f, 0.001f);
 
 	#define FAUST_LIST_ACTIVES(p) \
-		p(HORIZONTALSLIDER, Output_Gain, "EchoMatrix/[1]Delays/Output Gain", fHslider88, 0.90000000000000002f, 0.0f, 1.5f, 0.01f) \
+		p(HORIZONTALSLIDER, Output_Gain, "EchoMatrix/[1]Delays/Output Gain", fHslider88, 0.90000000000000002f, 0.0f, 2.0f, 0.01f) \
 		p(HORIZONTALSLIDER, DT_U0, "EchoMatrix/[1]Delays/[2]Delay Time/DT U0", fHslider8, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f) \
 		p(HORIZONTALSLIDER, DT_U1, "EchoMatrix/[1]Delays/[2]Delay Time/DT U1", fHslider20, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f) \
 		p(HORIZONTALSLIDER, DT_U2, "EchoMatrix/[1]Delays/[2]Delay Time/DT U2", fHslider32, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f) \
@@ -16025,6 +16025,24 @@ class FaustPlugInAudioProcessor : public juce::AudioProcessor, private juce::Tim
         std::array<EchoMatrixSync::State, 6> getDelaySyncStates();
         void setDelaySyncStates (const std::array<EchoMatrixSync::State, 6>& states);
         void applyDelaySyncIfNeeded (bool force = false);
+
+        juce::String getPresetName()
+        {
+            const juce::ScopedLock lock (syncLock);
+            return presetName;
+        }
+
+        void setPresetName (const juce::String& name)
+        {
+            const juce::ScopedLock lock (syncLock);
+            presetName = name;
+        }
+
+        bool hasPresetNameState()
+        {
+            const juce::ScopedLock lock (syncLock);
+            return presetNameStatePresent;
+        }
     
     #ifdef JUCE_POLY
         std::unique_ptr<FaustSynthesiser> fSynth;
@@ -16051,6 +16069,8 @@ class FaustPlugInAudioProcessor : public juce::AudioProcessor, private juce::Tim
         std::atomic<bool> hostBpmValid { false };
         mutable juce::CriticalSection syncLock;
         std::array<EchoMatrixSync::State, 6> delaySync {};
+        juce::String presetName;
+        bool presetNameStatePresent = false;
     
     private:
     
@@ -16446,6 +16466,13 @@ void FaustPlugInAudioProcessor::getStateInformation (juce::MemoryBlock& destData
         else
             stream.writeDouble ((double) encoded);
     }
+
+    // An empty path terminates the path/value stream for both JuceStateUI and
+    // the sync scan above. Everything after it is private editor metadata that
+    // older versions simply never look at.
+    stream.writeString (juce::String());
+    stream.writeString ("EchoMatrixPreset");
+    stream.writeString (presetName);
 }
 
 void FaustPlugInAudioProcessor::setStateInformation (const void* data, int sizeInBytes)
@@ -16455,6 +16482,8 @@ void FaustPlugInAudioProcessor::setStateInformation (const void* data, int sizeI
 
     {
         std::array<EchoMatrixSync::State, 6> restoredSync {};
+        juce::String restoredPresetName;
+        bool hasRestoredPresetName = false;
 
         juce::MemoryInputStream stream (data, static_cast<size_t> (sizeInBytes), false);
         std::string path;
@@ -16475,8 +16504,20 @@ void FaustPlugInAudioProcessor::setStateInformation (const void* data, int sizeI
             }
         }
 
+        if (stream.readString() == "EchoMatrixPreset")
+        {
+            restoredPresetName = stream.readString();
+            hasRestoredPresetName = true;
+        }
+
         const juce::ScopedLock lock (syncLock);
         delaySync = restoredSync;
+
+        if (hasRestoredPresetName)
+        {
+            presetName = restoredPresetName;
+            presetNameStatePresent = true;
+        }
     }
 
     fStateUI.setStateInformation(data, sizeInBytes);

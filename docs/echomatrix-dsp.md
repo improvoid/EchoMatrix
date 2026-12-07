@@ -212,14 +212,14 @@ stereoSplit =
     matrixDelays(numberOfDelays) :
     (_ * outputGain), (_ * outputGain)
 with {
-    outputGain = hslider("...Output Gain", 0.9, 0.0, 1.5, 0.01) : si.smoo;
+    outputGain = hslider("...Output Gain", 0.9, 0.0, 2.0, 0.01) : si.smoo;
 };
 ```
 
 - `outputGain` is applied **after** the matrix, to both output channels.
 - It does not reduce feedback inside the matrix. Lowering the output gain can
   hide a runaway feedback loop, but it will not stop it internally.
-- The default is 0.9; the range is 0..1.5, so the output can be boosted.
+- The default is 0.9; the range is 0..2.0, so the output can be boosted.
 
 ## 6. Complete control map
 
@@ -249,7 +249,7 @@ linear and unitless in this Faust version (see
 
 | Control | Label pattern | Range | Default | Step | UI metadata | Meaning |
 | --- | --- | --- | --- | --- | --- | --- |
-| Output Gain | `Output Gain` | 0.0 .. 1.5 | 0.9 | 0.01 | — | Post-matrix stereo gain |
+| Output Gain | `Output Gain` | 0.0 .. 2.0 | 0.9 | 0.01 | — | Post-matrix stereo gain |
 | Delay Time | `DT U0` .. `DT U5` | 0 .. 2000 ms | 0 | 0.1 | `unit:ms`, `scale:exp`, `style:knob` | Base delay time |
 | Mod Frequency | `MF U0` .. `MF U5` | 0 .. 10 Hz | 0.05 | 0.001 | `scale:exp`, `style:knob` | LFO frequency |
 | Mod Depth | `MD U0` .. `MD U5` | 0 .. 0.8 | 0 | 0.001 | `scale:exp`, `style:knob` | Delay modulation amount |

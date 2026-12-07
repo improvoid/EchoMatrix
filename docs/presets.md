@@ -104,6 +104,10 @@ Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/All Six/Uncategorised] | 
 - The preset list is filtered by category.
 - With `All`, the list is grouped by category headings.
 - `Init` is always available at the top.
+- With no preset assigned on first open, the first list entry (`Init`) is loaded
+  as the default.
+- The preset name is stored in the plugin state, so it is restored when the
+  editor is closed and reopened or when the host reloads the session.
 - **Save** uses the selected category.
 - If `All` is selected, Save uses the currently loaded preset's category; if
   nothing suitable is loaded, a small category menu is shown.

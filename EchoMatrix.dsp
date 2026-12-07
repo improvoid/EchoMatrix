@@ -102,7 +102,16 @@ with {
 
 stereoSplit = _,_ : matrixDelays(numberOfDelays) : (_*outputGain), (_*outputGain)
 with {
-    outputGain = hslider("t:EchoMatrix/v:[1]Delays/[1]Output Gain", 0.9, 0.0, 1.5, 0.01) : si.smoo;
+    outputGain = hslider("t:EchoMatrix/v:[1]Delays/[1]Output Gain", 0.9, 0.0, 2.0, 0.01) : si.smoo;
 };
 
-process = _,_ : stereoSplit : _,_;
+effectXfade = (_,_) <: (stereoSplit : *(xgain),*(xgain)), (_*ygain), (_*ygain) :> _,_
+with {
+    effectMix = hslider("t:EchoMatrix/v:[1]Delays/[1]Effect Mix", 1.0, 0.0, 1.0, 0.001) : si.smoo;
+    gain = effectMix * (ma.PI / 2.0);
+    xgain = sin(gain);
+    ygain = cos(gain);
+};
+
+//process = _,_ : stereoSplit : _,_;
+process = _,_ : effectXfade : _,_;

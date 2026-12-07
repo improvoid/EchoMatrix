@@ -250,7 +250,7 @@ Sync is a wrapper feature, not a DSP change:
 
 | Data | Location / format |
 | --- | --- |
-| Host session | `JuceStateUI` binary path/value stream + appended sync pseudo-paths. |
+| Host session | `JuceStateUI` binary path/value stream + appended sync pseudo-paths + preset-name metadata. |
 | Factory presets | Embedded XML in `EchoMatrixFactoryPresets.h`, parsed at editor construction. |
 | User presets | `%APPDATA%\EchoMatrix\Presets\<Category>\*.echomatrix.xml`; the whole tree is scanned recursively. |
 | Legacy user presets | Root-level `%APPDATA%\EchoMatrix\Presets\*.echomatrix.xml`, shown as `Uncategorised`. |
@@ -445,6 +445,9 @@ If `FaustPluginProcessor.cpp` is regenerated from `EchoMatrix.dsp`, re-apply:
 10. `timerCallback()` calling `applyDelaySyncIfNeeded()` then
     `GUI::updateAllGuis()`.
 11. Sync pseudo-path append/parse in `get/setStateInformation()`.
+12. Preset-name state: `presetName` / `presetNameStatePresent` members, the
+    getter/setter/`hasPresetNameState()` helpers, and the empty-path terminator
+    plus `EchoMatrixPreset` tail in `get/setStateInformation()`.
 
 After regeneration, diff against the previous file and verify all 89 parameter
 paths, the 25 Hz timer, and pluginval.

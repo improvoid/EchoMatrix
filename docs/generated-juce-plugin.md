@@ -440,6 +440,10 @@ Tempo sync adds a small manual wrapper layer:
 - `getStateInformation()` appends six `/EchoMatrix/Sync/State_U0..U5`
   pseudo-paths. `JuceStateUI` ignores unknown paths, so the extension is
   backward compatible with old sessions.
+- After those paths it writes an empty path (the format's terminator) followed
+  by private editor metadata: an `EchoMatrixPreset` marker and the current
+  preset name. `JuceStateUI` stops at the empty path, so older builds and hosts
+  ignore the trailing block while the custom editor restores the name.
 
 When regenerating `FaustPluginProcessor.cpp`, re-add the include and the
 `createEditor()` return statement, plus the tempo-sync members/state hooks

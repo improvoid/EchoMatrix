@@ -229,7 +229,8 @@ A back button or `Esc` returns to the overview.
   and matrix headers.
 - **Double-click**: focus camera (optional; single click can also ease the
   camera).
-- **Drag**: reserved for camera orbit in v1; later, drag could reposition nodes.
+- **Drag**: dragging a delay node vertically changes its delay time (up
+  increases, down decreases); the background still orbits the camera.
 
 ### Connection interaction
 

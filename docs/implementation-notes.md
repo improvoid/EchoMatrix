@@ -251,6 +251,9 @@ Persistence:
 - Host sessions append six pseudo parameter paths to the existing state stream,
   e.g. `/EchoMatrix/Sync/State_U0`. `JuceStateUI` ignores unknown paths, so old
   sessions load unchanged.
+- The current preset name is appended after an empty-path terminator as
+  `EchoMatrixPreset` + name. Older readers stop at the terminator; the custom
+  editor restores the name when the GUI or host session is reopened.
 - Presets and templates store `<SYNC unit="0" enabled="1" division="8"/>`.
   Files without these entries load with sync off.
 - Undo snapshots include the sync state as well as the 89 parameter values.

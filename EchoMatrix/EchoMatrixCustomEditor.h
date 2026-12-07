@@ -670,6 +670,7 @@ public:
     std::function<void (int)> onSelectNode;
     std::function<void (int, int)> onSelectEdge;
     std::function<void (int, int, float)> onEdgeGainChanged;
+    std::function<void (int, float)> onNodeDelayChanged;
     std::function<void()> onSelectNone;
     std::function<void (int, juce::Point<int>)> onNodeContextMenu;
     std::function<void (int, int, juce::Point<int>)> onEdgeContextMenu;
@@ -935,6 +936,16 @@ public:
         {
             selectedNode = node;
             selectedSource = selectedDestination = -1;
+
+            if (node < 6)
+            {
+                draggingNode = true;
+                dragNode = node;
+                dragStartDelay = nodes[(size_t) node].delayMs;
+                dragStartMouse = e.position;
+                setMouseCursor (juce::MouseCursor::UpDownResizeCursor);
+            }
+
             if (onSelectNode != nullptr)
                 onSelectNode (node);
             repaint();
@@ -975,6 +986,20 @@ public:
     void mouseDrag (const juce::MouseEvent& e) override
     {
         mousePos = e.position;
+
+        if (draggingNode)
+        {
+            const float deltaY = dragStartMouse.y - e.position.y; // up = longer
+            const float newTime = juce::jlimit (0.1f, 2000.0f,
+                                               dragStartDelay + deltaY * 2.0f);
+            nodes[(size_t) dragNode].delayMs = newTime;
+
+            if (onNodeDelayChanged != nullptr)
+                onNodeDelayChanged (dragNode, newTime);
+
+            repaint();
+            return;
+        }
 
         if (draggingEdge)
         {
@@ -1021,6 +1046,8 @@ public:
         pendingDeselect = false;
         draggingEdge = false;
         dragEdgeSource = dragEdgeDestination = -1;
+        draggingNode = false;
+        dragNode = -1;
         setMouseCursor (juce::MouseCursor::NormalCursor);
     }
 
@@ -1048,8 +1075,11 @@ public:
         hoverSource = hoverEdge ? source : -1;
         hoverDestination = hoverEdge ? destination : -1;
 
-        setMouseCursor ((hoverNode >= 0 || hoverEdge) ? juce::MouseCursor::PointingHandCursor
-                                                      : juce::MouseCursor::NormalCursor);
+        setMouseCursor (hoverNode >= 0 && hoverNode < 6
+                            ? juce::MouseCursor::UpDownResizeCursor
+                            : (hoverNode >= 0 || hoverEdge)
+                                  ? juce::MouseCursor::PointingHandCursor
+                                  : juce::MouseCursor::NormalCursor);
         repaint();
     }
 
@@ -1632,6 +1662,9 @@ private:
     int dragEdgeSource = -1;
     int dragEdgeDestination = -1;
     float dragStartGain = 0.0f;
+    bool draggingNode = false;
+    int dragNode = -1;
+    float dragStartDelay = 0.0f;
     juce::Point<float> dragStart;
     juce::Point<float> dragStartMouse;
     juce::Point<float> lastMouse;
@@ -1699,6 +1732,10 @@ public:
         presetNameEditor.setColour (juce::TextEditor::outlineColourId, juce::Colour (0xff3a4a5e));
         presetNameEditor.setColour (juce::TextEditor::focusedOutlineColourId, juce::Colour (0xff35d0c0));
         presetNameEditor.onReturnKey = [this] { savePreset(); };
+        presetNameEditor.onTextChange = [this]
+        {
+            processor.setPresetName (presetNameEditor.getText().trim());
+        };
         addAndMakeVisible (presetNameEditor);
 
         styleButton (saveButton);
@@ -1746,6 +1783,10 @@ public:
         cloud->onEdgeGainChanged = [this] (int source, int destination, float value)
         {
             setParam (EchoMatrixIds::matrix (source, destination), value);
+        };
+        cloud->onNodeDelayChanged = [this] (int node, float value)
+        {
+            setParam (EchoMatrixIds::delayTime (node), value);
         };
         cloud->onSelectNone = [this] { selectNone(); };
         cloud->onNodeContextMenu = [this] (int node, juce::Point<int> screenPos)
@@ -1818,7 +1859,7 @@ public:
         mwKnob.setup ("Mod Wave", {}, 0.0, 1.0, 0.001, "", 0.0, paramCallback);
         edgeKnob.setup ("Gain", {}, 0.0, 1.0, 0.001, "", 0.0, paramCallback);
         outputKnob.setup ("Output Gain", EchoMatrixIds::outputGain(),
-                          0.0, 1.5, 0.01, "", 0.0, paramCallback);
+                          0.0, 2.0, 0.01, "", 0.0, paramCallback);
 
         addAndMakeVisible (dtKnob);
         addAndMakeVisible (mfKnob);
@@ -1910,6 +1951,21 @@ public:
         refreshTemplateList();
 
         refreshPresetList (-1);
+
+        const auto restoredPresetName = processor.getPresetName();
+        if (restoredPresetName.isNotEmpty())
+        {
+            setPresetNameText (restoredPresetName);
+        }
+        else if ((! processor.fStateUI.fRestored || processor.hasPresetNameState())
+                 && ! presetEntries.empty())
+        {
+            // No preset is assigned yet: make the first entry in the list the
+            // default. Do not record an undo step for this initial load.
+            presetBox.setSelectedId (1, juce::dontSendNotification);
+            loadSelectedPreset (false);
+        }
+
         selectNone();
         cloud->refreshModel();
         updateToolbarState();
@@ -2155,6 +2211,12 @@ private:
         pasteButton.setEnabled (delaySelected && delayClipboard.valid);
         addTapButton.setEnabled (delaySelected);
         undoButton.setEnabled (! undoStack.empty());
+    }
+
+    void setPresetNameText (const juce::String& name)
+    {
+        presetNameEditor.setText (name, juce::dontSendNotification);
+        processor.setPresetName (name);
     }
 
     void clearPresetSelection()
@@ -2500,7 +2562,7 @@ private:
         if (cloud != nullptr)
             cloud->resetView();
         presetBox.setSelectedId (1, juce::dontSendNotification);
-        presetNameEditor.setText ({}, juce::dontSendNotification);
+        setPresetNameText ("Init");
         statusLabel.setText ("Initialized", juce::dontSendNotification);
     }
 
@@ -3335,7 +3397,7 @@ private:
             cloud->resetView();
 
         clearPresetSelection();
-        presetNameEditor.setText (name, juce::dontSendNotification);
+        setPresetNameText (name);
         statusLabel.setText ("Applied template: " + name, juce::dontSendNotification);
     }
 
@@ -3877,16 +3939,15 @@ private:
         if (generatedName.length() > 48)
             generatedName = generatedName.substring (0, 48);
 
-        presetNameEditor.setText (generatedName, juce::dontSendNotification);
+        setPresetNameText (generatedName);
         statusLabel.setText (summary + " (seed "
                                  + juce::String (seed % 100000) + ")",
                              juce::dontSendNotification);
 
         if (saveAfter)
         {
-            presetNameEditor.setText (generatedName + " "
-                                          + juce::String (seed % 100000),
-                                      juce::dontSendNotification);
+            setPresetNameText (generatedName + " "
+                                   + juce::String (seed % 100000));
             savePreset();
         }
     }
@@ -4230,15 +4291,17 @@ private:
         updatingPresetList = false;
     }
 
-    void loadSelectedPreset()
+    void loadSelectedPreset (bool addUndo = true)
     {
         const int index = presetBox.getSelectedId() - 1;
         if (index < 0 || index >= (int) presetEntries.size())
             return;
 
         const auto& entry = presetEntries[(size_t) index];
-        pushUndo();
-        presetNameEditor.setText (entry.name, juce::dontSendNotification);
+        if (addUndo)
+            pushUndo();
+
+        setPresetNameText (entry.name);
         selectNone();
         if (cloud != nullptr)
             cloud->resetView();
@@ -4433,7 +4496,7 @@ private:
         }
 
         refreshPresetList (newIndex);
-        presetNameEditor.setText (displayName, juce::dontSendNotification);
+        setPresetNameText (displayName);
         statusLabel.setText ("Saved " + EchoMatrixPresets::displayName (category)
                                  + " preset: " + displayName,
                              juce::dontSendNotification);

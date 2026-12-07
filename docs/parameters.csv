@@ -1,5 +1,5 @@
 "parameter_id","label","group","kind","source_unit","destination_unit","default","min","max","step","unit","scale","dsp_variable"
-"/EchoMatrix/Delays/Output_Gain","Output Gain","/EchoMatrix/Delays","output_gain","","","0.9","0","1.5","0.01","","","fHslider88"
+"/EchoMatrix/Delays/Output_Gain","Output Gain","/EchoMatrix/Delays","output_gain","","","0.9","0","2.0","0.01","","","fHslider88"
 "/EchoMatrix/Delays/Delay_Time/DT_U0","DT U0","/EchoMatrix/Delays/Delay_Time","delay_time","","","0","0","2000","0.1","ms","exp","fHslider8"
 "/EchoMatrix/Delays/Delay_Time/DT_U1","DT U1","/EchoMatrix/Delays/Delay_Time","delay_time","","","0","0","2000","0.1","ms","exp","fHslider20"
 "/EchoMatrix/Delays/Delay_Time/DT_U2","DT U2","/EchoMatrix/Delays/Delay_Time","delay_time","","","0","0","2000","0.1","ms","exp","fHslider32"
