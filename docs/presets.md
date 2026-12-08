@@ -86,7 +86,7 @@ template menu keeps a small curated set so it does not grow to 125 entries.
 - `category` is one of `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`, `All Six`.
 - `version` is written as `2`; version 1 files load unchanged.
 - Factory XML may be sparse because loading resets the DSP UI first.
-- User presets written by the plugin contain all 89 parameter values.
+- User presets written by the plugin contain all 90 parameter values.
 - A missing `SYNC` block means sync is off.
 - `seed` is optional and is written for random patches.
 
@@ -103,7 +103,8 @@ Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/All Six/Uncategorised] | 
 
 - The preset list is filtered by category.
 - With `All`, the list is grouped by category headings.
-- `Init` is always available at the top.
+- `Init` is always available at the top and loads a basic stereo delay
+  (250/300 ms lines with feedback and dry paths).
 - With no preset assigned on first open, the first list entry (`Init`) is loaded
   as the default.
 - The preset name is stored in the plugin state, so it is restored when the

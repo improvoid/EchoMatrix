@@ -94,7 +94,7 @@ visual language, camera interaction, focus modes, rendering options, and the
 64-edge clutter problem. The notes below cover the general editor/preset
 architecture.
 
-The DSP has 89 controls. A literal 89-knob grid is hard to use. Suggested
+The DSP has 90 controls. A literal 90-knob grid is hard to use. Suggested
 layout:
 
 ### Delays page
@@ -148,7 +148,7 @@ A compact top bar:
 - `Save` overwrites the current user preset after confirmation.
 - `Save As…` asks for a name.
 - `Delete` removes a user preset.
-- `Init` loads the DSP defaults.
+- `Init` loads the basic stereo delay patch.
 - `A/B` stores two temporary states for comparison (optional).
 
 ### Other useful UI
@@ -225,12 +225,12 @@ A preset is:
 ```text
 name: string
 version: int
-values: map<parameter_id, float>   // all 89, or only non-default values
+values: map<parameter_id, float>   // all 90, or only non-default values
 ```
 
 Storing only non-default values makes presets smaller and easier to read, but
 loading must reset all other parameters to their defaults first. For
-robustness, storing all 89 is simpler and makes presets self-contained.
+robustness, storing all 90 is simpler and makes presets self-contained.
 
 Parameter IDs are the strings from `JuceStateUI` / `JuceParameterUI`, e.g.:
 
@@ -286,7 +286,7 @@ Example JSON:
 
 ### Save
 
-1. Iterate all 89 parameter IDs.
+1. Iterate all 90 parameter IDs.
 2. Read the current values (from `fStateUI` or the parameters).
 3. Write the file atomically (temp file + rename).
 4. Refresh the preset list.

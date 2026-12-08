@@ -76,7 +76,7 @@ The `mydsp` section also contains a static 65536-entry sine table
 4. Calls `fDSP->buildUserInterface(&fStateUI)`.
    - This populates `fStateUI`'s path → zone and label → zone maps.
 5. Calls `fDSP->buildUserInterface(&fParameterUI)`.
-   - This adds 89 `AudioParameterFloat` objects to the processor.
+   - This adds 90 `AudioParameterFloat` objects to the processor.
 6. If no state has been restored (`!fStateUI.fRestored`), calls
    `fDSP->instanceResetUserInterface()` to apply the default values.
 7. Starts a 25 Hz timer.
@@ -159,10 +159,11 @@ metadata.
 3. Appends the widget label.
 4. Replaces every space with `_`.
 
-Therefore the 89 IDs are:
+Therefore the 90 IDs are:
 
 ```text
 /EchoMatrix/Delays/Output_Gain
+/EchoMatrix/Delays/Effect_Mix
 /EchoMatrix/Delays/Delay_Time/DT_U0
 ...
 /EchoMatrix/Delays/ModFreq/MF_U0
@@ -219,11 +220,12 @@ The current behavior is linear everywhere except the knob's visual skew.
 order of the Faust code and the label ordering markers:
 
 1. `Output Gain`
-2. `DT U0..U5`
-3. `MF U0..U5`
-4. `MD U0..U5`
-5. `MW U0..U5`
-6. matrix `U0 to U0..U7`, then `U1 ...`, through `U7 to U7`
+2. `Effect Mix`
+3. `DT U0..U5`
+4. `MF U0..U5`
+5. `MD U0..U5`
+6. `MW U0..U5`
+7. matrix `U0 to U0..U7`, then `U1 ...`, through `U7 to U7`
 
 The static `FAUST_LIST_ACTIVES` macro near the end of the file shows the same
 order and is a convenient reference.
@@ -256,7 +258,7 @@ until an empty path is read
 What this gives you:
 
 - **Host session save/load works.** The host stores the plugin chunk and
-  restores all 89 values.
+  restores all 90 values.
 - **Host preset save/load works at the chunk level.** A VST3 host can save the
   plugin state as a preset and restore it.
 - **No versioning, no count, no validation.** The stream is just path/value
@@ -329,6 +331,7 @@ The UI hierarchy is:
 EchoMatrix (tab box)
 ├── Delays (vertical box, shown as a tab)
 │   ├── Output Gain
+│   ├── Effect Mix
 │   ├── Delay Time: DT U0..U5
 │   ├── ModFreq: MF U0..U5
 │   ├── ModDepth: MD U0..U5
@@ -426,7 +429,7 @@ juce::AudioProcessorEditor* FaustPlugInAudioProcessor::createEditor()
 `EchoMatrixCustomEditor` uses the public `processor.fStateUI` map and
 `processor.fParameterUI` to read/write zones and notify host parameters. It
 does not change the DSP, parameter IDs, or the existing `JuceStateUI`
-path/value state format. The custom preset manager writes all 89 path/value
+path/value state format. The custom preset manager writes all 90 path/value
 pairs to XML and resets to the Faust defaults before applying a preset. Factory
 catalog XML is embedded and parsed through the same path as user files.
 

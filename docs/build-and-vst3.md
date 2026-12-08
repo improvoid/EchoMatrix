@@ -304,7 +304,7 @@ needs `-VstUid e94b6a03` (the historical value) instead.
 3. The custom editor opens with `Cloud` and `Matrix` tabs, the category filter,
    the preset bar, and the inspector.
 4. Moving `Output Gain` changes the value; host automation records it.
-5. Save the host session, reload, and confirm all 89 values restore.
+5. Save the host session, reload, and confirm all 90 values restore.
 6. Load a simple matrix patch (e.g. `U6→U0=1`, `U0→U6=1`, `U6→U6=1`,
    `DT U0=250 ms`) and confirm audio.
 7. Check that feedback does not run away with the intended patch.

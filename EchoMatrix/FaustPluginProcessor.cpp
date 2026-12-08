@@ -14476,6 +14476,8 @@ class mydsp : public dsp {
 	float fRec108[2];
 	FAUSTFLOAT fHslider88;
 	float fRec109[2];
+	FAUSTFLOAT fHslider89;
+	float fRec110[2];
 	
  public:
 	
@@ -14620,6 +14622,7 @@ class mydsp : public dsp {
 		fHslider86 = FAUSTFLOAT(0.0f);
 		fHslider87 = FAUSTFLOAT(0.0f);
 		fHslider88 = FAUSTFLOAT(0.90000000000000002f);
+		fHslider89 = FAUSTFLOAT(1.0f);
 	}
 	
 	virtual void instanceClear() {
@@ -14963,6 +14966,9 @@ class mydsp : public dsp {
 		for (int l114 = 0; (l114 < 2); l114 = (l114 + 1)) {
 			fRec109[l114] = 0.0f;
 		}
+		for (int l115 = 0; (l115 < 2); l115 = (l115 + 1)) {
+			fRec110[l115] = 0.0f;
+		}
 	}
 	
 	virtual void init(int sample_rate) {
@@ -14989,6 +14995,8 @@ class mydsp : public dsp {
 		ui_interface->openVerticalBox("Delays");
 		ui_interface->declare(&fHslider88, "1", "");
 		ui_interface->addHorizontalSlider("Output Gain", &fHslider88, 0.899999976f, 0.0f, 2.0f, 0.00999999978f);
+		ui_interface->declare(&fHslider89, "1", "");
+		ui_interface->addHorizontalSlider("Effect Mix", &fHslider89, 1.0f, 0.0f, 1.0f, 0.00100000005f);
 		ui_interface->declare(0, "2", "");
 		ui_interface->openHorizontalBox("Delay Time");
 		ui_interface->declare(&fHslider8, "scale", "exp");
@@ -15336,6 +15344,7 @@ class mydsp : public dsp {
 		float fSlow104 = (fConst1 * float(fHslider86));
 		float fSlow105 = (fConst1 * float(fHslider87));
 		float fSlow106 = (fConst1 * float(fHslider88));
+		float fSlow107 = (fConst1 * float(fHslider89));
 		for (int i0 = 0; (i0 < count); i0 = (i0 + 1)) {
 			fRec8[0] = (fSlow0 + (fConst2 * fRec8[1]));
 			fRec9[0] = (fSlow1 + (fConst2 * fRec9[1]));
@@ -15520,8 +15529,12 @@ class mydsp : public dsp {
 			fRec108[0] = (fSlow105 + (fConst2 * fRec108[1]));
 			float fRec7 = ((fRec101[0] * fRec5[1]) + ((fRec102[0] * fRec4[1]) + ((fRec103[0] * fRec3[1]) + ((fRec104[0] * fRec2[1]) + ((fRec105[0] * fRec1[1]) + ((fRec106[0] * fRec0[1]) + ((fTemp0 * fRec107[0]) + (fTemp1 * fRec108[0]))))))));
 			fRec109[0] = (fSlow106 + (fConst2 * fRec109[1]));
-			output0[i0] = FAUSTFLOAT((fRec6 * fRec109[0]));
-			output1[i0] = FAUSTFLOAT((fRec109[0] * fRec7));
+			fRec110[0] = (fSlow107 + (fConst2 * fRec110[1]));
+			const float fXfade = (1.57079637f * fRec110[0]);
+			const float fWetGain = std::sin (fXfade);
+			const float fDryGain = std::cos (fXfade);
+			output0[i0] = FAUSTFLOAT(fRec109[0] * ((fRec6 * fWetGain) + (fTemp0 * fDryGain)));
+			output1[i0] = FAUSTFLOAT(fRec109[0] * ((fRec7 * fWetGain) + (fTemp1 * fDryGain)));
 			fRec8[1] = fRec8[0];
 			fRec9[1] = fRec9[0];
 			fRec10[1] = fRec10[0];
@@ -15630,6 +15643,7 @@ class mydsp : public dsp {
 			fRec107[1] = fRec107[0];
 			fRec108[1] = fRec108[0];
 			fRec109[1] = fRec109[0];
+			fRec110[1] = fRec110[0];
 		}
 	}
 
@@ -15641,10 +15655,11 @@ class mydsp : public dsp {
 	#define FAUST_CLASS_NAME "mydsp"
 	#define FAUST_INPUTS 2
 	#define FAUST_OUTPUTS 2
-	#define FAUST_ACTIVES 89
+	#define FAUST_ACTIVES 90
 	#define FAUST_PASSIVES 0
 
 	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[1]Delays/Output Gain", fHslider88, 0.90000000000000002f, 0.0f, 2.0f, 0.01f);
+	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[1]Delays/Effect Mix", fHslider89, 1.0f, 0.0f, 1.0f, 0.001f);
 	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[1]Delays/[2]Delay Time/DT U0", fHslider8, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f);
 	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[1]Delays/[2]Delay Time/DT U1", fHslider20, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f);
 	FAUST_ADDHORIZONTALSLIDER("EchoMatrix/[1]Delays/[2]Delay Time/DT U2", fHslider32, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f);
@@ -15736,6 +15751,7 @@ class mydsp : public dsp {
 
 	#define FAUST_LIST_ACTIVES(p) \
 		p(HORIZONTALSLIDER, Output_Gain, "EchoMatrix/[1]Delays/Output Gain", fHslider88, 0.90000000000000002f, 0.0f, 2.0f, 0.01f) \
+		p(HORIZONTALSLIDER, Effect_Mix, "EchoMatrix/[1]Delays/Effect Mix", fHslider89, 1.0f, 0.0f, 1.0f, 0.001f) \
 		p(HORIZONTALSLIDER, DT_U0, "EchoMatrix/[1]Delays/[2]Delay Time/DT U0", fHslider8, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f) \
 		p(HORIZONTALSLIDER, DT_U1, "EchoMatrix/[1]Delays/[2]Delay Time/DT U1", fHslider20, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f) \
 		p(HORIZONTALSLIDER, DT_U2, "EchoMatrix/[1]Delays/[2]Delay Time/DT U2", fHslider32, 0.0f, 0.0f, 2000.0f, 0.10000000000000001f) \

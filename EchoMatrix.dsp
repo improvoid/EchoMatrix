@@ -46,7 +46,7 @@ modrevsaw(f,m) = (m - 0.5) : max(0.0) : _ * 2.0 * (0.0 - os.lf_saw(f));
 
 modwave(j,f) = modsaw(f,m) + modsin(f,m) + modrevsaw(f,m) : si.smoo
 with {
-    m = hslider("t:EchoMatrix/v:[1]Delays/h:[4]ModWave/MW U%j[style:knob]",0.5, 0.0, 1.0, 0.001) //: si.smoo;
+    m = hslider("t:EchoMatrix/v:[1]Delays/h:[4]ModWave/MW U%j[style:knob]",0.5, 0.0, 1.0, 0.001); //: si.smoo;
 };
 
 // Define the matrix, delays, and feedback paths
@@ -100,10 +100,7 @@ with {
 // use the same path for multiple controls
 // /[1]Output Gain : Defines the overall volume control as the [1] first control
 
-stereoSplit = _,_ : matrixDelays(numberOfDelays) : (_*outputGain), (_*outputGain)
-with {
-    outputGain = hslider("t:EchoMatrix/v:[1]Delays/[1]Output Gain", 0.9, 0.0, 2.0, 0.01) : si.smoo;
-};
+stereoSplit = _,_ : matrixDelays(numberOfDelays) : _,_;
 
 effectXfade = (_,_) <: (stereoSplit : *(xgain),*(xgain)), (_*ygain), (_*ygain) :> _,_
 with {
@@ -114,4 +111,7 @@ with {
 };
 
 //process = _,_ : stereoSplit : _,_;
-process = _,_ : effectXfade : _,_;
+process = _,_ : effectXfade : (_*outputGain),(_*outputGain)
+with {
+    outputGain = hslider("t:EchoMatrix/v:[1]Delays/[1]Output Gain", 0.9, 0.0, 2.0, 0.01) : si.smoo;
+};

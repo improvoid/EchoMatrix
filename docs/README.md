@@ -57,7 +57,7 @@ are generated algorithmically with `par(...)` and recursion.
 | `scripts/start-test.ps1` | Generates an AudioPluginHost graph and launches EchoMatrix VST3 with its editor open. |
 | `Start-EchoMatrix-Test.cmd` | Double-clickable wrapper for the test script. |
 | `Images/` | Screenshots and signal-flow diagrams used by the README. |
-| `docs/parameters.csv` | Machine-readable map of all 89 DSP controls (IDs, ranges, defaults, matrix source/destination). |
+| `docs/parameters.csv` | Machine-readable map of all 90 DSP controls (IDs, ranges, defaults, matrix source/destination). |
 
 ## The five most important things to know
 
@@ -65,9 +65,9 @@ are generated algorithmically with `par(...)` and recursion.
    unit `i` into unit `j`. The UI groups are named `Unit i Out` (the source),
    and each group contains the eight destinations. `U0..U5` are delays,
    `U6` is the left channel, `U7` is the right channel.
-2. **The default patch is silent.** All 64 matrix gains default to 0. The
-   delay and output controls alone produce no sound until at least one input
-   is routed to a delay and a delay (or the dry input) is routed to an output.
+2. **The raw DSP defaults are silent; Init loads a basic stereo delay.** All 64
+   matrix gains default to 0. The Init preset applies two delay lines with
+   feedback and dry paths, so the plugin is audible on first open.
 3. **Feedback has an extra one-sample delay.** The Faust `~` recursion puts
    one sample of delay in the feedback path, in addition to each delay line.
    The matrix reads the previous sample's delay outputs.
@@ -97,7 +97,7 @@ are generated algorithmically with `par(...)` and recursion.
 | [`presets.md`](presets.md) | Factory catalog, category schema, storage paths, stereo contract, and generation/validation workflow. |
 | [`implementation-notes.md`](implementation-notes.md) | What shipped, build fixes, pluginval results, and known limitations. |
 | [`references.md`](references.md) | Official Faust/JUCE/VST3 links and version notes. |
-| [`parameters.csv`](parameters.csv) | All 89 controls in CSV form. |
+| [`parameters.csv`](parameters.csv) | All 90 controls in CSV form. |
 
 ## Quick DSP summary
 

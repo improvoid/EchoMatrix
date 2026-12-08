@@ -18,8 +18,11 @@ every knob is smoothed. The six delay sends go through `de.fdelay2`
 (three-point Lagrange fractional delay) whose delay time is modulated by a
 morphing saw/sine/reverse-saw LFO. The delay outputs are fed back into the
 matrix through Faust's recursive composition, which adds one sample of delay.
-The final stereo output is the matrix's `U6`/`U7` columns multiplied by an
-output gain. All matrix gains default to zero, so a fresh instance is silent.
+The final stereo output crossfades between the dry input and the matrix's
+`U6`/`U7` columns using an equal-power `Effect Mix` control, then applies a
+master output gain. `Effect Mix` defaults to `1.0` (fully wet). All matrix
+gains default to zero in the DSP, so the raw DSP is silent; the plugin's Init
+patch applies a basic stereo delay.
 
 ## 2. Signal flow
 
@@ -42,6 +45,9 @@ output gain. All matrix gains default to zero, so a fresh instance is silent.
         ▲                                                              │
         └──────────── feedback, one sample of delay ◄──────────────────┘
 ```
+
+The output block also mixes the dry input through the equal-power `Effect Mix`
+crossfade before the master output gain; see section 5.
 
 The feedback arrows are the `~` operator. The matrix does **not** read the
 delay output that was computed in the current sample; it reads the previous
@@ -68,8 +74,12 @@ y[j] = Σ(i = 0..7) g[i][j] * x[i]          for j = 0..7
 send[j] = y[j]                              for j = 0..5
 z[j]    = fdelay2(2 * SR, D[j]) applied to send[j]
 
-L_out = outputGain * y[6]
-R_out = outputGain * y[7]
+m = effectMix
+wg = sin(m * pi / 2)
+dg = cos(m * pi / 2)
+
+L_out = outputGain * (wg * y[6] + dg * L_in)
+R_out = outputGain * (wg * y[7] + dg * R_in)
 ```
 
 Equivalently, with `x` as a row vector and `G[i][j]` as a source-to-destination
@@ -207,24 +217,37 @@ pitch shifting; small, slow modulation produces chorus/width.
 ## 5. The output stage
 
 ```faust
-stereoSplit =
-    _,_ :
-    matrixDelays(numberOfDelays) :
-    (_ * outputGain), (_ * outputGain)
+stereoSplit = _,_ : matrixDelays(numberOfDelays) : _,_;
+
+effectXfade = (_,_) <: (stereoSplit : *(xgain),*(xgain)), (_*ygain), (_*ygain) :> _,_
+with {
+    effectMix = hslider("...Effect Mix", 1.0, 0.0, 1.0, 0.001) : si.smoo;
+    gain = effectMix * (ma.PI / 2.0);
+    xgain = sin(gain);
+    ygain = cos(gain);
+};
+
+process = _,_ : effectXfade : (_*outputGain),(_*outputGain)
 with {
     outputGain = hslider("...Output Gain", 0.9, 0.0, 2.0, 0.01) : si.smoo;
 };
 ```
 
-- `outputGain` is applied **after** the matrix, to both output channels.
+- `Effect Mix` is an equal-power dry/wet crossfade. At `0.0` the output is
+  fully dry, at `1.0` it is fully wet, and at `0.5` both paths are at about
+  `0.707`.
+- `Effect Mix` defaults to `1.0`, so existing patches and presets keep their
+  fully wet behavior.
+- `outputGain` is a **master** gain applied after the crossfade, so it scales
+  both the wet and dry paths.
 - It does not reduce feedback inside the matrix. Lowering the output gain can
   hide a runaway feedback loop, but it will not stop it internally.
 - The default is 0.9; the range is 0..2.0, so the output can be boosted.
 
 ## 6. Complete control map
 
-There are 89 host parameters (`FAUST_ACTIVES 89`): 1 output gain, 24 delay
-controls, and 64 matrix gains. The machine-readable version is
+There are 90 host parameters (`FAUST_ACTIVES 90`): 1 effect mix, 1 output
+gain, 24 delay controls, and 64 matrix gains. The machine-readable version is
 [`parameters.csv`](parameters.csv).
 
 CSV columns:
@@ -249,7 +272,8 @@ linear and unitless in this Faust version (see
 
 | Control | Label pattern | Range | Default | Step | UI metadata | Meaning |
 | --- | --- | --- | --- | --- | --- | --- |
-| Output Gain | `Output Gain` | 0.0 .. 2.0 | 0.9 | 0.01 | — | Post-matrix stereo gain |
+| Effect Mix | `Effect Mix` | 0.0 .. 1.0 | 1.0 | 0.001 | — | Equal-power dry/wet crossfade |
+| Output Gain | `Output Gain` | 0.0 .. 2.0 | 0.9 | 0.01 | — | Post-crossfade master stereo gain |
 | Delay Time | `DT U0` .. `DT U5` | 0 .. 2000 ms | 0 | 0.1 | `unit:ms`, `scale:exp`, `style:knob` | Base delay time |
 | Mod Frequency | `MF U0` .. `MF U5` | 0 .. 10 Hz | 0.05 | 0.001 | `scale:exp`, `style:knob` | LFO frequency |
 | Mod Depth | `MD U0` .. `MD U5` | 0 .. 0.8 | 0 | 0.001 | `scale:exp`, `style:knob` | Delay modulation amount |
@@ -316,9 +340,9 @@ source → destination convention:
 | Feedback on delay 0 | `U0→U0 > 0` |
 | Cross-feedback between delays 0 and 1 | `U0→U1 > 0` and `U1→U0 > 0` |
 
-## 7. Default patch and first sound
+## 7. DSP defaults and the Init patch
 
-At initialization:
+At DSP initialization:
 
 - all 64 matrix gains = 0,
 - output gain = 0.9,
@@ -327,8 +351,18 @@ At initialization:
 - all mod frequencies = 0.05 Hz,
 - all mod waves = 0.5 (sine).
 
-The output is therefore silent: no input reaches a delay, and no delay or input
-reaches an output. To get sound, at minimum:
+The raw DSP is therefore silent: no input reaches a delay, and no delay or
+input reaches an output. The plugin's **Init** preset immediately applies a
+basic stereo delay on top of those defaults:
+
+- `DT U0 = 250 ms`, `DT U1 = 300 ms`,
+- feedback `U0→U0 = 0.35`, `U1→U1 = 0.30`,
+- inputs `U6→U0 = 0.65`, `U7→U1 = 0.70`,
+- outputs `U0→U6 = 0.55`, `U1→U7 = 0.55`,
+- dry paths `U6→U6 = 0.45`, `U7→U7 = 0.45`,
+- output gain `0.95`, `Effect Mix = 1.0` (fully wet).
+
+To build a patch from the raw DSP defaults, at minimum:
 
 1. Route an input to a delay, e.g. `U6→U0 = 1`.
 2. Route that delay to an output, e.g. `U0→U6 = 1`.
@@ -381,7 +415,7 @@ next power of two    = 524288
 At 44.1 kHz the same buffers support 2 seconds because the delay is expressed
 in samples (`2 × SR`). At 192 kHz they are still just large enough.
 
-There are also 89 one-pole smoothing states and a handful of oscillator phase
+There are also 90 one-pole smoothing states and a handful of oscillator phase
 states; these are negligible compared with the delay buffers.
 
 ### CPU
@@ -393,7 +427,7 @@ Per sample, the DSP performs approximately:
 - 6 fractional delay reads (3 taps each),
 - 6 LFOs, each with a saw/sine computation and a one-pole smoother,
 - 6 delay-time conversions and clamps,
-- a few output gain and housekeeping operations.
+- a few crossfade and output gain operations.
 
 This is modest for a modern CPU, but the six 524288-sample buffers are the
 dominant memory cost. The effect is not vectorized (`-single`, `-es 1`, no
@@ -408,8 +442,9 @@ dominant memory cost. The effect is not vectorized (`-single`, `-es 1`, no
 - A future version should declare a tail in Faust, e.g.
   `declare tail_sec "12";` (supported by newer `faust2juce`), or override
   `getTailLengthSeconds()` in the generated wrapper.
-- There is no dry/wet control; use the matrix's direct input-to-output paths
-  (`U6→U6`, `U7→U7`, etc.) to mix dry signal.
+- The output stage has an equal-power dry/wet crossfade (`Effect Mix`). The
+  matrix's direct input-to-output paths (`U6→U6`, `U7→U7`, etc.) can still be
+  used for parallel dry routing inside the delay network.
 
 ## 9. Parameter count and scaling the design
 
@@ -417,12 +452,12 @@ With `N = numberOfDelays`, the matrix is `(N+2) × (N+2)` and the control count
 is:
 
 ```text
-1 output gain + 4N delay controls + (N+2)² matrix gains
+1 effect mix + 1 output gain + 4N delay controls + (N+2)² matrix gains
 ```
 
 | N | Matrix | Total controls |
 | --- | --- | --- |
-| 6 (current) | 8 × 8 | 89 |
+| 6 (current) | 8 × 8 | 90 |
 | 7 | 9 × 9 | 110 |
 | 8 | 10 × 10 | 133 |
 

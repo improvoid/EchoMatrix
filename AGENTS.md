@@ -42,7 +42,8 @@ Current feature set:
 - six modulated fractional delay lines (`U0..U5`),
 - one 8 × 8 source → destination routing/feedback matrix (`U0..U7`, where
   `U6` = left input/output and `U7` = right),
-- **89 host parameters**: 1 output gain, 24 delay controls, 64 matrix gains,
+- an equal-power dry/wet `Effect Mix` crossfade followed by a master output gain,
+- **90 host parameters**: 1 effect mix, 1 output gain, 24 delay controls, 64 matrix gains,
 - custom JUCE editor with a 2.5D rotatable delay cloud, inspector, and 8 × 8
   matrix grid,
 - 125 built-in factory presets in Delay, Chorus, Rhythmic, SpecialFX, and
@@ -103,7 +104,7 @@ Deep references, in reading order:
 8. `docs/presets.md` — catalog, category schema, storage, stereo contract, validator.
 9. `docs/future-custom-gui-presets.md` — open architecture decisions.
 10. `docs/references.md` — official links and version notes.
-11. `docs/parameters.csv` — machine-readable map of all 89 parameters.
+11. `docs/parameters.csv` — machine-readable map of all 90 parameters.
 
 ---
 
@@ -136,10 +137,12 @@ Important details:
 
 - **Source → destination.** `U6 to U0` means the left input feeds delay 0.
 - **Feedback has one extra sample of delay** from Faust's `~` operator.
-- **The default patch is silent.** All 64 matrix gains default to 0.
+- **DSP defaults are silent; the Init patch is a basic stereo delay.** All 64
+  matrix gains default to 0, but the Init patch adds two 250/300 ms delay
+  lines with feedback and dry paths.
 - `G` is smoothed per gain at roughly 7 Hz (`si.smoo`).
-- There is no dry/wet, limiter, feedback damping, or DC blocker; use matrix
-  direct paths (`U6→U6`, etc.) for dry signal.
+- The output stage has a global dry/wet (`Effect Mix`); matrix direct paths
+  (`U6→U6`, etc.) remain available for parallel dry routing.
 
 ### 3.2 DSP facts to remember
 
@@ -147,7 +150,7 @@ Important details:
 | --- | --- |
 | Delay units | 6 (`U0..U5`) |
 | Matrix | 8 × 8, including L/R ports (`U6`, `U7`) |
-| Host parameters | 89 |
+| Host parameters | 90 |
 | Max delay | 2000 ms / `2 * SR` samples |
 | Min delay | 0.1 ms / `SR / 10000` samples |
 | Interpolator | `de.fdelay2`, second-order Lagrange |
@@ -178,7 +181,7 @@ Parameter creation path:
 
 1. Processor constructor creates `mydsp`.
 2. `fDSP->buildUserInterface(&fStateUI)` fills the authoritative path → zone map.
-3. `fDSP->buildUserInterface(&fParameterUI)` adds the 89 `AudioParameterFloat`s.
+3. `fDSP->buildUserInterface(&fParameterUI)` adds the 90 `AudioParameterFloat`s.
 4. Defaults are applied only if no host state was restored.
 5. A 25 Hz processor timer runs sync and `GUI::updateAllGuis()`.
 
@@ -285,8 +288,9 @@ presets without `category` infer it from the parent folder, then fall back to
 2. **The matrix is source → destination.** `Ui to Uj` feeds unit `i` into unit
    `j`. Columns in the DSP/UI grid are sources; rows are destinations.
 3. **U0..U5 are delays; U6/U7 are L/R.** Do not renumber them.
-4. **The default patch is intentionally silent.** Do not “fix” it by adding
-   default routing.
+4. **DSP defaults are silent; the Init patch is a basic stereo delay.** Do not
+   add default matrix routing to the Faust source. The Init preset applies its
+   routing in the editor so the DSP remains silence-safe.
 5. **The checked-in C++ is generated code with manual edits.** Prefer adding
    code in headers included by it. Regeneration loses edits.
 6. **Do not use `FAUST_UIMACROS` / `FAUST_LIST_ACTIVES` paths as parameter keys.**
@@ -449,7 +453,7 @@ If `FaustPluginProcessor.cpp` is regenerated from `EchoMatrix.dsp`, re-apply:
     getter/setter/`hasPresetNameState()` helpers, and the empty-path terminator
     plus `EchoMatrixPreset` tail in `get/setStateInformation()`.
 
-After regeneration, diff against the previous file and verify all 89 parameter
+After regeneration, diff against the previous file and verify all 90 parameter
 paths, the 25 Hz timer, and pluginval.
 
 ### 6.6 Build/release change
@@ -524,7 +528,7 @@ pluginval.exe --strictness-level 10 --validate `
 Manual smoke test after UI/DSP changes:
 
 1. Plugin opens with the custom editor and both tabs.
-2. Default patch is silent.
+2. Init patch loads as an audible basic stereo delay.
 3. Load “Simple Stereo Delay”; audio is audible and nodes/edges update.
 4. Select **All Six**, load “Six Tap Stereo”, and confirm all six delays are
    active and both output channels are present.
@@ -578,8 +582,8 @@ High-value follow-ups:
   available only through the custom preset bar.
 - No limiter, DC blocker, feedback damping, or saturation. Highly resonant
   patches can overload.
-- No dry/wet control; the matrix is the only routing mechanism.
-- No per-delay bypass or level; use matrix gains.
+- The dry/wet crossfade is global (`Effect Mix`); there is no per-delay bypass
+  or level — use matrix gains for those roles.
 - Tempo sync runs at 25 Hz, assumes 4/4 for “1 bar”, and requires a host BPM;
   fallback is 120.
 - Synced delays override host automation of `DT_Ux`.

@@ -81,7 +81,7 @@ Docked on the right:
   effective modulation range, reachability status, and Reset.
 - Connection: source/destination and a gain knob, plus Reset.
 - Port nodes: left/right stereo port information.
-- Output Gain is always available.
+- Effect Mix and Output Gain are always available.
 
 ### Matrix grid fallback
 
@@ -104,6 +104,9 @@ Top bar:
 - **Save**, **Delete**, **Init**,
 - **Show all**, **Reset View**,
 - status message.
+
+The **Init** entry loads a basic stereo delay: two delay lines (250/300 ms),
+feedback on each, input and output routing, and dry paths through the matrix.
 
 Factory presets:
 
@@ -171,7 +174,7 @@ The **Templates** menu offers four apply modes:
 - **Merge Routing** — add only the template's non-zero matrix gains to the
   current patch, then normalise.
 
-**Save Current as Template...** writes the current 89 parameters to:
+**Save Current as Template...** writes the current 90 parameters to:
 
 ```text
 %APPDATA%\EchoMatrix\Templates\*.echomatrix-template.xml
@@ -256,7 +259,7 @@ Persistence:
   editor restores the name when the GUI or host session is reopened.
 - Presets and templates store `<SYNC unit="0" enabled="1" division="8"/>`.
   Files without these entries load with sync off.
-- Undo snapshots include the sync state as well as the 89 parameter values.
+- Undo snapshots include the sync state as well as the 90 parameter values.
 - Copy/paste and Add Tap carry sync state. Add Tap advances a synced delay to
   the next longer division instead of multiplying its time by 1.5.
 - The randomizer's new-patch and randomize-times modes turn sync off so the new
@@ -375,7 +378,7 @@ The standalone build was launched and visually checked:
 - Saving creates an XML preset in `%APPDATA%\EchoMatrix\Presets`.
 - Loading the saved user preset restores the values.
 - Matrix tab shows the 8 × 8 grid with the expected values.
-- Output gain knob reflects the default 0.9.
+- Effect Mix reflects the default 1.0 and Output Gain the default 0.9.
 - **Templates** opens with Replace Patch, Keep Times, Keep Modulation, and
   Merge Routing submenus; All Six built-ins are listed.
 - **4-Tap Rhythmic** (Replace Patch) activates U0..U3 with the expected taps,

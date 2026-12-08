@@ -40,6 +40,11 @@ namespace EchoMatrixIds
         return "/EchoMatrix/Delays/Output_Gain";
     }
 
+    inline juce::String effectMix()
+    {
+        return "/EchoMatrix/Delays/Effect_Mix";
+    }
+
     inline juce::String displayUnit (int unit)
     {
         if (unit == 6) return "L";
@@ -168,6 +173,28 @@ namespace EchoMatrixPatch
     inline void setGain (ParamMap& values, int source, int destination, float gain)
     {
         values[EchoMatrixIds::matrix (source, destination)] = gain;
+    }
+
+    /** The Init patch: two delay lines with feedback and dry paths. */
+    inline ParamMap basicStereoDelay()
+    {
+        ParamMap values;
+
+        setDelay (values, 0, 250.0f, 0.05f, 0.0f, 0.5f);
+        setDelay (values, 1, 300.0f, 0.05f, 0.0f, 0.5f);
+
+        setGain (values, 0, 0, 0.35f);
+        setGain (values, 0, 6, 0.55f);
+        setGain (values, 1, 1, 0.30f);
+        setGain (values, 1, 7, 0.55f);
+        setGain (values, 6, 0, 0.65f);
+        setGain (values, 6, 6, 0.45f);
+        setGain (values, 7, 1, 0.70f);
+        setGain (values, 7, 7, 0.45f);
+
+        values[EchoMatrixIds::outputGain()] = 0.95f;
+        values[EchoMatrixIds::effectMix()] = 1.0f;
+        return values;
     }
 
     inline Matrix readMatrix (const ParamMap& values)
@@ -1860,6 +1887,8 @@ public:
         edgeKnob.setup ("Gain", {}, 0.0, 1.0, 0.001, "", 0.0, paramCallback);
         outputKnob.setup ("Output Gain", EchoMatrixIds::outputGain(),
                           0.0, 2.0, 0.01, "", 0.0, paramCallback);
+        mixKnob.setup ("Effect Mix", EchoMatrixIds::effectMix(),
+                       0.0, 1.0, 0.001, "", 0.0, paramCallback);
 
         addAndMakeVisible (dtKnob);
         addAndMakeVisible (mfKnob);
@@ -1867,6 +1896,7 @@ public:
         addAndMakeVisible (mwKnob);
         addAndMakeVisible (edgeKnob);
         addAndMakeVisible (outputKnob);
+        addAndMakeVisible (mixKnob);
 
         styleToggle (syncButton, juce::Colour (0xff4a90e2));
         syncButton.setTooltip ("Sync this delay to the host tempo");
@@ -2055,7 +2085,11 @@ public:
         syncInfo.setBounds (ix, 458, iw, 18);
 
         edgeKnob.setBounds (ix + 20, 188, iw - 40, 128);
-        outputKnob.setBounds (ix + 20, getHeight() - 168, iw - 40, 112);
+
+        const int outputKnobWidth = (iw - 48) / 2;
+        mixKnob.setBounds (ix + 16, getHeight() - 168, outputKnobWidth, 112);
+        outputKnob.setBounds (ix + 24 + outputKnobWidth, getHeight() - 168,
+                              outputKnobWidth, 112);
 
         resetNodeButton.setBounds (ix, getHeight() - 40, 92, 26);
     }
@@ -2373,6 +2407,7 @@ private:
     void refreshInspectorValues()
     {
         outputKnob.refresh (getParam (EchoMatrixIds::outputGain()));
+        mixKnob.refresh (getParam (EchoMatrixIds::effectMix()));
 
         if (selectedNode >= 0 && selectedNode < 6)
         {
@@ -2546,11 +2581,8 @@ private:
 
     void resetAll()
     {
-        if (processor.fDSP != nullptr)
-            processor.fDSP->instanceResetUserInterface();
-
-        processor.fParameterUI.updateAllZones();
-        refreshAll();
+        applyPresetValues (EchoMatrixPatch::basicStereoDelay(), true);
+        processor.applyDelaySyncIfNeeded (true);
     }
 
     void loadInit()
@@ -2563,7 +2595,7 @@ private:
             cloud->resetView();
         presetBox.setSelectedId (1, juce::dontSendNotification);
         setPresetNameText ("Init");
-        statusLabel.setText ("Initialized", juce::dontSendNotification);
+        statusLabel.setText ("Initialized to basic stereo delay", juce::dontSendNotification);
     }
 
     struct DelayClipboard
@@ -4310,7 +4342,7 @@ private:
         {
             processor.setDelaySyncStates ({});
             resetAll();
-            statusLabel.setText ("Initialized", juce::dontSendNotification);
+            statusLabel.setText ("Loaded basic stereo delay", juce::dontSendNotification);
             return;
         }
 
@@ -4565,6 +4597,7 @@ private:
     EchoMatrixParamKnob mwKnob;
     EchoMatrixParamKnob edgeKnob;
     EchoMatrixParamKnob outputKnob;
+    EchoMatrixParamKnob mixKnob;
     juce::TextButton resetNodeButton { "Reset" };
 
     juce::ToggleButton syncButton { "Sync" };

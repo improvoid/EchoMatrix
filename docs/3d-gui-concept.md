@@ -188,10 +188,10 @@ Suggested colours (dark theme):
 Do not rely on colour alone: add a badge, outline style, or tooltip text. This
 also helps colour-blind users.
 
-At the default patch all matrix gains are zero, so all nodes are unconnected:
-the six delays are **isolated** and the L/R port nodes have no edges. As soon
-as the user connects an input and an output path, the relevant nodes light up.
-That is a useful visual explanation of why the default patch is silent.
+With the raw Faust defaults all matrix gains are zero, so all nodes would be
+unconnected: the six delays **isolated** and the L/R port nodes with no edges.
+The plugin's Init patch applies a basic stereo delay immediately, so the first
+view already shows the U0/U1 delay paths and their dry connections.
 
 ## 5. Interaction model
 
@@ -401,7 +401,7 @@ Keep the DSP and parameter model separate from the renderer.
 
 ```text
 ParameterModel
-  - 89 parameter IDs, labels, ranges, values
+  - 90 parameter IDs, labels, ranges, values
   - get/set by ID
   - change notifications
 
@@ -521,5 +521,5 @@ later is allowed, but should be recorded here with the reason.
 - **Parameter stability**: the visual node/edge IDs must be derived from the
   stable parameter paths, not display labels, so presets and automation keep
   working if the UI is re-skinned.
-- **Regeneration**: if the Faust project is regenerated, verify the 89
+- **Regeneration**: if the Faust project is regenerated, verify the 90
   parameter paths still match; otherwise the cloud will show stale mappings.
