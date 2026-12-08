@@ -642,18 +642,17 @@ High-value follow-ups:
 - The Init patch is a basic 250/300 ms stereo delay. The processor applies it at
   construction when no host state is restored, so it works with the editor
   closed.
-- The Release VST3 was rebuilt on 2026-12-07 with the `Effect Mix` crossfade and
-  Init patch, copied to
-  `%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3`, and validated with
-  pluginval 1.0.4 at strictness 10: SUCCESS. The installed DLL hash
-  `CC530AB250E1025BE37268B7E1201BD9B25D84DA5400CD1375C8782FAAC0F073`
+- The Release VST3 was rebuilt on 2026-12-08 with the preset morph panel,
+  copied to `%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3` with an
+  elevated robocopy `/MIR`, and validated with pluginval 1.0.4 at strictness 10:
+  SUCCESS. The installed DLL hash
+  `19502C5834BAD95E5278387C368D3C9DF7E7CCE698370DF97A47A722A4EC23BF`
   matches the Release build.
-- The Windows installer was rebuilt on 2026-12-07 from the current Release VST3
-  into `EchoMatrix/Install/EchoMatrixSetup.exe` with Inno Setup 6.7.3
-  (`EchoMatrixSetupDeps.iss`); its hash is
+- The Windows installer in `EchoMatrix/Install/EchoMatrixSetup.exe` is still the
+  2026-12-07 build (Inno Setup 6.7.3, `EchoMatrixSetupDeps.iss`), so it predates
+  the morph panel; its hash is
   `857F90C983EF4DF20F2CC19B5BC6DEFB038C78EF1514A5392C0C6FA045F1FC7F`.
-  The `EchoMatrix/Install/Win10/` copies were refreshed from the same build, and
-  pluginval 1.0.4 strictness 10 reports SUCCESS on the installed bundle.
+  Rebuild it from the current VST3 before publishing a 2.0.1 download.
 - The macOS packages under `EchoMatrix/Install/MacOS/` remain the 2021 builds.
 - The public website was updated on 2026-12-07 for EchoMatrix 2.0 with the
   crossfade, Init patch, 125 presets, and install links. Website repo:
