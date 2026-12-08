@@ -239,11 +239,11 @@ Editor behavior:
   underlying parameter paths remain `U6`/`U7`.
 - The preset bar has a category filter. The preset list is filtered and grouped
   with section headings; 125 factory presets plus user presets are available.
-  In the top-bar list, user presets are merged into the same per-category order
-  as factory presets and marked with a trailing ` *` (never in the name). The
-  Morph panel's Preset A/B combos keep the plain catalog order and no marker.
-  The preset combo is the only name display on the top bar; there is no
-  separate name text box, and renaming happens in the Save dialog.
+  In the top-bar list and the Morph Preset A/B combos, user presets are merged
+  into the same per-category order as factory presets and marked with a
+  trailing ` *` (never in the name). The preset combo is the only name display
+  on the top bar; there is no separate name text box, and renaming happens in
+  the Save dialog.
 - **Save** opens a small dialog for the preset name and category with Save and
   Cancel (Enter saves, Escape cancels); Cancel leaves the library untouched.
 - The inspector's `Morph` toggle swaps the per-node controls for a Preset A /
@@ -650,25 +650,27 @@ High-value follow-ups:
   construction when no host state is restored, so it works with the editor
   closed.
 - The Release VST3 was rebuilt and installed locally on 2026-12-08 with the
-  preset morph panel, the Save Preset dialog, the top-bar merged/starred preset
-  list (Morph combos stay plain), and no separate name text box (the preset
-  combo is wider and is the only name display), copied to
+  preset morph panel, the Save Preset dialog, merged/starred preset lists in
+  both the top bar and the Morph combos, and no separate name text box (the
+  preset combo is wider and is the only name display), copied to
   `%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3` with an elevated
   robocopy `/MIR`, and validated with pluginval 1.0.4 at strictness 10: SUCCESS.
   The installed DLL hash
-  `759D6639F30315D2F842B527188C1C1319FBAC930A8A1465CB567D04A51AE8F4`
-  matches the Release build. (This change is not committed yet.)
-- The Windows installer in `EchoMatrix/Install/EchoMatrixSetup.exe` is still the
-  2026-12-07 build (Inno Setup 6.7.3, `EchoMatrixSetupDeps.iss`), so it predates
-  the morph panel; its hash is
-  `857F90C983EF4DF20F2CC19B5BC6DEFB038C78EF1514A5392C0C6FA045F1FC7F`.
-  Rebuild it from the current VST3 before publishing a 2.0.1 download.
+  `2FA24F8E923E1148F6E28553C860CF1A779184A7527094C22FCD69CD0A64C4AA`
+  matches the Release build.
+- The Windows installer was rebuilt on 2026-12-08 from the current Release VST3
+  into `EchoMatrix/Install/EchoMatrixSetup.exe` with Inno Setup 6.7.3
+  (`EchoMatrixSetupDeps.iss`, which bundles the VC++ dependency); its hash is
+  `5DB8BC4B72948AE04C270731351DFC2F425E309F7D2124A37AA2A9EE6ED7DB40`.
+  `EchoMatrix/Install/Win10/` was refreshed with the same installer and the
+  current `echomatrix.vst3` binary. The package is still unsigned.
 - The macOS packages under `EchoMatrix/Install/MacOS/` remain the 2021 builds.
-- The public website was updated on 2026-12-07 for EchoMatrix 2.0 with the
-  crossfade, Init patch, 125 presets, and install links. Website repo:
+- The public website was updated on 2026-12-08 for EchoMatrix 2.0 with the
+  preset morph, Save dialog, merged/starred preset list, wider preset combo, 125
+  presets, and install links. Website repo:
   `improvoid/improvoid.GitHub.io`, latest commit
-  `21f4435 Update EchoMatrix 2.0 install links and feature list`; live at
-  <https://improvoid.github.io/>.
+  `895b335 Document EchoMatrix preset morph, Save dialog, and merged preset list`;
+  live at <https://improvoid.github.io/>.
 - GitHub CLI is authenticated as `improvoid` (active) with `skraninger` available
   as a secondary account. This repository's local Git config uses
   `gh auth git-credential`.

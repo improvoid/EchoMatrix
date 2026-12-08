@@ -104,10 +104,9 @@ Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/All Six/Uncategorised] | 
 - The preset list is filtered by category.
 - With `All`, the list is grouped by category headings.
 - Factory and user presets share one list per category, sorted by name
-  (case-insensitive). In the top-bar list, user presets are marked with a
-  trailing ` *`; the marker is display-only and is never part of the preset
-  name. The Morph panel's Preset A/B combos are plain catalog lists (factory
-  block, then user block) without the marker.
+  (case-insensitive), in both the top bar and the Morph Preset A/B combos.
+  User presets are marked with a trailing ` *`; the marker is display-only and
+  is never part of the preset name.
 - `Init` is always available at the top and loads a basic stereo delay
   (250/300 ms lines with feedback and dry paths). The processor applies it at
   construction when no host state is restored, so it is effective without

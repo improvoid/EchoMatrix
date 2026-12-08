@@ -4582,25 +4582,6 @@ private:
         return allEntries;
     }
 
-    /** Morph combos: plain catalog, factory block then user block, no marker. */
-    std::vector<PresetEntry> buildMorphPresetEntries()
-    {
-        std::vector<PresetEntry> entries;
-
-        for (int i = 0; i < (int) factoryPresets.size(); ++i)
-            entries.push_back ({ factoryPresets[(size_t) i].name,
-                                 PresetEntry::Kind::factory, i, {},
-                                 factoryPresets[(size_t) i].category });
-
-        const auto userEntries = buildUserPresetEntries();
-        entries.insert (entries.end(), userEntries.begin(), userEntries.end());
-
-        entries.insert (entries.begin(),
-                        PresetEntry { "Init", PresetEntry::Kind::init, -1, {},
-                                      EchoMatrixPresets::Category::uncategorised });
-        return entries;
-    }
-
     void refreshPresetList (int selectIndex = -1)
     {
         PresetEntry previousEntry;
@@ -4906,7 +4887,7 @@ private:
 
     void refreshMorphList()
     {
-        morphEntries = buildMorphPresetEntries();
+        morphEntries = buildAllPresetEntries();
 
         updatingMorphControls = true;
 
@@ -4930,7 +4911,7 @@ private:
                     }
                 }
 
-                box->addItem (entry.name, nextId++);
+                box->addItem (presetListName (entry), nextId++);
             }
         }
 

@@ -103,10 +103,10 @@ Top bar:
 
 - category filter (`All`, `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`,
   `Uncategorised`),
-- preset combo, grouped by category with section headings; in the top bar the
-  factory and user presets are interleaved in name order with user presets
-  flagged by a trailing ` *` (display only). The Morph combos list the plain
-  catalog without the marker,
+- preset combo, grouped by category with section headings; factory and user
+  presets are interleaved in name order with user presets flagged by a
+  trailing ` *` (display only). The Morph A/B combos use the same merged,
+  starred list,
 - preset combo (wide, shows the current preset/user `*` marker),
 - **Save**, **Delete**, **Init**,
 - **Show all**, **Reset View**,
