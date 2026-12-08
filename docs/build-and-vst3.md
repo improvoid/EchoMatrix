@@ -1,9 +1,9 @@
 # Building and generating the VST3
 
 This document covers the build path for the checked-in project, what is
-installed on this machine, and the gaps that must be fixed before a fresh VST3
-can be built. It is a snapshot of the environment at the time these notes were
-written; adjust paths if the machine changes.
+installed on this machine, and the known build caveats. It is a snapshot of the
+environment at the time these notes were written; adjust paths if the machine
+changes.
 
 ## 1. What the project builds
 
