@@ -239,8 +239,11 @@ Editor behavior:
   underlying parameter paths remain `U6`/`U7`.
 - The preset bar has a category filter. The preset list is filtered and grouped
   with section headings; 125 factory presets plus user presets are available.
-  User presets are merged into the same per-category order as factory presets
-  and marked with a trailing ` *` in the list only (never in the name).
+  In the top-bar list, user presets are merged into the same per-category order
+  as factory presets and marked with a trailing ` *` (never in the name). The
+  Morph panel's Preset A/B combos keep the plain catalog order and no marker.
+  The preset combo is the only name display on the top bar; there is no
+  separate name text box, and renaming happens in the Save dialog.
 - **Save** opens a small dialog for the preset name and category with Save and
   Cancel (Enter saves, Escape cancels); Cancel leaves the library untouched.
 - The inspector's `Morph` toggle swaps the per-node controls for a Preset A /
@@ -646,13 +649,15 @@ High-value follow-ups:
 - The Init patch is a basic 250/300 ms stereo delay. The processor applies it at
   construction when no host state is restored, so it works with the editor
   closed.
-- The Release VST3 was rebuilt on 2026-12-08 with the preset morph panel, the
-  Save Preset dialog, and merged/starred preset lists, copied to
+- The Release VST3 was rebuilt and installed locally on 2026-12-08 with the
+  preset morph panel, the Save Preset dialog, the top-bar merged/starred preset
+  list (Morph combos stay plain), and no separate name text box (the preset
+  combo is wider and is the only name display), copied to
   `%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3` with an elevated
   robocopy `/MIR`, and validated with pluginval 1.0.4 at strictness 10: SUCCESS.
   The installed DLL hash
-  `62869C2521E14F1A2D15B51169DCFF4F067BE57F569EEBE4F799A4AB4AF9B490`
-  matches the Release build.
+  `759D6639F30315D2F842B527188C1C1319FBAC930A8A1465CB567D04A51AE8F4`
+  matches the Release build. (This change is not committed yet.)
 - The Windows installer in `EchoMatrix/Install/EchoMatrixSetup.exe` is still the
   2026-12-07 build (Inno Setup 6.7.3, `EchoMatrixSetupDeps.iss`), so it predates
   the morph panel; its hash is

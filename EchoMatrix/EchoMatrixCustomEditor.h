@@ -1906,17 +1906,13 @@ public:
         };
         addAndMakeVisible (presetBox);
 
-        presetNameEditor.setTextToShowWhenEmpty ("Preset name", juce::Colour (0xff7a8797));
-        presetNameEditor.setColour (juce::TextEditor::backgroundColourId, juce::Colour (0xff111827));
-        presetNameEditor.setColour (juce::TextEditor::textColourId, juce::Colours::white);
-        presetNameEditor.setColour (juce::TextEditor::outlineColourId, juce::Colour (0xff3a4a5e));
-        presetNameEditor.setColour (juce::TextEditor::focusedOutlineColourId, juce::Colour (0xff35d0c0));
-        presetNameEditor.onReturnKey = [this] { savePreset(); };
+        // The preset name is shown by the preset combo; the name editor is kept
+        // as an invisible holder for the current name so Load/Save/Template
+        // flows still have a name to prefill.
         presetNameEditor.onTextChange = [this]
         {
             processor.setPresetName (presetNameEditor.getText().trim());
         };
-        addAndMakeVisible (presetNameEditor);
 
         styleButton (saveButton);
         styleButton (deleteButton);
@@ -2283,8 +2279,7 @@ public:
         presetLabel.setBounds (top.removeFromLeft (52).reduced (5, 12));
         categoryLabel.setBounds (top.removeFromLeft (68).reduced (4, 12));
         categoryBox.setBounds (top.removeFromLeft (104).reduced (4, 9));
-        presetBox.setBounds (top.removeFromLeft (180).reduced (4, 9));
-        presetNameEditor.setBounds (top.removeFromLeft (145).reduced (4, 9));
+        presetBox.setBounds (top.removeFromLeft (300).reduced (4, 9));
         saveButton.setBounds (top.removeFromLeft (60).reduced (4, 9));
         deleteButton.setBounds (top.removeFromLeft (66).reduced (4, 9));
         initButton.setBounds (top.removeFromLeft (50).reduced (4, 9));
@@ -4518,10 +4513,40 @@ private:
 
     static juce::String presetListName (const PresetEntry& entry)
     {
-        // The marker is display-only: entry.name stays the real preset name.
+        // Top-bar list marker. Display-only: entry.name stays the real name.
         return entry.kind == PresetEntry::Kind::user ? entry.name + " *" : entry.name;
     }
 
+    std::vector<PresetEntry> buildUserPresetEntries()
+    {
+        juce::Array<juce::File> files;
+        presetDirectory.findChildFiles (files, juce::File::findFiles, true, "*.echomatrix.xml");
+        files.sort();
+
+        std::vector<PresetEntry> userEntries;
+        for (const auto& file : files)
+        {
+            juce::String name;
+            EchoMatrixPresets::Category category = EchoMatrixPresets::Category::uncategorised;
+            EchoMatrixPresets::readFileHeader (file, name, category);
+            userEntries.push_back ({ name, PresetEntry::Kind::user, -1, file, category });
+        }
+
+        std::sort (userEntries.begin(), userEntries.end(),
+                   [] (const PresetEntry& a, const PresetEntry& b)
+                   {
+                       const int orderA = EchoMatrixPresets::sortOrder (a.category);
+                       const int orderB = EchoMatrixPresets::sortOrder (b.category);
+                       if (orderA != orderB)
+                           return orderA < orderB;
+
+                       return a.name.compareIgnoreCase (b.name) < 0;
+                   });
+
+        return userEntries;
+    }
+
+    /** Top-bar list: factory and user presets merged in name order. */
     std::vector<PresetEntry> buildAllPresetEntries()
     {
         std::vector<PresetEntry> allEntries;
@@ -4531,19 +4556,9 @@ private:
                                     PresetEntry::Kind::factory, i, {},
                                     factoryPresets[(size_t) i].category });
 
-        juce::Array<juce::File> files;
-        presetDirectory.findChildFiles (files, juce::File::findFiles, true, "*.echomatrix.xml");
-        files.sort();
+        const auto userEntries = buildUserPresetEntries();
+        allEntries.insert (allEntries.end(), userEntries.begin(), userEntries.end());
 
-        for (const auto& file : files)
-        {
-            juce::String name;
-            EchoMatrixPresets::Category category = EchoMatrixPresets::Category::uncategorised;
-            EchoMatrixPresets::readFileHeader (file, name, category);
-            allEntries.push_back ({ name, PresetEntry::Kind::user, -1, file, category });
-        }
-
-        // Factory and user presets share one order: category, then name.
         std::sort (allEntries.begin(), allEntries.end(),
                    [] (const PresetEntry& a, const PresetEntry& b)
                    {
@@ -4565,6 +4580,25 @@ private:
                            PresetEntry { "Init", PresetEntry::Kind::init, -1, {},
                                          EchoMatrixPresets::Category::uncategorised });
         return allEntries;
+    }
+
+    /** Morph combos: plain catalog, factory block then user block, no marker. */
+    std::vector<PresetEntry> buildMorphPresetEntries()
+    {
+        std::vector<PresetEntry> entries;
+
+        for (int i = 0; i < (int) factoryPresets.size(); ++i)
+            entries.push_back ({ factoryPresets[(size_t) i].name,
+                                 PresetEntry::Kind::factory, i, {},
+                                 factoryPresets[(size_t) i].category });
+
+        const auto userEntries = buildUserPresetEntries();
+        entries.insert (entries.end(), userEntries.begin(), userEntries.end());
+
+        entries.insert (entries.begin(),
+                        PresetEntry { "Init", PresetEntry::Kind::init, -1, {},
+                                      EchoMatrixPresets::Category::uncategorised });
+        return entries;
     }
 
     void refreshPresetList (int selectIndex = -1)
@@ -4872,7 +4906,7 @@ private:
 
     void refreshMorphList()
     {
-        morphEntries = buildAllPresetEntries();
+        morphEntries = buildMorphPresetEntries();
 
         updatingMorphControls = true;
 
@@ -4896,7 +4930,7 @@ private:
                     }
                 }
 
-                box->addItem (presetListName (entry), nextId++);
+                box->addItem (entry.name, nextId++);
             }
         }
 

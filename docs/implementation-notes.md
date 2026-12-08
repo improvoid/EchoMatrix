@@ -103,10 +103,11 @@ Top bar:
 
 - category filter (`All`, `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`,
   `Uncategorised`),
-- preset combo, grouped by category with section headings; factory and user
-  presets are interleaved in name order, user presets flagged with a trailing
-  ` *` (display only),
-- name field,
+- preset combo, grouped by category with section headings; in the top bar the
+  factory and user presets are interleaved in name order with user presets
+  flagged by a trailing ` *` (display only). The Morph combos list the plain
+  catalog without the marker,
+- preset combo (wide, shows the current preset/user `*` marker),
 - **Save**, **Delete**, **Init**,
 - **Show all**, **Reset View**,
 - status message.
@@ -175,7 +176,7 @@ A 58% / B 42%                 [ Swap A/B ]
   matrices stays bounded; morphing cannot make feedback unstable.
 - Turning **Morph** off hides the panel, clears the endpoints and leaves the
   blended values active. **Save** then writes them as an ordinary user preset;
-  the name field is set to `<A> x <B>` on the first blend so A is not
+  the stored preset name becomes `<A> x <B>` on the first blend so A is not
   overwritten. Loading a preset from the main bar, Init, templates, the
   randomizer, or undo exits morph mode first.
 - If an endpoint preset is deleted or renamed, the list refresh clears or

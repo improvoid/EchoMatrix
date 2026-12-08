@@ -104,8 +104,10 @@ Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/All Six/Uncategorised] | 
 - The preset list is filtered by category.
 - With `All`, the list is grouped by category headings.
 - Factory and user presets share one list per category, sorted by name
-  (case-insensitive). User presets are marked with a trailing ` *` in the
-  dropdown; the marker is display-only and is never part of the preset name.
+  (case-insensitive). In the top-bar list, user presets are marked with a
+  trailing ` *`; the marker is display-only and is never part of the preset
+  name. The Morph panel's Preset A/B combos are plain catalog lists (factory
+  block, then user block) without the marker.
 - `Init` is always available at the top and loads a basic stereo delay
   (250/300 ms lines with feedback and dry paths). The processor applies it at
   construction when no host state is restored, so it is effective without
@@ -117,8 +119,10 @@ Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/All Six/Uncategorised] | 
 - **Save** always opens a small dark dialog showing the name (editable) and a
   category selector (Delay, Chorus, Rhythmic, SpecialFX, All Six), with
   **Save** and **Cancel** buttons. Enter saves, Escape cancels. The name
-  defaults to the current name field (or `User Preset`); the category defaults
-  to the active filter, else the loaded preset's category, else Delay.
+  defaults to the current preset name (or `User Preset`); the category defaults
+  to the active filter, else the loaded preset's category, else Delay. The top
+  bar has no separate name text box: the preset combo is the only name display,
+  and renaming happens in this dialog.
 - **Cancel** (or the dialog close button) aborts the save and leaves the
   library untouched.
 - Selecting a category and expanding the preset list shows only that category's
