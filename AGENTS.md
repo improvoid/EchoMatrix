@@ -670,9 +670,9 @@ High-value follow-ups:
 - The macOS packages under `EchoMatrix/Install/MacOS/` remain the 2021 builds.
 - The public website was updated on 2026-12-08 for EchoMatrix 2.0 with the
   preset morph, Save dialog, merged/starred preset list, wider preset combo, 125
-  presets, and install links. Website repo:
+  presets, install links, and a link to the user tutorial. Website repo:
   `improvoid/improvoid.GitHub.io`, latest commit
-  `895b335 Document EchoMatrix preset morph, Save dialog, and merged preset list`;
+  `6e0d4d5 Link the EchoMatrix user tutorial from the product page`;
   live at <https://improvoid.github.io/>.
 - GitHub CLI is authenticated as `improvoid` (active) with `skraninger` available
   as a secondary account. This repository's local Git config uses
