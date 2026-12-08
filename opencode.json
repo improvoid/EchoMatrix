@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Project-scoped MCP config for this repository. It merges over the global
+  // ~/.config/opencode/opencode.jsonc and overrides the same server entry.
+  //
+  // The global basic-memory server indexes a machine-wide folder
+  // (~/basic-memory). Here we instead point the server at the project-local
+  // Basic Memory project 'echomatrix', whose notes live in ./memory and are
+  // committed with the repository. Storage stays local (SQLite in
+  // ~/.basic-memory/memory.db); no cloud account is involved.
+  //
+  // Registration lives outside the repo (user config). Recreate it on a new
+  // machine with:
+  //   uvx basic-memory project add echomatrix <repo>\memory --local
+  "mcp": {
+    "servers": {
+      "basic-memory": {
+        "type": "local",
+        "command": ["uvx", "basic-memory", "mcp", "--project", "echomatrix"]
+      }
+    }
+  }
+}

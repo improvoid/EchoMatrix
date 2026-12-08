@@ -85,6 +85,9 @@ installer (`EchoMatrix/Install/EchoMatrixSetup.exe`, 2.0) was rebuilt on
 | `scripts/setup-juce.ps1` | Creates the repository-local `JUCE` junction/copy. |
 | `scripts/build.ps1` | Portable Release/Debug build wrapper. |
 | `scripts/start-test.ps1` | Generates an AudioPluginHost graph and launches the plugin. |
+| `scripts/setup-basic-memory.ps1` | Registers `memory/` as the `echomatrix` Basic Memory project on the current machine. |
+| `memory/` | Basic Memory notes (plain Markdown, committed). Agent memory for this repo. |
+| `opencode.json` | Project-scoped OpenCode config; scopes the `basic-memory` MCP server to `echomatrix`. |
 | `Start-EchoMatrix-Test.cmd` | Double-clickable test launcher. |
 | `docs/` | Deep engineering notes, parameter CSV, design rationale. |
 | `Images/` | Screenshots and signal-flow diagrams. |
@@ -679,6 +682,9 @@ promise.
   build steps, or limitations change. Keep this file’s snapshot section honest.
 - **Generated code:** keep custom logic in separate headers; edit the generated
   file only for the documented hooks, and record any new hook here.
+- **Agent memory:** notes live in `memory/` (Basic Memory project `echomatrix`)
+  and are committed. The SQLite index is per-machine and rebuilt on startup;
+  run `scripts/setup-basic-memory.ps1` after cloning or moving the checkout.
 
 ---
 
