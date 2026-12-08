@@ -1700,6 +1700,158 @@ private:
 };
 
 //==============================================================================
+/** Dark Save Preset dialog: editable name, category choice, Save or Cancel. */
+class EchoMatrixSavePresetDialog : public juce::Component
+{
+public:
+    using Callback = std::function<void (bool saved, const juce::String& name,
+                                        EchoMatrixPresets::Category category)>;
+
+    EchoMatrixSavePresetDialog (const juce::String& initialName,
+                                EchoMatrixPresets::Category initialCategory,
+                                Callback callback)
+        : onResult (std::move (callback))
+    {
+        nameLabel.setText ("Name", juce::dontSendNotification);
+        nameLabel.setColour (juce::Label::textColourId, juce::Colours::white.withAlpha (0.8f));
+        nameLabel.setFont (juce::Font (12.5f, juce::Font::bold));
+        addAndMakeVisible (nameLabel);
+
+        nameEditor.setText (initialName, juce::dontSendNotification);
+        nameEditor.setColour (juce::TextEditor::backgroundColourId, juce::Colour (0xff111827));
+        nameEditor.setColour (juce::TextEditor::textColourId, juce::Colours::white);
+        nameEditor.setColour (juce::TextEditor::outlineColourId, juce::Colour (0xff3a4a5e));
+        nameEditor.setColour (juce::TextEditor::focusedOutlineColourId, juce::Colour (0xff35d0c0));
+        nameEditor.setSelectAllWhenFocused (true);
+        nameEditor.onTextChange = [this] { updateSaveState(); };
+        nameEditor.onReturnKey = [this] { commit(); };
+        addAndMakeVisible (nameEditor);
+
+        categoryLabel.setText ("Category", juce::dontSendNotification);
+        categoryLabel.setColour (juce::Label::textColourId, juce::Colours::white.withAlpha (0.8f));
+        categoryLabel.setFont (juce::Font (12.5f, juce::Font::bold));
+        addAndMakeVisible (categoryLabel);
+
+        for (int i = 0; i < 5; ++i)
+            categoryBox.addItem (EchoMatrixPresets::displayName ((EchoMatrixPresets::Category) i), i + 1);
+
+        categoryBox.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff111827));
+        categoryBox.setColour (juce::ComboBox::textColourId, juce::Colours::white);
+        categoryBox.setColour (juce::ComboBox::outlineColourId, juce::Colour (0xff3a4a5e));
+        categoryBox.setColour (juce::ComboBox::arrowColourId, juce::Colours::white.withAlpha (0.7f));
+        categoryBox.setSelectedId (juce::jlimit (0, 4, (int) initialCategory) + 1,
+                                   juce::dontSendNotification);
+        addAndMakeVisible (categoryBox);
+
+        styleButton (saveButton, true);
+        styleButton (cancelButton, false);
+        saveButton.onClick = [this] { commit(); };
+        cancelButton.onClick = [this] { cancel(); };
+        addAndMakeVisible (saveButton);
+        addAndMakeVisible (cancelButton);
+
+        setSize (380, 148);
+        updateSaveState();
+    }
+
+    void paint (juce::Graphics& g) override
+    {
+        g.fillAll (juce::Colour (0xff0d1117));
+    }
+
+    void resized() override
+    {
+        nameLabel.setBounds (16, 18, 76, 18);
+        nameEditor.setBounds (100, 14, getWidth() - 116, 26);
+        categoryLabel.setBounds (16, 56, 76, 18);
+        categoryBox.setBounds (100, 52, getWidth() - 116, 26);
+
+        cancelButton.setBounds (getWidth() - 16 - 88, getHeight() - 16 - 28, 88, 28);
+        saveButton.setBounds (getWidth() - 16 - 88 - 8 - 88, getHeight() - 16 - 28, 88, 28);
+    }
+
+    void parentHierarchyChanged() override
+    {
+        if (isShowing() && ! nameEditor.hasKeyboardFocus (true))
+            nameEditor.grabKeyboardFocus();
+    }
+
+    bool keyPressed (const juce::KeyPress& key) override
+    {
+        if (key == juce::KeyPress (juce::KeyPress::returnKey))
+        {
+            commit();
+            return true;
+        }
+
+        if (key == juce::KeyPress (juce::KeyPress::escapeKey))
+        {
+            cancel();
+            return true;
+        }
+
+        return false;
+    }
+
+private:
+    void styleButton (juce::TextButton& button, bool primary)
+    {
+        button.setColour (juce::TextButton::buttonColourId,
+                          primary ? juce::Colour (0xff1b2430) : juce::Colour (0xff111827));
+        button.setColour (juce::TextButton::buttonOnColourId, juce::Colour (0xff35d0c0));
+        button.setColour (juce::TextButton::textColourOffId,
+                          primary ? juce::Colour (0xff35d0c0)
+                                  : juce::Colours::white.withAlpha (0.85f));
+        button.setColour (juce::TextButton::textColourOnId, juce::Colours::black);
+    }
+
+    void updateSaveState()
+    {
+        saveButton.setEnabled (nameEditor.getText().trim().isNotEmpty());
+    }
+
+    void commit()
+    {
+        const auto name = nameEditor.getText().trim();
+        if (name.isEmpty())
+        {
+            nameEditor.grabKeyboardFocus();
+            return;
+        }
+
+        const auto category = (EchoMatrixPresets::Category)
+            juce::jlimit (0, 4, categoryBox.getSelectedId() - 1);
+
+        auto callback = onResult;
+        closeDialog();
+        if (callback)
+            callback (true, name, category);
+    }
+
+    void cancel()
+    {
+        auto callback = onResult;
+        closeDialog();
+        if (callback)
+            callback (false, {}, EchoMatrixPresets::Category::delay);
+    }
+
+    void closeDialog()
+    {
+        if (auto* dialog = findParentComponentOfClass<juce::DialogWindow>())
+            dialog->exitModalState (0);
+    }
+
+    Callback onResult;
+    juce::Label nameLabel;
+    juce::Label categoryLabel;
+    juce::TextEditor nameEditor;
+    juce::ComboBox categoryBox;
+    juce::TextButton saveButton { "Save" };
+    juce::TextButton cancelButton { "Cancel" };
+};
+
+//==============================================================================
 /** Replaces the generated generic Faust editor. */
 class EchoMatrixCustomEditor : public juce::AudioProcessorEditor,
                                private juce::Timer
@@ -4998,52 +5150,59 @@ private:
 
     void savePreset()
     {
-        const int filter = selectedCategoryFilter();
+        EchoMatrixPresets::Category initialCategory = EchoMatrixPresets::Category::delay;
 
+        const int filter = selectedCategoryFilter();
         if (filter >= 0 && filter <= 4)
         {
-            savePresetToCategory ((EchoMatrixPresets::Category) filter);
-            return;
+            initialCategory = (EchoMatrixPresets::Category) filter;
         }
-
-        const int selectedIndex = presetBox.getSelectedId() - 1;
-        if (selectedIndex >= 0 && selectedIndex < (int) presetEntries.size())
+        else
         {
-            const auto category = presetEntries[(size_t) selectedIndex].category;
-            if (EchoMatrixPresets::isFactoryCategory (category))
+            const int selectedIndex = presetBox.getSelectedId() - 1;
+            if (selectedIndex >= 0 && selectedIndex < (int) presetEntries.size())
             {
-                savePresetToCategory (category);
-                return;
+                const auto category = presetEntries[(size_t) selectedIndex].category;
+                if (EchoMatrixPresets::isFactoryCategory (category))
+                    initialCategory = category;
             }
         }
 
-        juce::PopupMenu menu;
-        menu.addItem (1, "Save to Delay");
-        menu.addItem (2, "Save to Chorus");
-        menu.addItem (3, "Save to Rhythmic");
-        menu.addItem (4, "Save to SpecialFX");
-        menu.addItem (5, "Save to All Six");
+        auto initialName = presetNameEditor.getText().trim();
+        if (initialName.isEmpty())
+            initialName = "User Preset";
 
         juce::Component::SafePointer<EchoMatrixCustomEditor> safe (this);
-        menu.showMenuAsync (
-            juce::PopupMenu::Options().withTargetComponent (&saveButton),
-            [safe] (int result)
-            {
-                if (safe.getComponent() == nullptr || result <= 0)
-                    return;
 
-                safe->savePresetToCategory ((EchoMatrixPresets::Category) (result - 1));
+        auto* content = new EchoMatrixSavePresetDialog (
+            initialName, initialCategory,
+            [safe] (bool saved, const juce::String& name, EchoMatrixPresets::Category category)
+            {
+                if (saved && safe.getComponent() != nullptr)
+                    safe->savePresetToCategory (category, name);
             });
+
+        juce::DialogWindow::LaunchOptions options;
+        options.content.setOwned (content);
+        options.dialogTitle = "Save Preset";
+        options.dialogBackgroundColour = juce::Colour (0xff0d1117);
+        options.componentToCentreAround = this;
+        options.escapeKeyTriggersCloseButton = true;
+        options.useNativeTitleBar = true;
+        options.resizable = false;
+
+        options.launchAsync();
     }
 
-    void savePresetToCategory (EchoMatrixPresets::Category category)
+    void savePresetToCategory (EchoMatrixPresets::Category category,
+                               const juce::String& requestedName)
     {
         if (! EchoMatrixPresets::isFactoryCategory (category))
             category = EchoMatrixPresets::Category::delay;
 
-        const auto displayName = presetNameEditor.getText().trim().isEmpty()
+        const auto displayName = requestedName.trim().isEmpty()
                                ? juce::String ("User Preset")
-                               : presetNameEditor.getText().trim();
+                               : requestedName.trim();
         const auto safeName = sanitisePresetName (displayName);
         const auto folder = presetDirectory.getChildFile (EchoMatrixPresets::folderName (category));
 

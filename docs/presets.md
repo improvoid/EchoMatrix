@@ -111,9 +111,13 @@ Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/All Six/Uncategorised] | 
   as the default.
 - The preset name is stored in the plugin state, so it is restored when the
   editor is closed and reopened or when the host reloads the session.
-- **Save** uses the selected category.
-- If `All` is selected, Save uses the currently loaded preset's category; if
-  nothing suitable is loaded, a small category menu is shown.
+- **Save** always opens a small dark dialog showing the name (editable) and a
+  category selector (Delay, Chorus, Rhythmic, SpecialFX, All Six), with
+  **Save** and **Cancel** buttons. Enter saves, Escape cancels. The name
+  defaults to the current name field (or `User Preset`); the category defaults
+  to the active filter, else the loaded preset's category, else Delay.
+- **Cancel** (or the dialog close button) aborts the save and leaves the
+  library untouched.
 - Selecting a category and expanding the preset list shows only that category's
   factory and user presets.
 

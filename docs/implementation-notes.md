@@ -133,9 +133,9 @@ User presets are XML files in category folders:
 ```
 
 The whole preset tree is scanned recursively. Legacy root-level presets still
-load and appear under `Uncategorised`. New presets are saved to the selected
-category folder; when `All` is selected, Save uses the loaded preset’s category
-or asks for one.
+load and appear under `Uncategorised`. **Save** opens a dialog where the name
+and category can be chosen (Enter saves, Escape or Cancel aborts) before the
+file is written to `%APPDATA%\EchoMatrix\Presets\<Category>\`.
 
 The XML contains the preset name, version 2, category, every active parameter
 path/value pair, and optional `SYNC` elements. Loading resets to defaults and
