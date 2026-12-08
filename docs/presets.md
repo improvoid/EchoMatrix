@@ -104,7 +104,9 @@ Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/All Six/Uncategorised] | 
 - The preset list is filtered by category.
 - With `All`, the list is grouped by category headings.
 - `Init` is always available at the top and loads a basic stereo delay
-  (250/300 ms lines with feedback and dry paths).
+  (250/300 ms lines with feedback and dry paths). The processor applies it at
+  construction when no host state is restored, so it is effective without
+  opening the editor.
 - With no preset assigned on first open, the first list entry (`Init`) is loaded
   as the default.
 - The preset name is stored in the plugin state, so it is restored when the

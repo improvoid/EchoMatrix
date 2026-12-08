@@ -6,7 +6,11 @@
 %CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3
 ```
 
-Validated with **pluginval 1.0.4 at strictness 10: SUCCESS**.
+The current build adds an equal-power `Effect Mix` dry/wet crossfade, a master
+Output Gain after it, and a basic stereo Init patch that the processor applies
+without opening the editor. Validated with **pluginval 1.0.4 at strictness 10:
+SUCCESS** on both the Release build and the installed copy. The Windows
+installer was rebuilt on 2026-12-07 from the current Release VST3.
 
 ## 1. What was added
 
@@ -107,6 +111,8 @@ Top bar:
 
 The **Init** entry loads a basic stereo delay: two delay lines (250/300 ms),
 feedback on each, input and output routing, and dry paths through the matrix.
+The processor applies the same patch at construction when no host state is
+restored, so it is effective without opening the editor.
 
 Factory presets:
 
@@ -274,6 +280,20 @@ All edits use the existing Faust zones and host parameters:
 - `fParameterUI.updateAllZones()` to notify host parameters,
 - 30 Hz UI timer to reflect host automation back into the cloud, inspector,
   and matrix grid.
+
+### Output stage and Init patch
+
+- `Effect Mix` is a global, post-matrix equal-power dry/wet control. It is the
+  90th host parameter and defaults to `1.0` (fully wet).
+- `Output Gain` is applied after the crossfade, so it is a true master gain.
+  Its range is 0..2.0.
+- The Init patch is a basic stereo delay: `U0`/`U1` at 250/300 ms, per-delay
+  feedback, input/output routing, and dry paths through the matrix.
+- `FaustPlugInAudioProcessor` applies the Init patch during construction when no
+  host state has been restored and sets the preset name to `Init`. It therefore
+  works with the editor closed.
+- The editor restores the stored preset name and selects the matching list entry
+  without re-applying the patch.
 
 ## 2. Build setup
 
@@ -460,8 +480,9 @@ The standalone build was launched and visually checked:
 - The project targets the VS2022 `v143` toolset. On a machine with only
   VS2019, install the v142 toolset and set `toolset="v142"` in the `.jucer`, or
   pass `-PlatformToolset v142` to `scripts/build.ps1`.
-- The installer has not been rebuilt; only the VST3/standalone binaries were
-  built and the VST3 was copied into the system folder.
+- The Windows installer was rebuilt on 2026-12-07 from the current Release
+  VST3 with Inno Setup 6.7.3 (`EchoMatrixSetupDeps.iss`), and the
+  `Install/Win10` copies were refreshed. See `docs/build-and-vst3.md` section 7.
 
 ## 5. Files changed
 

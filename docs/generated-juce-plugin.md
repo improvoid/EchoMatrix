@@ -452,6 +452,11 @@ When regenerating `FaustPluginProcessor.cpp`, re-add the include and the
 `createEditor()` return statement, plus the tempo-sync members/state hooks
 described above, or move these hooks into a custom Faust architecture file.
 
+The processor also applies the Init patch at construction when no host state
+has been restored, using `EchoMatrixPatch::basicStereoDelay()` from
+`EchoMatrixCustomEditor.h`, and sets the preset name to `Init`. This makes the
+initial sound independent of whether the editor is created.
+
 ## 9. Gotchas and risks
 
 - **Parameter paths are the state format.** Renaming a group or label changes

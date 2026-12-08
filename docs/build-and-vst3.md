@@ -49,6 +49,10 @@ The repository also contains pre-built installers and binaries:
 - `EchoMatrix/Install/MacOS/EchoMatrixMacOS.pkg` / `.zip` / `.dmg`
 - `EchoMatrix/Install/AudioPluginHost.exe` (JUCE host for testing)
 
+The current Windows installer was rebuilt on 2026-12-07 from the Release VST3
+containing the `Effect Mix` crossfade and the processor-level Init patch. The
+packaged 64-bit DLL hash is `CC530AB250E1025BE37268B7E1201BD9B25D84DA5400CD1375C8782FAAC0F073`.
+
 ## 2. How the VST3 is produced
 
 There are two stages:
@@ -301,13 +305,16 @@ needs `-VstUid e94b6a03` (the historical value) instead.
 
 1. Plugin appears in the host after rescan.
 2. Stereo in/out is accepted.
-3. The custom editor opens with `Cloud` and `Matrix` tabs, the category filter,
+3. The Init patch is already audible as a basic stereo delay, even if the
+   editor is not opened.
+4. The custom editor opens with `Cloud` and `Matrix` tabs, the category filter,
    the preset bar, and the inspector.
-4. Moving `Output Gain` changes the value; host automation records it.
-5. Save the host session, reload, and confirm all 90 values restore.
-6. Load a simple matrix patch (e.g. `U6→U0=1`, `U0→U6=1`, `U6→U6=1`,
+5. Moving `Effect Mix` and `Output Gain` changes the values; host automation
+   records them.
+6. Save the host session, reload, and confirm all 90 values restore.
+7. Load a simple matrix patch (e.g. `U6→U0=1`, `U0→U6=1`, `U6→U6=1`,
    `DT U0=250 ms`) and confirm audio.
-7. Check that feedback does not run away with the intended patch.
+8. Check that feedback does not run away with the intended patch.
 
 ## 8. Build-related caveats
 

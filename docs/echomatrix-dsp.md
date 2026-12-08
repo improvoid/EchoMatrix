@@ -362,6 +362,10 @@ basic stereo delay on top of those defaults:
 - dry paths `U6→U6 = 0.45`, `U7→U7 = 0.45`,
 - output gain `0.95`, `Effect Mix = 1.0` (fully wet).
 
+The processor applies this patch during construction when no host state has
+been restored. The custom editor is not required, so hosts that load the plugin
+without opening its GUI still get the Init sound.
+
 To build a patch from the raw DSP defaults, at minimum:
 
 1. Route an input to a delay, e.g. `U6→U0 = 1`.
@@ -480,8 +484,8 @@ These come from the DSP itself, independent of the GUI:
 - No feedback damping/filtering; high frequencies can accumulate.
 - No saturation or limiter; overload is possible.
 - No DC blocker.
-- No tempo sync for delay times.
-- No dry/wet mix control (matrix only).
+- No tempo sync inside the DSP; tempo sync is a wrapper feature.
+- The only dry/wet control is the global post-matrix `Effect Mix` crossfade.
 - No per-delay bypass or level control (matrix gains can be used).
 - Full saw/reverse-saw modulation can click at the waveform wrap.
 - No macro controls.

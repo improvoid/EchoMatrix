@@ -387,9 +387,9 @@ If moving to Option B:
 4. **Custom editor** — done v1: 3D cloud, inspector, Matrix tab, preset bar.
 5. **Host programs** — open: expose factory presets through the JUCE program
    API (`getNumPrograms()` is still 1).
-6. **VST3 release** — partially done: Release VST3 built, installed, and
-   pluginval-validated. Installer, macOS build, signing, and notarization are
-   still open.
+6. **VST3 release** — Windows Release VST3 and installer are built, installed,
+   and pluginval-validated. macOS build, signing, and notarization are still
+   open.
 
 ## 8. Risks to decide before starting
 

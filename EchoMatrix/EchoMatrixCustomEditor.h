@@ -1986,6 +1986,15 @@ public:
         if (restoredPresetName.isNotEmpty())
         {
             setPresetNameText (restoredPresetName);
+
+            for (int i = 0; i < (int) presetEntries.size(); ++i)
+            {
+                if (presetEntries[(size_t) i].name == restoredPresetName)
+                {
+                    presetBox.setSelectedId (i + 1, juce::dontSendNotification);
+                    break;
+                }
+            }
         }
         else if ((! processor.fStateUI.fRestored || processor.hasPresetNameState())
                  && ! presetEntries.empty())

@@ -16041,6 +16041,7 @@ class FaustPlugInAudioProcessor : public juce::AudioProcessor, private juce::Tim
         std::array<EchoMatrixSync::State, 6> getDelaySyncStates();
         void setDelaySyncStates (const std::array<EchoMatrixSync::State, 6>& states);
         void applyDelaySyncIfNeeded (bool force = false);
+        void applyInitPatch();
 
         juce::String getPresetName()
         {
@@ -16121,6 +16122,21 @@ class FaustPlugInAudioProcessorEditor : public juce::AudioProcessorEditor
 };
 
 #include "EchoMatrixCustomEditor.h"
+
+void FaustPlugInAudioProcessor::applyInitPatch()
+{
+    const auto values = EchoMatrixPatch::basicStereoDelay();
+    auto& map = fStateUI.getMap();
+
+    for (const auto& value : values)
+    {
+        const auto it = map.find (value.first.toStdString());
+        if (it != map.end())
+            *it->second = (FAUSTFLOAT) value.second;
+    }
+
+    fParameterUI.updateAllZones();
+}
 
 std::array<EchoMatrixSync::State, 6> FaustPlugInAudioProcessor::getDelaySyncStates()
 {
@@ -16270,6 +16286,11 @@ FaustPlugInAudioProcessor::FaustPlugInAudioProcessor()
         fDSP->instanceResetUserInterface();
     }
 #endif
+
+    if (!fStateUI.fRestored) {
+        applyInitPatch();
+        setPresetName ("Init");
+    }
     
     startTimerHz(25);
 }
@@ -16500,6 +16521,7 @@ void FaustPlugInAudioProcessor::setStateInformation (const void* data, int sizeI
         std::array<EchoMatrixSync::State, 6> restoredSync {};
         juce::String restoredPresetName;
         bool hasRestoredPresetName = false;
+        int restoredPathCount = 0;
 
         juce::MemoryInputStream stream (data, static_cast<size_t> (sizeInBytes), false);
         std::string path;
@@ -16507,6 +16529,8 @@ void FaustPlugInAudioProcessor::setStateInformation (const void* data, int sizeI
 
         while ((path = stream.readString().toStdString()) != "")
         {
+            ++restoredPathCount;
+
             const double value = (sizeof(FAUSTFLOAT) == sizeof(float))
                                ? (double) stream.readFloat()
                                : stream.readDouble();
@@ -16533,6 +16557,15 @@ void FaustPlugInAudioProcessor::setStateInformation (const void* data, int sizeI
         {
             presetName = restoredPresetName;
             presetNameStatePresent = true;
+        }
+        else
+        {
+            presetNameStatePresent = false;
+
+            // Old sessions predate the preset-name tail. Do not leave the
+            // construction-time "Init" label on a restored custom patch.
+            if (restoredPathCount > 0)
+                presetName.clear();
         }
     }
 

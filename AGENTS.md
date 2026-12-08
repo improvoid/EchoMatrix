@@ -3,7 +3,7 @@
 > Read this first when starting a new session on this repository. It is the
 > short, operational briefing; the `docs/` folder contains the deep reference.
 >
-> Last reviewed: 2026-12-03 · branch `main` · plugin version `2.00`.
+> Last reviewed: 2026-12-07 · branch `main` · plugin version `2.00`.
 
 ---
 
@@ -55,10 +55,13 @@ Current feature set:
 - per-delay host-tempo sync with 14 note divisions,
 - host session state compatible with the original `JuceStateUI` format.
 
-Status: the custom editor and Release VST3 are implemented and built. pluginval
-1.0.4 at strictness 10 reports SUCCESS on the current JUCE 8 Release build and
-on the installed system copy. The Windows installer (`EchoMatrix/Install/
-EchoMatrixSetup.exe`, 2.0) was rebuilt from the current Release VST3.
+Status: the custom editor and Release VST3 are implemented and built. The
+current build adds an equal-power `Effect Mix` dry/wet crossfade, a master
+Output Gain after it, and a basic stereo Init patch that the processor applies
+without needing the editor. pluginval 1.0.4 at strictness 10 reports SUCCESS on
+the current JUCE 8 Release build and on the installed system copy. The Windows
+installer (`EchoMatrix/Install/EchoMatrixSetup.exe`, 2.0) was rebuilt on
+2026-12-07 from the current Release VST3.
 
 ---
 
@@ -139,7 +142,9 @@ Important details:
 - **Feedback has one extra sample of delay** from Faust's `~` operator.
 - **DSP defaults are silent; the Init patch is a basic stereo delay.** All 64
   matrix gains default to 0, but the Init patch adds two 250/300 ms delay
-  lines with feedback and dry paths.
+  lines with feedback and dry paths. The processor applies it during
+  construction when no host state is restored, so it works with the editor
+  closed.
 - `G` is smoothed per gain at roughly 7 Hz (`si.smoo`).
 - The output stage has a global dry/wet (`Effect Mix`); matrix direct paths
   (`U6→U6`, etc.) remain available for parallel dry routing.
@@ -363,8 +368,9 @@ presets without `category` infer it from the parent folder, then fall back to
   - keep every destination column (including L/R inputs) ≤ 1.0.
 - Six delay buffers dominate memory and are sized for 2 s at 192 kHz.
 - The effect is scalar (`-single`, no vectorization). CPU is modest.
-- There is no dry/wet, saturation, limiter, DC blocker, damping, per-delay
-  bypass, or per-delay level. Use matrix paths/gains for those roles.
+- There is no saturation, limiter, DC blocker, damping, per-delay bypass, or
+  per-delay level. The global `Effect Mix` crossfade is the only dry/wet
+  control; use matrix paths/gains for per-delay roles.
 - Full saw/reverse-saw modulation can click at the waveform wrap.
 - `getTailLengthSeconds()` returns 0, so hosts may truncate long feedback tails.
 
@@ -452,6 +458,10 @@ If `FaustPluginProcessor.cpp` is regenerated from `EchoMatrix.dsp`, re-apply:
 12. Preset-name state: `presetName` / `presetNameStatePresent` members, the
     getter/setter/`hasPresetNameState()` helpers, and the empty-path terminator
     plus `EchoMatrixPreset` tail in `get/setStateInformation()`.
+13. Init patch: `applyInitPatch()` (declaration and definition) and the
+    construction-time call when `!fStateUI.fRestored`, plus
+    `setPresetName("Init")`. It uses `EchoMatrixPatch::basicStereoDelay()` from
+    `EchoMatrixCustomEditor.h`.
 
 After regeneration, diff against the previous file and verify all 90 parameter
 paths, the 25 Hz timer, and pluginval.
@@ -597,31 +607,43 @@ High-value follow-ups:
   each edit; fine at this scale but a possible optimization.
 - JUCE playhead access uses a deprecated API.
 - macOS packaging/signing/notarization remain open; the Windows installer is
-  current as of 2026-12-04.
+  current as of 2026-12-07.
 - The generated file is old Faust architecture; migration to current
   `faust2juce` is a project, not a drop-in.
 
 ---
 
-## 9. Repository state at last review (2026-12-03)
+## 9. Repository state at last review (2026-12-07)
 
-- Branch: `main`; working tree clean.
-- Latest EchoMatrix commit: `59911c3 Rename All Eight category to All Six`.
+- Branch: `main`; working tree clean after the packaging/docs/website update.
+- Latest feature commit: `1a2daf6 Add Effect Mix crossfade and basic stereo Init
+  patch`.
 - Version in `EchoMatrix.dsp` and the generated file: `2.00`.
+- Host parameters: **90** (Effect Mix, Output Gain, 24 delay controls, 64 matrix
+  gains).
 - Factory catalog: **125 presets**, 25 each in Delay, Chorus, Rhythmic,
   SpecialFX, and All Six (`presets/`, `EchoMatrix/EchoMatrixFactoryPresets.h`,
   `scripts/generate-presets.py`).
-- The Release VST3 was rebuilt after the All Six rename, copied to
+- The Init patch is a basic 250/300 ms stereo delay. The processor applies it at
+  construction when no host state is restored, so it works with the editor
+  closed.
+- The Release VST3 was rebuilt on 2026-12-07 with the `Effect Mix` crossfade and
+  Init patch, copied to
   `%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3`, and validated with
-  pluginval 1.0.4 at strictness 10: SUCCESS. The installed DLL hash matches the
-  Release build.
-- The Windows installer was rebuilt on 2026-12-04 from the current Release
-  VST3 into `EchoMatrix/Install/EchoMatrixSetup.exe` with Inno Setup 6.7.3
-  (`EchoMatrixSetupDeps.iss`); pluginval 1.0.4 strictness 10 still reports
-  SUCCESS on the packaged bundle.
-- The public website was updated to EchoMatrix 2.0 with 125 presets and the
-  All Six category. Website repo: `improvoid/improvoid.GitHub.io`, latest commit
-  `1ebd87a Rename All Eight category to All Six`; live at
+  pluginval 1.0.4 at strictness 10: SUCCESS. The installed DLL hash
+  `CC530AB250E1025BE37268B7E1201BD9B25D84DA5400CD1375C8782FAAC0F073`
+  matches the Release build.
+- The Windows installer was rebuilt on 2026-12-07 from the current Release VST3
+  into `EchoMatrix/Install/EchoMatrixSetup.exe` with Inno Setup 6.7.3
+  (`EchoMatrixSetupDeps.iss`); its hash is
+  `857F90C983EF4DF20F2CC19B5BC6DEFB038C78EF1514A5392C0C6FA045F1FC7F`.
+  The `EchoMatrix/Install/Win10/` copies were refreshed from the same build, and
+  pluginval 1.0.4 strictness 10 reports SUCCESS on the installed bundle.
+- The macOS packages under `EchoMatrix/Install/MacOS/` remain the 2021 builds.
+- The public website was updated on 2026-12-07 for EchoMatrix 2.0 with the
+  crossfade, Init patch, 125 presets, and install links. Website repo:
+  `improvoid/improvoid.GitHub.io`, latest commit
+  `21f4435 Update EchoMatrix 2.0 install links and feature list`; live at
   <https://improvoid.github.io/>.
 - GitHub CLI is authenticated as `improvoid` (active) with `skraninger` available
   as a secondary account. This repository's local Git config uses
