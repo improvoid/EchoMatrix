@@ -20,6 +20,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <utility>
 #include <vector>
 
 namespace EchoMatrixIds
@@ -1967,6 +1968,81 @@ public:
         addAndMakeVisible (lockRoutingButton);
         addAndMakeVisible (lockModButton);
 
+        styleToggle (morphButton, juce::Colour (0xff35d0c0));
+        morphButton.setTooltip ("Morph between two presets with a single control");
+        morphButton.onClick = [this] { setMorphMode (morphButton.getToggleState()); };
+        addAndMakeVisible (morphButton);
+
+        for (auto* box : { &morphACombo, &morphBCombo })
+        {
+            box->setTextWhenNothingSelected ("Select preset...");
+            box->setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff111827));
+            box->setColour (juce::ComboBox::textColourId, juce::Colours::white);
+            box->setColour (juce::ComboBox::outlineColourId, juce::Colour (0xff3a4a5e));
+            box->setColour (juce::ComboBox::arrowColourId, juce::Colours::white.withAlpha (0.7f));
+            addAndMakeVisible (*box);
+        }
+
+        morphACombo.onChange = [this] { onMorphEndpointChanged (true); };
+        morphBCombo.onChange = [this] { onMorphEndpointChanged (false); };
+
+        for (auto* label : { &morphALabel, &morphBLabel })
+        {
+            label->setColour (juce::Label::textColourId, juce::Colours::white.withAlpha (0.8f));
+            label->setFont (juce::Font (12.5f, juce::Font::bold));
+            label->setJustificationType (juce::Justification::centredLeft);
+            addAndMakeVisible (*label);
+        }
+
+        morphALabel.setText ("Preset A", juce::dontSendNotification);
+        morphBLabel.setText ("Preset B", juce::dontSendNotification);
+
+        morphAmount.setSliderStyle (juce::Slider::LinearHorizontal);
+        morphAmount.setRange (0.0, 100.0, 0.1);
+        morphAmount.setValue (0.0, juce::dontSendNotification);
+        morphAmount.setTextBoxStyle (juce::Slider::TextBoxRight, false, 56, 22);
+        morphAmount.setTextValueSuffix (" %");
+        morphAmount.setColour (juce::Slider::backgroundColourId, juce::Colour (0xff1b2430));
+        morphAmount.setColour (juce::Slider::trackColourId, juce::Colour (0xff35d0c0));
+        morphAmount.setColour (juce::Slider::thumbColourId, juce::Colours::white);
+        morphAmount.setColour (juce::Slider::textBoxTextColourId, juce::Colours::white);
+        morphAmount.setColour (juce::Slider::textBoxBackgroundColourId, juce::Colour (0xff111827));
+        morphAmount.setColour (juce::Slider::textBoxOutlineColourId, juce::Colour (0xff3a4a5e));
+        morphAmount.setTooltip ("Blend from Preset A (0 %) to Preset B (100 %)");
+        morphAmount.setScrollWheelEnabled (false);
+        morphAmount.onDragStart = [this]
+        {
+            if (morphA.valid && morphB.valid && ! updatingMorphControls)
+            {
+                pushUndo();
+                morphApplyPending = false;
+            }
+        };
+        morphAmount.onDragEnd = [this] { flushPendingMorph(); };
+        morphAmount.onValueChange = [this]
+        {
+            if (updatingMorphControls || ! morphActive)
+                return;
+
+            if (! (morphA.valid && morphB.valid))
+                return;
+
+            // Coalesce to the 30 Hz timer: one parameter sweep per tick.
+            morphApplyPending = true;
+            refreshMorphControls();
+        };
+        addAndMakeVisible (morphAmount);
+
+        morphInfo.setColour (juce::Label::textColourId, juce::Colours::white.withAlpha (0.66f));
+        morphInfo.setFont (11.5f);
+        morphInfo.setJustificationType (juce::Justification::topLeft);
+        addAndMakeVisible (morphInfo);
+
+        styleButton (morphSwapButton);
+        morphSwapButton.setTooltip ("Swap Preset A and Preset B");
+        morphSwapButton.onClick = [this] { swapMorphEndpoints(); };
+        addAndMakeVisible (morphSwapButton);
+
         buildFactoryPresets();
         presetDirectory = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
                               .getChildFile ("EchoMatrix")
@@ -2007,6 +2083,7 @@ public:
 
         selectNone();
         cloud->refreshModel();
+        updateMorphVisibility();
         updateToolbarState();
         startTimerHz (30);
     }
@@ -2036,6 +2113,15 @@ public:
         const int inspectorX = getWidth() - 292;
         g.setColour (juce::Colour (0xff1b2430));
         g.fillRect (inspectorX, 52, 1, getHeight() - 52);
+
+        if (morphActive)
+        {
+            g.setColour (juce::Colour (0xff121a23));
+            g.fillRoundedRectangle (juce::Rectangle<float> ((float) inspectorX + 7.0f, 142.0f,
+                                                            (float) (getWidth() - inspectorX - 15),
+                                                            (float) juce::jmax (0, getHeight() - 176 - 142)),
+                                    6.0f);
+        }
     }
 
     void resized() override
@@ -2077,6 +2163,17 @@ public:
         inspectorTitle.setBounds (ix, 62, iw, 26);
         inspectorInfo.setBounds (ix, 90, iw, 52);
 
+        morphButton.setBounds (ix + iw - 74, 63, 74, 22);
+
+        const int morphTop = 146;
+        morphALabel.setBounds (ix, morphTop, iw, 16);
+        morphACombo.setBounds (ix, morphTop + 18, iw, 26);
+        morphBLabel.setBounds (ix, morphTop + 52, iw, 16);
+        morphBCombo.setBounds (ix, morphTop + 70, iw, 26);
+        morphAmount.setBounds (ix, morphTop + 106, iw, 54);
+        morphInfo.setBounds (ix, morphTop + 166, iw, 64);
+        morphSwapButton.setBounds (ix, morphTop + 236, 98, 26);
+
         highlightLabel.setBounds (ix, 146, 64, 24);
         highlightInputsButton.setBounds (ix + 64, 146, 82, 24);
         highlightOutputsButton.setBounds (ix + 148, 146, 92, 24);
@@ -2116,7 +2213,10 @@ public:
 
         refreshInspectorValues();
 
-        if (selectedNode >= 0 && selectedNode < 6)
+        if (morphApplyPending)
+            flushPendingMorph();
+
+        if (! morphActive && selectedNode >= 0 && selectedNode < 6)
             refreshSyncControls (selectedNode);
     }
 
@@ -2238,6 +2338,9 @@ private:
             return;
         }
 
+        if (morphActive)
+            setMorphMode (false);
+
         auto state = undoStack.back();
         undoStack.pop_back();
         applyPatchState (state, true);
@@ -2332,6 +2435,12 @@ private:
         if (cloud != nullptr)
             cloud->setSelection (-1, -1, -1);
 
+        if (morphActive)
+        {
+            updateToolbarState();
+            return;
+        }
+
         dtKnob.setVisible (false);
         mfKnob.setVisible (false);
         mdKnob.setVisible (false);
@@ -2357,6 +2466,12 @@ private:
         selectedSource = selectedDestination = -1;
         if (cloud != nullptr)
             cloud->setSelection (node, -1, -1);
+
+        if (morphActive)
+        {
+            updateToolbarState();
+            return;
+        }
 
         const bool delay = node >= 0 && node < 6;
         dtKnob.setVisible (delay);
@@ -2394,6 +2509,12 @@ private:
         if (cloud != nullptr)
             cloud->setSelection (-1, source, destination);
 
+        if (morphActive)
+        {
+            updateToolbarState();
+            return;
+        }
+
         dtKnob.setVisible (false);
         mfKnob.setVisible (false);
         mdKnob.setVisible (false);
@@ -2417,6 +2538,9 @@ private:
     {
         outputKnob.refresh (getParam (EchoMatrixIds::outputGain()));
         mixKnob.refresh (getParam (EchoMatrixIds::effectMix()));
+
+        if (morphActive)
+            return;
 
         if (selectedNode >= 0 && selectedNode < 6)
         {
@@ -2596,6 +2720,9 @@ private:
 
     void loadInit()
     {
+        if (morphActive)
+            setMorphMode (false);
+
         pushUndo();
         processor.setDelaySyncStates ({});
         resetAll();
@@ -3358,6 +3485,9 @@ private:
         if (index < 0 || index >= (int) templateEntries.size())
             return;
 
+        if (morphActive)
+            setMorphMode (false);
+
         EchoMatrixPatch::ParamMap templateValues;
         std::array<EchoMatrixSync::State, 6> templateSync {};
 
@@ -3836,6 +3966,9 @@ private:
             saveAfter = true;
         }
 
+        if (morphActive)
+            setMorphMode (false);
+
         if ((mode == 3 && lockRoutingButton.getToggleState())
             || (mode == 4 && lockTimesButton.getToggleState())
             || (mode == 5 && lockModButton.getToggleState()))
@@ -4195,6 +4328,16 @@ private:
         EchoMatrixPresets::Category category = EchoMatrixPresets::Category::uncategorised;
     };
 
+    /** A complete patch captured from a preset, used as a morph endpoint. */
+    struct MorphEndpoint
+    {
+        bool valid = false;
+        juce::String label;
+        EchoMatrixPatch::ParamMap values;
+        std::array<EchoMatrixSync::State, 6> sync {};
+        PresetEntry entry;
+    };
+
     int selectedCategoryFilter() const
     {
         const int id = categoryBox.getSelectedId();
@@ -4221,23 +4364,8 @@ private:
         return a.file == b.file;
     }
 
-    void refreshPresetList (int selectIndex = -1)
+    std::vector<PresetEntry> buildAllPresetEntries()
     {
-        PresetEntry previousEntry;
-        bool hasPrevious = false;
-
-        if (presetBox.getSelectedId() > 0)
-        {
-            const int previousIndex = presetBox.getSelectedId() - 1;
-            if (previousIndex >= 0 && previousIndex < (int) presetEntries.size())
-            {
-                previousEntry = presetEntries[(size_t) previousIndex];
-                hasPrevious = true;
-            }
-        }
-
-        const int filter = selectedCategoryFilter();
-
         std::vector<PresetEntry> allEntries;
         allEntries.push_back ({ "Init", PresetEntry::Kind::init, -1, {},
                                 EchoMatrixPresets::Category::uncategorised });
@@ -4272,6 +4400,27 @@ private:
                    });
 
         allEntries.insert (allEntries.end(), userEntries.begin(), userEntries.end());
+        return allEntries;
+    }
+
+    void refreshPresetList (int selectIndex = -1)
+    {
+        PresetEntry previousEntry;
+        bool hasPrevious = false;
+
+        if (presetBox.getSelectedId() > 0)
+        {
+            const int previousIndex = presetBox.getSelectedId() - 1;
+            if (previousIndex >= 0 && previousIndex < (int) presetEntries.size())
+            {
+                previousEntry = presetEntries[(size_t) previousIndex];
+                hasPrevious = true;
+            }
+        }
+
+        const int filter = selectedCategoryFilter();
+
+        const auto allEntries = buildAllPresetEntries();
 
         presetEntries.clear();
         for (const auto& entry : allEntries)
@@ -4330,6 +4479,7 @@ private:
             presetBox.setText ("Select preset...", juce::dontSendNotification);
 
         updatingPresetList = false;
+        refreshMorphList();
     }
 
     void loadSelectedPreset (bool addUndo = true)
@@ -4338,7 +4488,14 @@ private:
         if (index < 0 || index >= (int) presetEntries.size())
             return;
 
-        const auto& entry = presetEntries[(size_t) index];
+        if (morphActive)
+            setMorphMode (false);
+
+        loadPresetEntry (presetEntries[(size_t) index], addUndo);
+    }
+
+    void loadPresetEntry (const PresetEntry& entry, bool addUndo)
+    {
         if (addUndo)
             pushUndo();
 
@@ -4407,6 +4564,413 @@ private:
 
         processor.fParameterUI.updateAllZones();
         refreshAll();
+    }
+
+    //==========================================================================
+    // Preset morphing: two complete patches blended by one control.
+
+    EchoMatrixPatch::ParamMap faustDefaultValues() const
+    {
+        EchoMatrixPatch::ParamMap defaults;
+
+        for (auto* parameter : processor.getParameters())
+            if (auto* ranged = dynamic_cast<juce::RangedAudioParameter*> (parameter))
+                defaults[ranged->getParameterID()] = ranged->convertFrom0to1 (ranged->getDefaultValue());
+
+        return defaults;
+    }
+
+    bool resolvePresetEntry (const PresetEntry& entry,
+                             EchoMatrixPatch::ParamMap& values,
+                             std::array<EchoMatrixSync::State, 6>& sync) const
+    {
+        values = faustDefaultValues();
+        sync = {};
+
+        if (values.empty())
+            return false;
+
+        if (entry.kind == PresetEntry::Kind::init)
+        {
+            for (const auto& item : EchoMatrixPatch::basicStereoDelay())
+                values[item.first] = item.second;
+
+            return true;
+        }
+
+        if (entry.kind == PresetEntry::Kind::factory)
+        {
+            if (entry.factoryIndex < 0 || entry.factoryIndex >= (int) factoryPresets.size())
+                return false;
+
+            const auto& factory = factoryPresets[(size_t) entry.factoryIndex];
+
+            for (const auto& item : factory.values)
+                values[item.first] = item.second;
+
+            sync = factory.sync;
+            return true;
+        }
+
+        if (! entry.file.existsAsFile())
+            return false;
+
+        juce::XmlDocument document (entry.file);
+        auto xml = document.getDocumentElementIfTagMatches ("EchoMatrixPreset");
+        if (xml == nullptr)
+            return false;
+
+        EchoMatrixPresets::ParsedPreset parsed;
+        if (! EchoMatrixPresets::parseElement (*xml, parsed))
+            return false;
+
+        for (const auto& item : parsed.values)
+            values[item.first] = item.second;
+
+        sync = parsed.sync;
+        return true;
+    }
+
+    void applyMorph (double amount01)
+    {
+        morphApplyPending = false;
+
+        if (! (morphA.valid && morphB.valid))
+            return;
+
+        const float t = (float) juce::jlimit (0.0, 1.0, amount01);
+
+        auto blended = morphA.values;
+
+        for (const auto& item : morphB.values)
+        {
+            const auto it = blended.find (item.first);
+            const float a = it != blended.end() ? it->second : item.second;
+            blended[item.first] = a + (item.second - a) * t;
+        }
+
+        // Sync settings cannot interpolate: take the nearest endpoint.
+        processor.setDelaySyncStates (t < 0.5f ? morphA.sync : morphB.sync);
+        applyPresetValues (blended, false);
+        processor.applyDelaySyncIfNeeded (true);
+
+        if (t > 0.0005f)
+        {
+            const auto name = morphA.label + " x " + morphB.label;
+
+            if (presetNameEditor.getText().trim() != name)
+            {
+                setPresetNameText (name);
+                clearPresetSelection();
+            }
+        }
+
+        const int bPercent = (int) std::lround (100.0 * t);
+        statusLabel.setText ("Morph: " + juce::String (100 - bPercent) + "% A / "
+                                 + juce::String (bPercent) + "% B",
+                             juce::dontSendNotification);
+
+        refreshMorphControls();
+    }
+
+    void flushPendingMorph()
+    {
+        if (! morphApplyPending)
+            return;
+
+        morphApplyPending = false;
+
+        if (morphActive && morphA.valid && morphB.valid)
+            applyMorph (morphAmount.getValue() / 100.0);
+    }
+
+    int findMorphEntryIndex (const PresetEntry& entry) const
+    {
+        for (int i = 0; i < (int) morphEntries.size(); ++i)
+            if (isSamePreset (morphEntries[(size_t) i], entry))
+                return i;
+
+        return -1;
+    }
+
+    void syncMorphComboSelections()
+    {
+        updatingMorphControls = true;
+
+        const int aIndex = morphA.valid ? findMorphEntryIndex (morphA.entry) : -1;
+        const int bIndex = morphB.valid ? findMorphEntryIndex (morphB.entry) : -1;
+
+        morphACombo.setSelectedId (aIndex >= 0 ? aIndex + 1 : 0, juce::dontSendNotification);
+        morphBCombo.setSelectedId (bIndex >= 0 ? bIndex + 1 : 0, juce::dontSendNotification);
+
+        updatingMorphControls = false;
+    }
+
+    void refreshMorphList()
+    {
+        morphEntries = buildAllPresetEntries();
+
+        updatingMorphControls = true;
+
+        for (auto* box : { &morphACombo, &morphBCombo })
+        {
+            box->clear (juce::dontSendNotification);
+
+            EchoMatrixPresets::Category lastCategory = EchoMatrixPresets::Category::uncategorised;
+            bool haveCategory = false;
+            int nextId = 1;
+
+            for (const auto& entry : morphEntries)
+            {
+                if (entry.kind != PresetEntry::Kind::init)
+                {
+                    if (! haveCategory || entry.category != lastCategory)
+                    {
+                        box->addSectionHeading (EchoMatrixPresets::displayName (entry.category));
+                        lastCategory = entry.category;
+                        haveCategory = true;
+                    }
+                }
+
+                box->addItem (entry.name, nextId++);
+            }
+        }
+
+        updatingMorphControls = false;
+
+        if (morphA.valid)
+        {
+            const int index = findMorphEntryIndex (morphA.entry);
+
+            if (index < 0)
+                morphA = {};
+            else
+            {
+                morphA.entry = morphEntries[(size_t) index];
+                morphA.label = morphA.entry.name;
+            }
+        }
+
+        if (morphB.valid)
+        {
+            const int index = findMorphEntryIndex (morphB.entry);
+
+            if (index < 0)
+                morphB = {};
+            else
+            {
+                morphB.entry = morphEntries[(size_t) index];
+                morphB.label = morphB.entry.name;
+            }
+        }
+
+        syncMorphComboSelections();
+        refreshMorphControls();
+    }
+
+    void updateMorphEnablement()
+    {
+        morphACombo.setEnabled (morphActive);
+        morphBCombo.setEnabled (morphActive && morphA.valid);
+        morphAmount.setEnabled (morphActive && morphA.valid && morphB.valid);
+        morphSwapButton.setEnabled (morphActive && morphA.valid && morphB.valid);
+    }
+
+    void refreshMorphControls()
+    {
+        const double t = morphAmount.getValue() / 100.0;
+        const int aPercent = (int) std::lround (100.0 * (1.0 - t));
+        const int bPercent = (int) std::lround (100.0 * t);
+
+        morphInfo.setText ("A: " + (morphA.valid ? morphA.label : juce::String ("not set"))
+                               + "\nB: " + (morphB.valid ? morphB.label : juce::String ("not set"))
+                               + "\nA " + juce::String (aPercent) + "%  /  B "
+                               + juce::String (bPercent) + "%",
+                           juce::dontSendNotification);
+
+        updateMorphEnablement();
+    }
+
+    void updateMorphVisibility()
+    {
+        const bool m = morphActive;
+
+        morphACombo.setVisible (m);
+        morphBCombo.setVisible (m);
+        morphALabel.setVisible (m);
+        morphBLabel.setVisible (m);
+        morphAmount.setVisible (m);
+        morphInfo.setVisible (m);
+        morphSwapButton.setVisible (m);
+
+        highlightLabel.setVisible (! m);
+        highlightInputsButton.setVisible (! m);
+        highlightOutputsButton.setVisible (! m);
+
+        if (m)
+        {
+            dtKnob.setVisible (false);
+            mfKnob.setVisible (false);
+            mdKnob.setVisible (false);
+            mwKnob.setVisible (false);
+            edgeKnob.setVisible (false);
+            syncButton.setVisible (false);
+            divisionBox.setVisible (false);
+            bpmLabel.setVisible (false);
+            syncInfo.setVisible (false);
+            resetNodeButton.setVisible (false);
+        }
+    }
+
+    void clearMorphEndpoints()
+    {
+        morphA = {};
+        morphB = {};
+        morphApplyPending = false;
+
+        updatingMorphControls = true;
+        morphACombo.setSelectedId (0, juce::dontSendNotification);
+        morphBCombo.setSelectedId (0, juce::dontSendNotification);
+        morphAmount.setValue (0.0, juce::dontSendNotification);
+        updatingMorphControls = false;
+
+        refreshMorphControls();
+    }
+
+    void setMorphMode (bool shouldBeActive)
+    {
+        if (morphActive == shouldBeActive)
+            return;
+
+        morphActive = shouldBeActive;
+        morphButton.setToggleState (shouldBeActive, juce::dontSendNotification);
+
+        if (morphActive)
+        {
+            clearMorphEndpoints();
+            selectNone();
+            inspectorTitle.setText ("Preset Morph", juce::dontSendNotification);
+            inspectorInfo.setText ("Pick Preset A, then Preset B.\n"
+                                   "Morphed values stay live when this panel closes.",
+                                   juce::dontSendNotification);
+        }
+        else
+        {
+            morphA = {};
+            morphB = {};
+            morphApplyPending = false;
+
+            updatingMorphControls = true;
+            morphAmount.setValue (0.0, juce::dontSendNotification);
+            updatingMorphControls = false;
+
+            // Rebuild the normal inspector for the current selection.
+            if (selectedNode >= 0)
+                selectNode (selectedNode);
+            else if (selectedSource >= 0)
+                selectEdge (selectedSource, selectedDestination);
+            else
+                selectNone();
+        }
+
+        updateMorphVisibility();
+        refreshMorphControls();
+        resized();
+    }
+
+    void onMorphEndpointChanged (bool isA)
+    {
+        if (updatingMorphControls || ! morphActive)
+            return;
+
+        auto& combo = isA ? morphACombo : morphBCombo;
+        auto& endpoint = isA ? morphA : morphB;
+
+        const int index = combo.getSelectedId() - 1;
+
+        if (index < 0 || index >= (int) morphEntries.size())
+        {
+            endpoint = {};
+            refreshMorphControls();
+            return;
+        }
+
+        const auto entry = morphEntries[(size_t) index];
+
+        if (isA)
+        {
+            if (entry.kind == PresetEntry::Kind::user && ! entry.file.existsAsFile())
+            {
+                endpoint = {};
+                refreshMorphControls();
+                statusLabel.setText ("Could not read preset: " + entry.name,
+                                     juce::dontSendNotification);
+                return;
+            }
+
+            endpoint = {};
+            loadPresetEntry (entry, true);
+
+            endpoint.valid = true;
+            endpoint.label = entry.name;
+            endpoint.entry = entry;
+            endpoint.values = currentValues();
+            endpoint.sync = processor.getDelaySyncStates();
+
+            // The morph panel drives the patch now, not the preset bar.
+            clearPresetSelection();
+        }
+        else
+        {
+            EchoMatrixPatch::ParamMap values;
+            std::array<EchoMatrixSync::State, 6> sync {};
+
+            if (! resolvePresetEntry (entry, values, sync))
+            {
+                endpoint = {};
+                refreshMorphControls();
+                statusLabel.setText ("Could not read preset: " + entry.name,
+                                     juce::dontSendNotification);
+                return;
+            }
+
+            endpoint.valid = true;
+            endpoint.label = entry.name;
+            endpoint.entry = entry;
+            endpoint.values = std::move (values);
+            endpoint.sync = sync;
+        }
+
+        morphApplyPending = false;
+        refreshMorphControls();
+
+        if (morphA.valid && morphB.valid && morphAmount.getValue() > 0.0001)
+        {
+            pushUndo();
+            applyMorph (morphAmount.getValue() / 100.0);
+        }
+    }
+
+    void swapMorphEndpoints()
+    {
+        if (! (morphA.valid && morphB.valid))
+            return;
+
+        pushUndo();
+
+        std::swap (morphA.values, morphB.values);
+        std::swap (morphA.sync, morphB.sync);
+        std::swap (morphA.label, morphB.label);
+        std::swap (morphA.entry, morphB.entry);
+
+        const double newAmount = 100.0 - morphAmount.getValue();
+
+        updatingMorphControls = true;
+        morphAmount.setValue (newAmount, juce::dontSendNotification);
+        updatingMorphControls = false;
+
+        syncMorphComboSelections();
+        applyMorph (newAmount / 100.0);
     }
 
     juce::String sanitisePresetName (juce::String name) const
@@ -4625,4 +5189,20 @@ private:
     juce::File presetDirectory;
     std::vector<FactoryPreset> factoryPresets;
     std::vector<PresetEntry> presetEntries;
+
+    juce::ToggleButton morphButton { "Morph" };
+    juce::ComboBox morphACombo;
+    juce::ComboBox morphBCombo;
+    juce::Label morphALabel;
+    juce::Label morphBLabel;
+    juce::Label morphInfo;
+    juce::Slider morphAmount;
+    juce::TextButton morphSwapButton { "Swap A/B" };
+
+    bool morphActive = false;
+    bool updatingMorphControls = false;
+    bool morphApplyPending = false;
+    MorphEndpoint morphA;
+    MorphEndpoint morphB;
+    std::vector<PresetEntry> morphEntries;
 };

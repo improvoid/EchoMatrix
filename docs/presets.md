@@ -117,6 +117,23 @@ Preset | Category [All/Delay/Chorus/Rhythmic/SpecialFX/All Six/Uncategorised] | 
 - Selecting a category and expanding the preset list shows only that category's
   factory and user presets.
 
+### Morphing
+
+The inspector's **Morph** panel picks two presets (A and B) from the full
+catalog, regardless of the top-bar category filter, and blends them with one
+0-100 % slider. This is an editor feature, not a preset format change:
+
+- A morphed patch is saved as an ordinary v2 preset containing all 90
+  parameters and the sync states of the blend; no `<MORPH>` element is written
+  and no additional fields are added.
+- Sync states cannot be interpolated, so they follow the nearer endpoint
+  (A below 50 %, B above).
+- A and B are not stored in the XML or the host session; only the resulting
+  values are. Reopening the editor shows the blended patch with the morph panel
+  closed.
+- A catalogue preset remains a valid morph endpoint; user presets are resolved
+  from their XML, so editing a preset file changes the next morph that uses it.
+
 ## 5. Strict stereo contract
 
 Every catalog preset must pass all of these checks:

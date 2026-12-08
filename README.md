@@ -34,6 +34,8 @@ and provides:
   merge-routing modes,
 - delay copy/paste, duplicate, and add-tap tools,
 - a constrained random patch generator with undo and section locks,
+- a single-control preset morph that blends any two presets from 0 % A to
+  100 % B,
 - per-delay host-tempo sync with note divisions from 1/32 to 1 bar.
 
 Tempo sync keeps following the host tempo while the editor is closed: the

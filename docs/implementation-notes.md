@@ -145,6 +145,44 @@ presets also store a `seed` attribute so a happy accident can be reproduced.
 Host session state still uses the original `JuceStateUI` path/value format, so
 existing host sessions continue to work.
 
+### Preset morph
+
+The inspector's **Morph** toggle replaces the per-node controls with a preset
+blend panel:
+
+```text
+Preset A [ catalog combo ]
+Preset B [ catalog combo ]   (enabled once A is chosen)
+A ●──────────────────────○ B  (0-100 %, enabled once A and B are set)
+A 58% / B 42%                 [ Swap A/B ]
+```
+
+- Choosing **Preset A** loads that preset through the normal load path (reset,
+  stored values, sync, undo entry) and captures all 90 parameter values plus the
+  six sync states from the live zones.
+- Choosing **Preset B** resolves the preset offline: the Faust defaults read
+  from the host parameters (`getDefaultValue` denormalised through the
+  parameter's range) overlaid with the preset's stored `PARAM` values, plus its
+  `SYNC` states (or `basicStereoDelay()` for `Init`). B is never loaded, so the
+  sound stays at A until the slider moves.
+- Moving the slider writes `a + (b - a) * t` for every parameter, applies the
+  nearer endpoint's sync states, and recomputes tempo-locked delay times. The
+  blend is coalesced to the 30 Hz editor timer; one undo snapshot is pushed per
+  drag.
+- All gains are non-negative, so a linear blend of two column-sum-bounded
+  matrices stays bounded; morphing cannot make feedback unstable.
+- Turning **Morph** off hides the panel, clears the endpoints and leaves the
+  blended values active. **Save** then writes them as an ordinary user preset;
+  the name field is set to `<A> x <B>` on the first blend so A is not
+  overwritten. Loading a preset from the main bar, Init, templates, the
+  randomizer, or undo exits morph mode first.
+- If an endpoint preset is deleted or renamed, the list refresh clears or
+  remaps it and disables the slider.
+
+The morph control is intentionally not a host parameter: it cannot be
+automated, and the endpoint selection is not stored in the session (the blended
+values are). Sync states switch at the 50 % point rather than interpolating.
+
 ### Patch tools toolbar
 
 A second toolbar sits under the preset bar:

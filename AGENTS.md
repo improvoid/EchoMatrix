@@ -52,6 +52,8 @@ Current feature set:
 - delay copy/paste, duplicate, add-tap, matrix row/column tools, undo history
   with up to 32 snapshots,
 - constrained random patch generator with section locks and reproducible seeds,
+- single-control preset morph: Preset A -> Preset B blend of all 90 parameters
+  from the inspector's Morph panel,
 - per-delay host-tempo sync with 14 note divisions,
 - host session state compatible with the original `JuceStateUI` format.
 
@@ -237,6 +239,11 @@ Editor behavior:
   underlying parameter paths remain `U6`/`U7`.
 - The preset bar has a category filter. The preset list is filtered and grouped
   with section headings; 125 factory presets plus user presets are available.
+- The inspector's `Morph` toggle swaps the per-node controls for a Preset A /
+  Preset B / A->B slider. A is loaded for real, B is resolved offline from the
+  Faust defaults plus its stored values, and the slider blends all 90 parameters
+  linearly (sync settings switch at 50 %). Turning the panel off leaves the
+  blended values live; Save stores them as a normal user preset.
 - Categories: Delay, Chorus, Rhythmic, SpecialFX, and All Six. Every All Six
   preset must use all six delays in an audible path.
 - The factory catalog is parsed from embedded XML; user presets are saved under
@@ -601,6 +608,11 @@ High-value follow-ups:
   fallback is 120.
 - Synced delays override host automation of `DT_Ux`.
 - Preset Delete has no confirmation dialog.
+- Morph is editor-only: the A->B control is not a host parameter, so it cannot be
+  automated and the endpoint selection is not stored in the host session (the
+  blended values themselves are saved normally). Sync settings cannot
+  interpolate and switch at the 50 % point, and the dial is coalesced to the
+  30 Hz UI timer.
 - Preset `version` is written but not enforced by a migration path.
 - Camera, selection, and “Show all” are not persisted in presets or host state.
 - “Keep Times” can leave a newly activated delay at 0 ms.
