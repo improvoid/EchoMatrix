@@ -4516,11 +4516,15 @@ private:
         return a.file == b.file;
     }
 
+    static juce::String presetListName (const PresetEntry& entry)
+    {
+        // The marker is display-only: entry.name stays the real preset name.
+        return entry.kind == PresetEntry::Kind::user ? entry.name + " *" : entry.name;
+    }
+
     std::vector<PresetEntry> buildAllPresetEntries()
     {
         std::vector<PresetEntry> allEntries;
-        allEntries.push_back ({ "Init", PresetEntry::Kind::init, -1, {},
-                                EchoMatrixPresets::Category::uncategorised });
 
         for (int i = 0; i < (int) factoryPresets.size(); ++i)
             allEntries.push_back ({ factoryPresets[(size_t) i].name,
@@ -4531,16 +4535,16 @@ private:
         presetDirectory.findChildFiles (files, juce::File::findFiles, true, "*.echomatrix.xml");
         files.sort();
 
-        std::vector<PresetEntry> userEntries;
         for (const auto& file : files)
         {
             juce::String name;
             EchoMatrixPresets::Category category = EchoMatrixPresets::Category::uncategorised;
             EchoMatrixPresets::readFileHeader (file, name, category);
-            userEntries.push_back ({ name, PresetEntry::Kind::user, -1, file, category });
+            allEntries.push_back ({ name, PresetEntry::Kind::user, -1, file, category });
         }
 
-        std::sort (userEntries.begin(), userEntries.end(),
+        // Factory and user presets share one order: category, then name.
+        std::sort (allEntries.begin(), allEntries.end(),
                    [] (const PresetEntry& a, const PresetEntry& b)
                    {
                        const int orderA = EchoMatrixPresets::sortOrder (a.category);
@@ -4548,10 +4552,18 @@ private:
                        if (orderA != orderB)
                            return orderA < orderB;
 
-                       return a.name.compareIgnoreCase (b.name) < 0;
+                       const int byName = a.name.compareIgnoreCase (b.name);
+                       if (byName != 0)
+                           return byName < 0;
+
+                       // Same name: list the factory preset first.
+                       return a.kind == PresetEntry::Kind::factory
+                           && b.kind != PresetEntry::Kind::factory;
                    });
 
-        allEntries.insert (allEntries.end(), userEntries.begin(), userEntries.end());
+        allEntries.insert (allEntries.begin(),
+                           PresetEntry { "Init", PresetEntry::Kind::init, -1, {},
+                                         EchoMatrixPresets::Category::uncategorised });
         return allEntries;
     }
 
@@ -4604,7 +4616,7 @@ private:
                 }
             }
 
-            presetBox.addItem (entry.name, nextId++);
+            presetBox.addItem (presetListName (entry), nextId++);
         }
 
         int indexToSelect = -1;
@@ -4884,7 +4896,7 @@ private:
                     }
                 }
 
-                box->addItem (entry.name, nextId++);
+                box->addItem (presetListName (entry), nextId++);
             }
         }
 

@@ -103,7 +103,9 @@ Top bar:
 
 - category filter (`All`, `Delay`, `Chorus`, `Rhythmic`, `SpecialFX`,
   `Uncategorised`),
-- preset combo, grouped by category with section headings,
+- preset combo, grouped by category with section headings; factory and user
+  presets are interleaved in name order, user presets flagged with a trailing
+  ` *` (display only),
 - name field,
 - **Save**, **Delete**, **Init**,
 - **Show all**, **Reset View**,

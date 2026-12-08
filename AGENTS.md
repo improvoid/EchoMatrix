@@ -239,6 +239,8 @@ Editor behavior:
   underlying parameter paths remain `U6`/`U7`.
 - The preset bar has a category filter. The preset list is filtered and grouped
   with section headings; 125 factory presets plus user presets are available.
+  User presets are merged into the same per-category order as factory presets
+  and marked with a trailing ` *` in the list only (never in the name).
 - **Save** opens a small dialog for the preset name and category with Save and
   Cancel (Enter saves, Escape cancels); Cancel leaves the library untouched.
 - The inspector's `Morph` toggle swaps the per-node controls for a Preset A /
@@ -644,12 +646,12 @@ High-value follow-ups:
 - The Init patch is a basic 250/300 ms stereo delay. The processor applies it at
   construction when no host state is restored, so it works with the editor
   closed.
-- The Release VST3 was rebuilt on 2026-12-08 with the preset morph panel and the
-  Save Preset dialog, copied to
+- The Release VST3 was rebuilt on 2026-12-08 with the preset morph panel, the
+  Save Preset dialog, and merged/starred preset lists, copied to
   `%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3` with an elevated
   robocopy `/MIR`, and validated with pluginval 1.0.4 at strictness 10: SUCCESS.
   The installed DLL hash
-  `86ACA323F9A64D60C5EBEDF4428F8567E76D9B7584118BE00180D4F0F62FAA36`
+  `62869C2521E14F1A2D15B51169DCFF4F067BE57F569EEBE4F799A4AB4AF9B490`
   matches the Release build.
 - The Windows installer in `EchoMatrix/Install/EchoMatrixSetup.exe` is still the
   2026-12-07 build (Inno Setup 6.7.3, `EchoMatrixSetupDeps.iss`), so it predates
