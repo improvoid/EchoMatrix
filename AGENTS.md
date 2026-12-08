@@ -113,6 +113,9 @@ Deep references, in reading order:
 9. `docs/future-custom-gui-presets.md` — open architecture decisions.
 10. `docs/references.md` — official links and version notes.
 11. `docs/parameters.csv` — machine-readable map of all 90 parameters.
+12. `docs/tutorial.md` — user tutorial: install, interface tour, matrix basics,
+    first patch, modulation, sync, presets, morphing, templates, randomizer,
+    recipes, troubleshooting, and reference (screenshot in `Images/`).
 
 ---
 

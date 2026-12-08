@@ -8,6 +8,7 @@ Engineering notes for the DSP and the generated JUCE/VST3 wrapper are in
 [`docs/`](docs/):
 
 - [Agent startup guide](AGENTS.md)
+- [User tutorial: install, interface, matrix, presets, morph, recipes](docs/tutorial.md)
 - [Overview and repository map](docs/README.md)
 - [Faust language notes](docs/faust-language-notes.md)
 - [DSP analysis: matrix, delays, modulation, stability](docs/echomatrix-dsp.md)
@@ -18,7 +19,7 @@ Engineering notes for the DSP and the generated JUCE/VST3 wrapper are in
 - [Presets and the factory catalog](docs/presets.md)
 - [Implementation notes and test results](docs/implementation-notes.md)
 - [References and versions](docs/references.md)
-- [All 89 parameters (CSV)](docs/parameters.csv)
+- [All 90 parameters (CSV)](docs/parameters.csv)
 
 ## Current build
 

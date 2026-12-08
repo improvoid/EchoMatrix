@@ -29,8 +29,8 @@ The effect is inspired by the Yamaha UD Stomp used by Allan Holdsworth:
 - each delay can be modulated by a morphing LFO,
 - an 8 × 8 feedback/routing matrix connects the six delay outputs, the stereo
   input, and the stereo output,
-- the matrix is the only routing mechanism; there is no separate dry/wet or
-  feedback control.
+- the matrix is the routing mechanism; a global Effect Mix crossfade and Output
+  Gain follow the matrix.
 
 The `.dsp` source is small (108 lines) because the delay lines and the matrix
 are generated algorithmically with `par(...)` and recursion.
@@ -88,6 +88,7 @@ are generated algorithmically with `par(...)` and recursion.
 | Document | Contents |
 | --- | --- |
 | [`../AGENTS.md`](../AGENTS.md) | Startup briefing for a new session: architecture, invariants, change playbooks, build/test commands, and known issues. |
+| [`tutorial.md`](tutorial.md) | User tutorial: installation, interface tour, matrix basics, first patch, modulation, sync, presets, morphing, templates, randomizer, recipes, troubleshooting, reference. |
 | [`faust-language-notes.md`](faust-language-notes.md) | The Faust syntax and library functions used by EchoMatrix, with links to the official docs. |
 | [`echomatrix-dsp.md`](echomatrix-dsp.md) | Full reverse-engineering of the DSP: signal flow, matrix mathematics, delay/modulation, parameters, memory, stability. |
 | [`generated-juce-plugin.md`](generated-juce-plugin.md) | How the generated C++ is structured, how parameters and state work today, and what that means for presets. |
