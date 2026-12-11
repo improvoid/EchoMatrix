@@ -390,5 +390,8 @@ FodyWeavers.xsd
 # Local JUCE SDK link/copy (created by scripts/build.ps1 or scripts/setup-juce.ps1)
 /JUCE/
 
+# Local macOS Xcode build output
+/EchoMatrix/Builds/MacOSX/build/
+
 # Machine-specific Android SDK location
 EchoMatrix/Builds/Android/local.properties

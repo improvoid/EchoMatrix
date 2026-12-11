@@ -670,7 +670,16 @@ High-value follow-ups:
   `5DB8BC4B72948AE04C270731351DFC2F425E309F7D2124A37AA2A9EE6ED7DB40`.
   `EchoMatrix/Install/Win10/` was refreshed with the same installer and the
   current `echomatrix.vst3` binary. The package is still unsigned.
-- The macOS packages under `EchoMatrix/Install/MacOS/` remain the 2021 builds.
+- The macOS 2.0 packages were rebuilt on 2026-12-11 from a local Xcode 14.2
+  Release build (JUCE 8.0.0, universal x86_64 + arm64, ad-hoc signed).
+  `EchoMatrix/Install/MacOS/` now contains `EchoMatrixMacOS2.pkg` (system-wide
+  VST3 + AU), `EchoMatrixMacOS2.zip` (manual user install), and
+  `EchoMatrixMacOS2.dmg`; the 2021 archives remain beside them. pluginval 1.0.4
+  at strictness 10 reports SUCCESS on the macOS VST3, and
+  `auval -v aufx 5894 Manu` reports AU VALIDATION SUCCEEDED. Package SHA-256:
+  pkg `1E05C29988792F914C10E80BF3391F8E37D000296AFD11BF9BAA88DA575738A2`,
+  zip `959FD2E031284CD74F1D52DEA23D71864033CC38DF815E08E2DECB40ACFC780C`,
+  dmg `97787FED5ED76BFC34513BBE0FEF325E12978CA4A424342DB4BC7BBBB9ED90F9`.
 - The public website was updated on 2026-12-08 for EchoMatrix 2.0 with the
   preset morph, Save dialog, merged/starred preset list, wider preset combo, 125
   presets, install links, and a link to the user tutorial. Website repo:

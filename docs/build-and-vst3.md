@@ -46,7 +46,8 @@ The repository also contains pre-built installers and binaries:
 
 - `EchoMatrix/Install/Win10/echomatrix.vst3`
 - `EchoMatrix/Install/EchoMatrixSetup.exe`
-- `EchoMatrix/Install/MacOS/EchoMatrixMacOS.pkg` / `.zip` / `.dmg`
+- `EchoMatrix/Install/MacOS/EchoMatrixMacOS.pkg` / `.zip` / `.dmg` (2021)
+- `EchoMatrix/Install/MacOS/EchoMatrixMacOS2.pkg` / `.zip` / `.dmg` (2.0)
 - `EchoMatrix/Install/AudioPluginHost.exe` (JUCE host for testing)
 
 The current Windows installer was rebuilt on 2026-12-07 from the Release VST3
@@ -298,10 +299,27 @@ needs `-VstUid e94b6a03` (the historical value) instead.
 
 Local, on a Mac:
 
-- Build the Xcode project in `EchoMatrix/Builds/MacOSX/`.
-- Copy the `.vst3` to `/Library/Audio/Plug-Ins/VST3/`.
-- Copy the `.component` (AU) to `/Library/Audio/Plug-Ins/Components/`.
-- The repo's `Install/MacOS/` contains packaging examples.
+- Put a JUCE 8.0.0 checkout at `<repo>/JUCE`, then build the checked-in Xcode
+  project (no Projucer resave needed):
+
+  ```bash
+  git clone --depth 1 --branch 8.0.0 https://github.com/juce-framework/JUCE.git JUCE
+  xcodebuild -project EchoMatrix/Builds/MacOSX/echomatrix.xcodeproj \
+    -target "echomatrix - All" -configuration Release \
+    ARCHS="x86_64 arm64" ONLY_ACTIVE_ARCH=NO \
+    CODE_SIGN_IDENTITY="-" build
+  ```
+
+- Products land in `EchoMatrix/Builds/MacOSX/build/Release/`:
+  `echomatrix.vst3` and `echomatrix.component` (universal, ad-hoc signed).
+- Install the `.vst3` to `/Library/Audio/Plug-Ins/VST3/` (or
+  `~/Library/Audio/Plug-Ins/VST3/`) and the `.component` to
+  `/Library/Audio/Plug-Ins/Components/` (or the user equivalent).
+- Package with `pkgbuild` from a staged root containing
+  `Library/Audio/Plug-Ins/VST3/echomatrix.vst3` and
+  `Library/Audio/Plug-Ins/Components/echomatrix.component`, then zip the two
+  bundles with `ditto -c -k`. The 2.0 files under `Install/MacOS/` were produced
+  this way on 2026-12-11.
 
 #### CI build from Windows (GitHub Actions)
 

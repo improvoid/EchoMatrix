@@ -43,6 +43,19 @@ Run anyway**.
 To build it yourself, see the repository README; `scripts/build.ps1` produces a
 VST3 and a standalone executable.
 
+### macOS
+
+1. Download `EchoMatrixMacOS2.pkg` from the project page and open it. It needs
+   administrator approval and installs the VST3 to
+   `/Library/Audio/Plug-Ins/VST3` and the AU to
+   `/Library/Audio/Plug-Ins/Components`.
+2. Alternatively, unzip `EchoMatrixMacOS2.zip` and copy the two bundles into
+   `~/Library/Audio/Plug-Ins/VST3/` and `~/Library/Audio/Plug-Ins/Components/`.
+3. Rescan plugins in your host and insert **ImprovOid → EchoMatrix**.
+
+The macOS builds are universal (Intel and Apple Silicon) and unsigned, so
+allow them under **System Settings → Privacy & Security** if macOS asks.
+
 ### First open
 
 The editor is 1180 × 760 px by default and can be resized from 1000 × 680 to
@@ -543,6 +556,8 @@ a reference structure.
 | User presets | `%APPDATA%\EchoMatrix\Presets\<Category>\*.echomatrix.xml` |
 | User templates | `%APPDATA%\EchoMatrix\Templates\*.echomatrix-template.xml` |
 | Windows VST3 install | `%CommonProgramFiles%\VST3\ImprovOid\echomatrix.vst3` |
+| macOS VST3 install | `/Library/Audio/Plug-Ins/VST3/echomatrix.vst3` (pkg) or `~/Library/Audio/Plug-Ins/VST3/echomatrix.vst3` (zip) |
+| macOS AU install | `/Library/Audio/Plug-Ins/Components/echomatrix.component` (pkg) or `~/Library/Audio/Plug-Ins/Components/echomatrix.component` (zip) |
 
 ### MIDI, automation, and state
 
@@ -558,4 +573,5 @@ a reference structure.
 - No per-delay bypass; route its output to zero instead.
 - Extreme saw modulation can click at the waveform wrap.
 - The host may cut long feedback tails because the plugin reports no tail.
-- The macOS packages in the repository are still the 2021 builds.
+- The macOS 2.0 packages (`EchoMatrixMacOS2.pkg`, `.zip`, `.dmg`) are unsigned
+  and not notarized, so the first load may need a Privacy & Security override.
