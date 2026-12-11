@@ -13,11 +13,19 @@
   // Registration lives outside the repo (user config). Recreate it on a new
   // machine with:
   //   uvx basic-memory project add echomatrix <repo>\memory --local
+  //
+  // 'protocol' is required here: basic-memory serves the MCP 2026-07-28
+  // revision, but uvx cold starts slower than OpenCode's 5 s protocol probe,
+  // so auto-negotiation falls back to the legacy 'initialize' handshake on a
+  // connection the server has already upgraded, and the server rejects it.
+  // Pinning the revision skips the probe. Use "legacy" instead for servers
+  // older than 2026-07-28.
   "mcp": {
     "servers": {
       "basic-memory": {
         "type": "local",
-        "command": ["uvx", "basic-memory", "mcp", "--project", "echomatrix"]
+        "command": ["uvx", "basic-memory", "mcp", "--project", "echomatrix"],
+        "protocol": "2026-07-28"
       }
     }
   }
