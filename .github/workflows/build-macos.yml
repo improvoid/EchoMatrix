@@ -46,7 +46,9 @@ env:
 jobs:
   build:
     name: VST3 + AU (universal)
-    runs-on: macos-14
+    # GitHub retires hosted images after the two newest OS releases, so the
+    # label must track what is still offered (macOS 14 is gone as of 2026).
+    runs-on: macos-15
     timeout-minutes: 60
 
     steps:
