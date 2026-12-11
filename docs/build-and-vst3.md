@@ -306,7 +306,7 @@ Local, on a Mac:
 #### CI build from Windows (GitHub Actions)
 
 `.github/workflows/build-macos.yml` builds a universal VST3 and AU on a
-`macos-14` runner, because the Windows development machine cannot produce Mach-O
+`macos-15` runner, because the Windows development machine cannot produce Mach-O
 binaries. It uses the repository as-is:
 
 1. Clones JUCE `8.0.0` into `<repo>/JUCE`. JUCE is a machine-local junction on
@@ -361,7 +361,7 @@ Distribution builds still need a Developer ID and notarization (see section 8).
 - The VST3 SDK bundled with JUCE 6.0.8 is old (3.6.x). A current JUCE brings a
   newer SDK.
 - CI covers macOS only (`.github/workflows/build-macos.yml`, ad-hoc signed
-  VST3 + AU on a `macos-14` runner). Windows builds stay local and no release
+  VST3 + AU on a `macos-15` runner). Windows builds stay local and no release
   signing or notarization is configured for either platform.
 - The repo contains large binaries (installers, `AudioPluginHost.exe`), so
   clones are heavy.

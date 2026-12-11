@@ -53,7 +53,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Toolchain info
         run: |
@@ -122,7 +122,7 @@ jobs:
             --validate artifacts/echomatrix.vst3
 
       - name: Upload VST3 and AU
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: echomatrix-macos
           path: artifacts
@@ -131,7 +131,7 @@ jobs:
 
       - name: Upload build log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: build-log
           path: build.log
