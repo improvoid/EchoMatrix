@@ -1,0 +1,137 @@
+# Builds the macOS VST3 and AU bundles on a GitHub-hosted macOS runner.
+#
+# This exists because the Windows development machine cannot produce Mach-O
+# binaries (see docs/build-and-vst3.md). The checked-in Xcode project in
+# EchoMatrix/Builds/MacOSX is driven directly with xcodebuild, so no CMake or
+# Projucer regeneration is involved:
+#
+#   - JUCE is NOT in the repository (it is a local junction on the dev PC),
+#     so it is cloned at the tag pinned below.
+#   - Bundles are ad-hoc signed ("-"), which is enough to load on Apple
+#     Silicon. Distribution signing/notarization needs a Developer ID and is
+#     deliberately out of scope here.
+#   - Artifacts are unsigned for distribution and must be validated by ear on
+#     a real Mac; CI only proves that the code compiles and links.
+
+name: macOS build
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'docs/**'
+      - 'Images/**'
+      - 'memory/**'
+      - '**/*.md'
+      - 'presets/**'
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - 'Images/**'
+      - 'memory/**'
+      - '**/*.md'
+      - 'presets/**'
+  workflow_dispatch:
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Keep in step with the JUCE version the project is built against.
+  JUCE_VERSION: "8.0.0"
+  PROJECT: EchoMatrix/Builds/MacOSX/echomatrix.xcodeproj
+  BUILD_DIR: EchoMatrix/Builds/MacOSX/build/Release
+
+jobs:
+  build:
+    name: VST3 + AU (universal)
+    runs-on: macos-14
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Toolchain info
+        run: |
+          sw_vers
+          uname -m
+          xcodebuild -version
+          xcodebuild -showsdks | grep -A2 -i macos || true
+
+      - name: Fetch JUCE ${{ env.JUCE_VERSION }}
+        run: |
+          git clone --depth 1 --branch "${JUCE_VERSION}" \
+            https://github.com/juce-framework/JUCE.git JUCE
+          test -d JUCE/modules || { echo "::error::JUCE clone missing modules/"; exit 1; }
+
+      - name: Build VST3 and AU
+        run: |
+          set -o pipefail
+          # Ad-hoc signing keeps the VST3 manifest helper executable: unsigned
+          # arm64 binaries are refused by the kernel on Apple Silicon.
+          xcodebuild \
+            -project "${PROJECT}" \
+            -target "echomatrix - VST3" \
+            -target "echomatrix - AU" \
+            -configuration Release \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=YES \
+            CODE_SIGNING_ALLOWED=YES \
+            DEVELOPMENT_TEAM="" \
+            build > build.log 2>&1 \
+            || { echo "::error::xcodebuild failed"; grep -E "error:" build.log | head -40; tail -n 120 build.log; exit 1; }
+          grep -E "warning:" build.log | sort -u | head -30 || true
+          echo "Build finished."
+
+      - name: Verify bundles
+        run: |
+          ls -la "${BUILD_DIR}"
+          for bundle in "${BUILD_DIR}/echomatrix.vst3" "${BUILD_DIR}/echomatrix.component"; do
+            echo "--- ${bundle}"
+            test -d "${bundle}" || { echo "::error::missing ${bundle}"; exit 1; }
+            binary="${bundle}/Contents/MacOS/echomatrix"
+            lipo -info "${binary}"
+            codesign -dv "${bundle}" 2>&1 | grep -E "Identifier|Signature|Format" || true
+          done
+
+      - name: Stage artifacts
+        run: |
+          mkdir -p artifacts
+          cp -R "${BUILD_DIR}/echomatrix.vst3" artifacts/
+          cp -R "${BUILD_DIR}/echomatrix.component" artifacts/
+          # Universal (arm64 + x86_64) is expected; report, do not fail, so the
+          # artifact is still published if a runner builds one arch only.
+          for b in artifacts/*.vst3 artifacts/*.component; do
+            echo "${b}: $(lipo -archs "${b}/Contents/MacOS/echomatrix")"
+          done
+
+      - name: Validate (pluginval, non-blocking)
+        continue-on-error: true
+        run: |
+          curl -fsSL -o pluginval.zip \
+            https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+          unzip -q pluginval.zip -d pluginval
+          find pluginval -name pluginval -type f -exec chmod +x {} \;
+          executable="$(find pluginval -name pluginval -type f | head -1)"
+          "${executable}" --strictness-level 10 --skip-gui-tests \
+            --validate artifacts/echomatrix.vst3
+
+      - name: Upload VST3 and AU
+        uses: actions/upload-artifact@v4
+        with:
+          name: echomatrix-macos
+          path: artifacts
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7

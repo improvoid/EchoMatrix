@@ -88,6 +88,7 @@ installer (`EchoMatrix/Install/EchoMatrixSetup.exe`, 2.0) was rebuilt on
 | `scripts/build.ps1` | Portable Release/Debug build wrapper. |
 | `scripts/start-test.ps1` | Generates an AudioPluginHost graph and launches the plugin. |
 | `scripts/setup-basic-memory.ps1` | Registers `memory/` as the `echomatrix` Basic Memory project on the current machine. |
+| `.github/workflows/build-macos.yml` | CI: builds and ad-hoc signs the macOS VST3 + AU on a `macos-14` runner. |
 | `memory/` | Basic Memory notes (plain Markdown, committed). Agent memory for this repo. |
 | `opencode.json` | Project-scoped OpenCode config; scopes the `basic-memory` MCP server to `echomatrix`. |
 | `Start-EchoMatrix-Test.cmd` | Double-clickable test launcher. |
@@ -596,7 +597,9 @@ git -C <temp-dir> -c credential.helper= `
   -c credential.helper='!gh auth git-credential' push origin main
 ```
 
-There is no CI. The preset validator is script-based and covers schema/ranges/
+CI covers macOS only: `.github/workflows/build-macos.yml` builds a universal
+VST3 + AU on a `macos-14` runner and uploads `echomatrix-macos`; Windows builds
+stay local. The preset validator is script-based and covers schema/ranges/
 stereo/stability, but it is not a substitute for auditioning. "Build succeeds"
 is not sufficient for DSP changes; do the listening/behavior checks.
 

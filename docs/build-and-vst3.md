@@ -296,10 +296,45 @@ needs `-VstUid e94b6a03` (the historical value) instead.
 
 ### macOS
 
+Local, on a Mac:
+
 - Build the Xcode project in `EchoMatrix/Builds/MacOSX/`.
 - Copy the `.vst3` to `/Library/Audio/Plug-Ins/VST3/`.
 - Copy the `.component` (AU) to `/Library/Audio/Plug-Ins/Components/`.
 - The repo's `Install/MacOS/` contains packaging examples.
+
+#### CI build from Windows (GitHub Actions)
+
+`.github/workflows/build-macos.yml` builds a universal VST3 and AU on a
+`macos-14` runner, because the Windows development machine cannot produce Mach-O
+binaries. It uses the repository as-is:
+
+1. Clones JUCE `8.0.0` into `<repo>/JUCE`. JUCE is a machine-local junction on
+   the dev PC and is not committed.
+2. Runs `xcodebuild` against the checked-in
+   `EchoMatrix/Builds/MacOSX/echomatrix.xcodeproj` — no Projucer resave, no
+   CMake. The generated project has no shared schemes, so targets are named
+   directly: `echomatrix - VST3` and `echomatrix - AU`. Products land in
+   `EchoMatrix/Builds/MacOSX/build/Release/`.
+3. Ad-hoc signs the bundles (`CODE_SIGN_IDENTITY="-"`). This is required, not
+   cosmetic: the VST3 target runs `juce_vst3_helper` after linking to write
+   `Contents/Resources/moduleinfo.json`, and Apple Silicon refuses to execute an
+   unsigned arm64 binary.
+4. Uploads the `echomatrix-macos` artifact (`echomatrix.vst3` +
+   `echomatrix.component`) and `build-log`. pluginval runs at strictness 10 with
+   `--skip-gui-tests` and `continue-on-error`, so it never blocks the artifact.
+
+Trigger it with a push to `main`, a pull request, or **Actions → macOS build →
+Run workflow** (`gh workflow run "macOS build"`). Pushing a workflow file needs
+the `workflow` token scope:
+
+```powershell
+gh auth refresh -h github.com -s workflow
+```
+
+Download the artifact and audition it on a Mac. CI proves that the code
+compiles, links, and passes the validator; it is not a listening test.
+Distribution builds still need a Developer ID and notarization (see section 8).
 
 ### First-load checklist
 
@@ -325,6 +360,8 @@ needs `-VstUid e94b6a03` (the historical value) instead.
   requires a JUCE license and the appropriate Projucer setting/define.
 - The VST3 SDK bundled with JUCE 6.0.8 is old (3.6.x). A current JUCE brings a
   newer SDK.
-- No CI configuration is present.
+- CI covers macOS only (`.github/workflows/build-macos.yml`, ad-hoc signed
+  VST3 + AU on a `macos-14` runner). Windows builds stay local and no release
+  signing or notarization is configured for either platform.
 - The repo contains large binaries (installers, `AudioPluginHost.exe`), so
   clones are heavy.
