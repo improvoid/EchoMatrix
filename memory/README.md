@@ -34,15 +34,25 @@ notes, so edits made on one machine are searchable on the other after a pull.
 
 ## Setting up a new machine
 
+Windows:
+
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup-basic-memory.ps1
 ```
 
-The script registers `memory/` as the `echomatrix` project for the current
-checkout path, re-registers it if the repository moved, and never deletes
-notes. Then confirm the server picks it up:
+macOS/Linux:
 
-```powershell
+```bash
+./scripts/setup-basic-memory.sh
+```
+
+Either script registers `memory/` as the `echomatrix` project for the current
+checkout path, re-registers it if the repository moved, and never deletes
+notes. The macOS script also handles pre-Ventura `realpath`, the Intel-Mac
+`cryptography` wheel pin, and OpenCode's stripped MCP PATH (see
+`tooling/macos-uv-notes`). Then confirm the server picks it up:
+
+```
 opencode mcp list
 ```
 

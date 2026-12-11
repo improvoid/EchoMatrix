@@ -87,7 +87,8 @@ installer (`EchoMatrix/Install/EchoMatrixSetup.exe`, 2.0) was rebuilt on
 | `scripts/setup-juce.ps1` | Creates the repository-local `JUCE` junction/copy. |
 | `scripts/build.ps1` | Portable Release/Debug build wrapper. |
 | `scripts/start-test.ps1` | Generates an AudioPluginHost graph and launches the plugin. |
-| `scripts/setup-basic-memory.ps1` | Registers `memory/` as the `echomatrix` Basic Memory project on the current machine. |
+| `scripts/setup-basic-memory.ps1` | Registers `memory/` as the `echomatrix` Basic Memory project on Windows. |
+| `scripts/setup-basic-memory.sh` | Same registration on macOS/Linux, plus the macOS uv/realpath fixes. |
 | `.github/workflows/build-macos.yml` | CI: builds and ad-hoc signs the macOS VST3 + AU on a `macos-15` runner. |
 | `memory/` | Basic Memory notes (plain Markdown, committed). Agent memory for this repo. |
 | `opencode.json` | Project-scoped OpenCode config; scopes the `basic-memory` MCP server to `echomatrix`. |
@@ -722,7 +723,9 @@ promise.
   file only for the documented hooks, and record any new hook here.
 - **Agent memory:** notes live in `memory/` (Basic Memory project `echomatrix`)
   and are committed. The SQLite index is per-machine and rebuilt on startup;
-  run `scripts/setup-basic-memory.ps1` after cloning or moving the checkout.
+  run `scripts/setup-basic-memory.ps1` (Windows) or
+  `scripts/setup-basic-memory.sh` (macOS/Linux) after cloning or moving the
+  checkout.
 
 ---
 

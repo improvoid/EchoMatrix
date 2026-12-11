@@ -20,11 +20,23 @@
   // connection the server has already upgraded, and the server rejects it.
   // Pinning the revision skips the probe. Use "legacy" instead for servers
   // older than 2026-07-28.
+  //
+  // The '--with cryptography<47' pin keeps uvx installable on Intel Macs:
+  // cryptography 47+ no longer publishes macOS x86_64 wheels, so uvx would
+  // try to build it from source and fail. Harmless on Windows/Apple Silicon.
   "mcp": {
     "servers": {
       "basic-memory": {
         "type": "local",
-        "command": ["uvx", "basic-memory", "mcp", "--project", "echomatrix"],
+        "command": [
+          "uvx",
+          "--with",
+          "cryptography<47",
+          "basic-memory",
+          "mcp",
+          "--project",
+          "echomatrix"
+        ],
         "protocol": "2026-07-28"
       }
     }
